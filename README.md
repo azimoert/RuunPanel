@@ -1,8 +1,8 @@
 <h1 align="center"><img src="docs/ruun-panel-banner.png" width="100%" alt="Ruun Panel"></h1>
 
 <p align="center">
-  <strong>Локальные ИИ-инструменты в одном окне</strong><br>
-  Manage your local AI tools from one Windows desktop app.
+  <strong>Запуск, контроль и отладка полного стека локального ИИ</strong><br>
+  Start, monitor and troubleshoot your entire local AI stack.
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 
 ## Русский
 
-Ruun Panel помогает запустить локальный чат, проверить, сколько видеопамяти осталось для модели, и отправить задачу в ComfyUI. Если у вас уже есть настроенные инструменты, укажите пути к ним в мастере первого запуска.
+Ruun Panel управляет полным стеком локального ИИ на Windows. Выберите LLM и движок для её запуска, подключите чат-оболочку, генераторы изображений и видео, поиск и другие службы. Запускайте и останавливайте стек по общему плану с учётом зависимостей. Если что-то пошло не так, проверьте состояние, порты и логи отдельных компонентов и перезапустите нужный модуль. Уже установленные программы можно подключить через мастер первого запуска.
 
 <img src="docs/screenshots/overview-ru.png" alt="Обзор Ruun Panel — активный профиль, загрузка компьютера и управление службами LibreChat" width="100%">
 
@@ -62,7 +62,7 @@ Ruun Panel помогает запустить локальный чат, про
 
 ## English
 
-Use Ruun Panel to start a local chat, check how much GPU memory is available for a model, and queue a ComfyUI workflow. If you already have tools installed, point the setup wizard to their existing folders.
+Ruun Panel manages your full local AI stack on Windows. Choose an LLM and its inference engine, connect a chat frontend, image and video generators, search and other services. Start and stop the stack with a shared plan that accounts for dependencies. To troubleshoot a single component, check its status, ports and logs, then restart just that module. The setup wizard can connect tools you already have installed.
 
 <img src="docs/screenshots/overview-en.png" alt="Ruun Panel overview showing the active profile, resource usage and LibreChat service controls" width="100%">
 
