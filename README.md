@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="Assets/RuunPanel.png" width="320" alt="Ruun — маскот Ruun Panel / Ruun Panel mascot">
-</p>
-
-<h1 align="center">Ruun Panel</h1>
+<h1 align="center"><img src="docs/ruun-panel-banner.png" width="100%" alt="Ruun Panel"></h1>
 
 <p align="center">
   <strong>Локальные ИИ-инструменты в одном окне</strong><br>
