@@ -1,14 +1,124 @@
-# Ruun Panel · 1.0.0.42
+<p align="center">
+  <img src="Assets/RuunPanel.png" width="320" alt="Ruun — маскот Ruun Panel / Ruun Panel mascot">
+</p>
 
-[Release history in English](CHANGELOG.md) · [История в панели](VERSIONS.md). Четвёртое число версии показывает сквозной номер сборки. Старые обозначения сохранены для поиска архивов.
+<h1 align="center">Ruun Panel</h1>
 
-Локальная панель управления ИИ для Windows x64. Управляйте движками, оболочками, моделями и генерацией из одного окна. Ведите историю задач, наблюдайте за ресурсами и проверяйте состояние служб.
+<p align="center">
+  <strong>Локальные ИИ-инструменты в одном окне</strong><br>
+  Manage your local AI tools from one Windows desktop app.
+</p>
 
-## Windows x64 · 1.0
+<p align="center">
+  <a href="#русский"><b>Русский</b></a> &nbsp; · &nbsp;
+  <a href="#english"><b>English</b></a> &nbsp; · &nbsp;
+  <a href="https://github.com/azimoert/RuunPanel/releases/latest">Releases</a> &nbsp; · &nbsp;
+  <a href="LICENSE">MIT</a>
+</p>
 
-Extract the ZIP to a new writable folder. Install [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) if needed. Run AIControlPanel.exe. Keep the old folder and its data for rollback. The .sha256 file covers both archives.
+<p align="center">
+  <a href="https://github.com/azimoert/RuunPanel/releases/download/v1.0.0.42/RuunPanel-1.0.0.42-win-x64.zip"><strong>↓ Скачать / Download &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; 1.0.0.42</strong></a><br>
+  <a href="https://github.com/azimoert/RuunPanel/releases/download/v1.0.0.42/RuunPanel-1.0.0.42.sha256">SHA-256</a> &nbsp; · &nbsp;
+  <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 Desktop Runtime</a>
+</p>
 
-Распакуйте ZIP в новую папку с правом записи. Для запуска нужен [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Откройте AIControlPanel.exe. Сохраните прежнюю сборку и её данные. Для возврата закройте панель и запустите прежнюю копию с исходной конфигурацией. Отдельно установленные программы и базы при этом не откатываются.
+## Русский
+
+Ruun Panel помогает запустить локальный чат, проверить, сколько видеопамяти осталось для модели, и отправить задачу в ComfyUI. Если у вас уже есть настроенные инструменты, укажите пути к ним в мастере первого запуска.
+
+<img src="docs/screenshots/overview-ru.png" alt="Обзор Ruun Panel — активный профиль, загрузка компьютера и управление службами LibreChat" width="100%">
+
+*Обзор, мониторинг и поиск в версии 1.0. Значения нагрузки и состояния служб на снимках демонстрационные.*
+
+### Первый запуск
+
+1. Скачайте [архив для Windows x64](https://github.com/azimoert/RuunPanel/releases/download/v1.0.0.42/RuunPanel-1.0.0.42-win-x64.zip). Распакуйте **весь архив** в отдельную папку с правом записи. Оставьте `ruun.portable` рядом с программой.
+2. Если среда ещё не установлена, выберите на [странице Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) **.NET Desktop Runtime 10 → Windows → x64**. Для запуска панели SDK не нужен.
+3. Откройте **`AIControlPanel.exe`**. В мастере отметьте найденные компоненты или нажмите **«Указать путь…»**. Можно нажать **«Пропустить»** и вернуться через **Настройки → Настроить профиль**.
+4. Откройте **Диагностику** и проверьте пути. Для чата выберите движок, совместимую модель и оболочку. Для генерации укажите ComfyUI и файл рабочего процесса в формате API.
+
+> Панель работает без установщика. Модели и сторонние программы скачиваются отдельно. Для знакомства с интерфейсом их устанавливать не обязательно.
+
+### Возможности
+
+| Задача | Что можно сделать |
+| --- | --- |
+| Запустить чат | Выбрать [KoboldCpp](https://github.com/LostRuins/koboldcpp/releases), [Ollama](https://ollama.com/) или [LM Studio](https://lmstudio.ai/). Настроить профили для LibreChat, AnythingLLM и Open WebUI. |
+| Управлять службами | Объединить зависимости оболочки, проверить план запуска и управлять группой одной кнопкой. Для контейнеров нужен Docker с Compose. |
+| Подобрать модель | Просмотреть каталог, выбрать GGUF и оценить запас видеопамяти. Для генерации проверить модели и LoRA. |
+| Создать изображение или видео | Настроить параметры [ComfyUI](https://github.com/Comfy-Org/ComfyUI), поставить задания в очередь, открыть результат в галерее и изменить запрос перед повтором. |
+| Найти причину сбоя | Сопоставить графики CPU, GPU и памяти с уведомлениями и отфильтровать сообщения консоли. |
+| Перенести настройки | Экспортировать конфигурацию, проверить пути на новом ПК и восстановить профиль. Пользовательские переводы копируются отдельно. |
+
+<table>
+  <tr><td width="50%"><img src="docs/screenshots/monitor-ru.png" alt="Мониторинг загрузки, памяти, температуры и питания"></td><td width="50%"><img src="docs/screenshots/search-ru.png" alt="Поиск по разделам, профилям и командам"></td></tr>
+  <tr><td><b>Мониторинг</b> · графики текущего сеанса</td><td><b>Поиск</b> · нажмите <kbd>Ctrl</kbd> + <kbd>K</kbd></td></tr>
+</table>
+
+**Под рукой** &nbsp; <kbd>Ctrl</kbd> + <kbd>J</kbd> уведомления · <kbd>Ctrl</kbd> + <kbd>L</kbd> консоль · <kbd>F1</kbd> справка
+
+[История версий](VERSIONS.md) · [Свой перевод](Languages/README.md) · [Руководство](#руководство--reference)
+
+---
+
+## English
+
+Use Ruun Panel to start a local chat, check how much GPU memory is available for a model, and queue a ComfyUI workflow. If you already have tools installed, point the setup wizard to their existing folders.
+
+<img src="docs/screenshots/overview-en.png" alt="Ruun Panel overview showing the active profile, resource usage and LibreChat service controls" width="100%">
+
+*Screenshots show the 1.0 interface with sample resource usage and service states.*
+
+### Quick start
+
+1. Download the [Windows x64 ZIP](https://github.com/azimoert/RuunPanel/releases/download/v1.0.0.42/RuunPanel-1.0.0.42-win-x64.zip). Extract **the entire archive** to a new writable folder. Keep `ruun.portable` beside the executable.
+2. If needed, choose **.NET Desktop Runtime 10 → Windows → x64** on the [Microsoft download page](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). You can run the app without the SDK.
+3. Run **`AIControlPanel.exe`**. The first screen defaults to Russian. Select **EN · English** under **Язык / Language**. You can also press <kbd>Ctrl</kbd> + <kbd>K</kbd>, search for `Language` and press Enter.
+4. Select detected tools or choose **Specify path…**. To explore first, choose **Skip** and return through **Settings → Set up profile**. Open **Diagnostics** to check your paths before starting services.
+
+> Ruun Panel is portable. AI engines, chat frontends, models and workflows are separate downloads. You can explore the interface without installing them.
+
+### What you can do
+
+| Task | How Ruun Panel helps |
+| --- | --- |
+| Start a chat | Choose [KoboldCpp](https://github.com/LostRuins/koboldcpp/releases), [Ollama](https://ollama.com/) or [LM Studio](https://lmstudio.ai/). Set up profiles for LibreChat, AnythingLLM and Open WebUI. |
+| Manage services | Group frontend dependencies, review the startup plan and control the group together. Container profiles require Docker with Compose. |
+| Choose a model | Browse the catalog, select a GGUF file and estimate VRAM headroom. Check generation models and LoRAs for compatibility. |
+| Generate images and videos | Connect [ComfyUI](https://github.com/Comfy-Org/ComfyUI) and an API-format workflow. Adjust parameters, queue jobs and edit a prompt before repeating a gallery result. |
+| Investigate a failure | Compare CPU, GPU and memory charts with notifications. Filter the console to find relevant messages. |
+| Move a profile | Export settings, check paths on the new PC and restore the profile. Copy custom language packs separately. |
+
+<table>
+  <tr><td width="50%"><img src="docs/screenshots/monitor-en.png" alt="Resource usage, temperature and power charts"></td><td width="50%"><img src="docs/screenshots/search-en.png" alt="Search across pages, profiles and commands"></td></tr>
+  <tr><td><b>Monitoring</b> · current session</td><td><b>Search</b> · press <kbd>Ctrl</kbd> + <kbd>K</kbd></td></tr>
+</table>
+
+**Shortcuts** &nbsp; <kbd>Ctrl</kbd> + <kbd>J</kbd> notifications · <kbd>Ctrl</kbd> + <kbd>L</kbd> console · <kbd>F1</kbd> help
+
+[Release history](CHANGELOG.md) · [Add a language](Languages/README.md) · [Report an issue](https://github.com/azimoert/RuunPanel/issues)
+
+## Руководство / Reference
+
+<details>
+<summary><b>Build from source · Сборка из исходников</b></summary>
+
+On Windows x64, install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and PowerShell 7.4+. Run these commands from the repository root. The offline suite also requires Python 3.10+ and an interactive desktop.
+
+Для сборки нужны .NET 10 SDK и PowerShell 7.4+. Запускайте команды из корня проекта. Для автономных тестов нужны Python 3.10+ и интерактивный рабочий стол Windows.
+
+```powershell
+dotnet publish AIControlPanel.csproj -c Release -r win-x64 --self-contained false -o publish-portable
+python -B ./tests/Offline.py publish-portable
+```
+
+Version checks and maintenance use Python 3.12+ from PATH or `tools/python/python.exe`. To upgrade, use a fresh folder and keep the previous version and its data for rollback. Hold Shift while starting the app for recovery mode.
+
+</details>
+
+<details>
+<summary><b>Подробное руководство · Portable setup, recovery and development notes</b></summary>
+
 
 ### Проверка перед переносом
 
@@ -22,7 +132,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\RuunPanel-1.0.0.42-win-x64.zip
 3. Проверьте выбор RU и EN после перезапуска, [добавление языка](Languages/README.md), масштаб интерфейса и длинные подписи. Запишите выпуск Windows, версию среды и масштаб экрана.
 4. На тестовой копии проверьте экспорт настроек и восстановление. Для проверки аварийного входа удерживайте Shift при запуске. Перед переносом основной конфигурации проверьте пути. Для переезда перенесите свои переводы отдельно.
 
-## English
+### English
 
 Extract the Windows x64 ZIP to a writable folder and run AIControlPanel.exe. Install the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) if required. Choose **EN · English** in the first-run wizard or press **Ctrl+K**, type **Language**, press Enter and choose English. Press F1 for help. External AI tools and models are separate downloads.
 
@@ -30,19 +140,19 @@ The app remembers your choice in desktop.json. English is built in and works off
 
 To [add your own language](Languages/README.md), copy Languages/template.json to a new file, set the native language name and translate the values. Click **Reload languages**. No rebuild or network connection is required. Only install packs from authors you trust.
 
-## Язык интерфейса
+### Язык интерфейса
 
 В мастере первого запуска и в «Настройках» доступен список «Язык / Language». Можно найти Language через Ctrl+K. Смена языка применяется сразу и сохраняется отдельно от рабочих путей. Новый профиль и прежний профиль без сохранённого выбора открываются на русском. Модель и сеть для переключения не нужны. [Свой перевод](Languages/README.md) можно добавить без пересборки. В настройках нажмите «Папка языков», скопируйте template.json, например в de.json, и отредактируйте копию. Нажмите «Обновить языки» и выберите язык. Сохраняйте свои пакеты при обновлении или переносе на другой компьютер. Используйте доверенные переводы, поскольку они меняют и тексты подтверждений.
 
 Разработчикам панели следует добавлять новые подписи и записи VERSIONS.md в English.tsv и запускать tests/Language.ps1 и tests/LanguagePacks.ps1 после сборки.
 
-## О программе
+### О программе
 
 Нажмите F1 для справки. В разделе «О программе» доступны ссылки на проекты, [история версий](VERSIONS.md) и лицензия. Ctrl+F переводит фокус в поиск по текущей вкладке. Справка и журнал встроены в сборку. Внешние ссылки открываются в браузере по нажатию.
 
 Автор оригинала — [azimoert](https://github.com/azimoert). Код Ruun Panel распространяется по [лицензии MIT](LICENSE). Разрешено личное и коммерческое использование. Сохраняйте уведомление об авторских правах и текст разрешения во всех копиях или существенных частях программы. При публикации производной версии прошу указать автора оригинала и ссылку на его профиль в описании проекта. Это добровольная просьба. Сторонние программы, модели и workflow имеют собственные лицензии.
 
-## Быстрый старт
+### Быстрый старт
 
 1. Распакуйте весь архив RuunPanel-win-x64 в отдельную локальную папку с правом записи. Сохраняйте файл ruun.portable. Установщик самой панели не нужен.
 2. Если Windows сообщает об отсутствии среды выполнения, установите [Microsoft .NET 10 Desktop Runtime для Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). На странице выберите **.NET Desktop Runtime**. SDK нужен только разработчикам.
@@ -51,7 +161,7 @@ To [add your own language](Languages/README.md), copy Languages/template.json to
 
 В архив не входят сторонние программы, модели, серверы, workflow и проекты Compose. Без них доступна сама панель. Отсутствие необязательного компонента может отображаться в диагностике. Функции внешних программ зависят от их версий, оборудования и настройки.
 
-## Настройка профиля
+### Настройка профиля
 
 1. **Поиск компонентов.** Мастер проверяет текущие пути, стандартные каталоги и PATH без запуска найденных файлов. Через «Искать в папке…» можно проверить папку конкретной программы или моделей. Для прямого выбора нажмите «Указать путь…» рядом с компонентом. Кнопка доступна даже при пустом результате поиска. Отметьте только нужные пути. Выбор из списка отмечает строку. Наличие файла ещё не гарантирует совместимость.
 2. **Инструменты.** Если ничего скачивать не нужно, на первом шаге нажмите «Без загрузок → Проверить пути». Если чего-то не хватает, нажмите «К загрузкам». Для загрузки выберите инструмент и нажмите «Проверить версию». Панель запросит сведения об официальном релизе GitHub. Сверьте сборку, объём и адрес, нажмите «Скачать…» и подтвердите. Для каждого дополнительного файла повторите выбор. Пакеты не запускаются автоматически.
@@ -69,7 +179,7 @@ To [add your own language](Languages/README.md), copy Languages/template.json to
 
 Доступность вариантов зависит от последнего стабильного релиза. Загрузки проверяются по размеру и SHA-256 из метаданных GitHub. Если контрольной суммы нет или файл уже существует, запись блокируется. Хеш подтверждает совпадение с файлом релиза. Пользуйтесь только доверенными проектами. Для Git и Python обслуживания поиск носит справочный характер. Сохранение отдельного профиля в редакторе независимо от сохранения рабочих путей.
 
-## Зависимости по функциям
+### Зависимости по функциям
 
 | Функция | Что подготовить |
 |---|---|
@@ -80,7 +190,7 @@ To [add your own language](Languages/README.md), copy Languages/template.json to
 | Автоматизация | [n8n](https://docs.n8n.io/hosting/installation/docker/) и свой Compose-проект |
 | Проверка версий и обслуживание | [Python 3.12+](https://www.python.org/downloads/windows/) с python.exe в PATH или tools/python/python.exe внутри папки панели. Установка ComfyUI через менеджер дополнительно использует py -3.13, [Git](https://git-scm.com/downloads/win) и pip. Для обновления окружения используется [uv](https://docs.astral.sh/uv/getting-started/installation/) |
 
-## Структура портативной копии
+### Структура портативной копии
 
 | Путь от AIControlPanel.exe | Содержимое |
 |---|---|
@@ -97,7 +207,7 @@ To [add your own language](Languages/README.md), copy Languages/template.json to
 
 Первые шесть каталогов создаются при запуске. Если каталог программы недоступен для записи, панель сообщает о переходе в %LOCALAPPDATA%\RuunPanel\Data. В таком режиме перенос одного EXE или его папки не переносит данные.
 
-## Галерея и повтор
+### Галерея и повтор
 
 Галерея открывается сеткой. Снимите отметку «Сетка миниатюр», чтобы видеть список с фрагментами запросов. Выберите результат для просмотра. Кнопка «Повторить…» сохраняет исходные параметры. Для разовой правки выберите «Изменить…», отредактируйте запрос и доступные поля, затем нажмите «Повторить…». Подтвердите отправку в очередь только после проверки. «Отмена» закрывает редактор без отправки.
 
@@ -105,7 +215,7 @@ To [add your own language](Languages/README.md), copy Languages/template.json to
 
 В генераторе и редакторе повтора включите «Сохранять пропорции» рядом с парой размеров. Панель запомнит текущее соотношение на время правки. Например, если уменьшить ширину 1280 × 720 до 640, при шаге 8 получится 640 × 360. При необходимости вторая сторона округляется до ближайшего разрешённого шага. Если workflow вычисляет размеры самостоятельно, флажка может не быть.
 
-## Уведомления и быстрые действия
+### Уведомления и быстрые действия
 
 Откройте «Уведомления» на главной, через меню или Ctrl+J. Ctrl+F переводит фокус в поиск, Esc закрывает центр. Фильтры помогают найти новые события, проблемы или результаты. Нажмите «Причина» для перехода к операции или «Результат» для просмотра файла в галерее. Если файл перемещён, откроется запись задания.
 
@@ -113,7 +223,7 @@ To [add your own language](Languages/README.md), copy Languages/template.json to
 
 В мониторинге нажмите звёздочку, чтобы закрепить график сверху. Выбор сохраняется в desktop.json. В очереди можно сверить время создания, запуска и завершения операции. Перед применением задачи проверьте список изменений.
 
-## План стека
+### План стека
 
 «Запустить стек» и «Остановить стек» сначала открывают проверку в том же окне. До подтверждения можно нажать Esc. Если кнопки выполнения нет, прочитайте список препятствий или сообщение об отсутствии действий.
 
@@ -121,13 +231,13 @@ To [add your own language](Languages/README.md), copy Languages/template.json to
 
 При остановке проверьте связи профилей и число заданий ComfyUI, которые могут прерваться. Дождитесь окончания активной очереди панели или отмените задания вручную. Очередь на паузе не возобновляется. После подтверждения план проверяется повторно. При ошибке откройте «Очередь», выберите операцию стека и сверьте выполненные шаги. После исправления причины откройте новый план. Уже выполненные действия автоматически не откатываются.
 
-## Черновик и очередь
+### Черновик и очередь
 
 В разделе «Генерация» нажмите «Сохранить копию». После подтверждения панель запишет текст, ссылку на исходник и ожидающие задания открытым текстом в `history/<ключ ComfyUI>/draft/generation.json`. Для каждого каталога ComfyUI хранится одна копия. Повторное сохранение заменяет её. Изменения после сохранения и уже выполняемое задание в копию не входят. Изображения и workflow остаются на своих местах.
 
 После перезапуска нажмите «Восстановить». В разделе «Очередь» проверьте запросы, снимите лишние задания и только затем нажмите «Продолжить очередь». Задание удаляется из копии перед отправкой или при снятии. Если связь оборвалась, проверьте ComfyUI и историю перед ручным повтором. «Удалить копию» оставляет данные в текущем окне. Не передавайте папку history другим пользователям.
 
-## Перенос конфигурации
+### Перенос конфигурации
 
 В разделе **Обновления → Перенос и восстановление** нажмите **Экспорт**. Отметьте нужные файлы или выберите все. Раскройте «Содержимое» для проверки. Сохраните новый файл `.ruunconfig`. Существующие пакеты не перезаписываются. Используются настройки с диска, поэтому сначала сохраните правки.
 
@@ -137,7 +247,7 @@ To [add your own language](Languages/README.md), copy Languages/template.json to
 
 **Пакет не зашифрован.** В нём могут быть личные пути, названия, параметры и адреса. Не публикуйте его. Открывайте только свои доверенные копии. SHA-256 помогает обнаружить повреждение, но не подтверждает авторство файла. Используйте ту же или более новую версию панели.
 
-## Аварийное восстановление
+### Аварийное восстановление
 
 Закройте все экземпляры панели, включая трей. Удерживайте **Shift** при запуске EXE или выполните из папки программы в PowerShell
 
@@ -154,13 +264,13 @@ To [add your own language](Languages/README.md), copy Languages/template.json to
 
 Для диагностики с отдельными стандартными настройками запустите `.\AIControlPanel.exe --safe`. При каждом таком запуске создаётся новый каталог RuunSafe-* в TEMP, он остаётся на диске. Приложения и службы компьютера общие. Для восстановления обычной конфигурации закройте временный профиль и используйте --recover.
 
-## Перенос и обновление
+### Перенос и обновление
 
 Закройте панель и дождитесь завершения её фоновых процессов. Скопируйте папку целиком. В сохранённых конфигурациях пути внутри пакета используют префикс @ruun/ и разворачиваются относительно текущего EXE. Пути к внешним программам остаются абсолютными. Проверьте их после переноса. Содержимое сторонних workflow, окружений Python, старых архивов отката, Docker и системной записи автозапуска не переписывается. Отключите автозапуск перед переносом и включите его снова при необходимости.
 
 Перед обновлением сделайте копию данных. Заменяйте только файлы программы из чистого архива. Снимок настроек не включает модели, базы или переписки. Не публикуйте рабочую папку. Логи, отчёты, история, резервные копии и настройки могут содержать личные данные.
 
-## Сборка из исходников
+### Сборка из исходников
 
 На Windows установите [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). В корне исходников выполните в PowerShell 7
 
@@ -175,7 +285,7 @@ pwsh -NoProfile -File ./Test-Release.ps1
 Архивы в dist/ создаются по списку разрешённых файлов. В старом дереве разработки AI/CODEX/control-panel запуск без маркера сохраняет прежнюю схему каталогов. Для проверки переносимости используйте распакованный архив.
 
 
-## Проверки из исходников
+### Проверки из исходников
 
 Для автономных тестов нужны Windows x64, интерактивный рабочий стол, PowerShell 7.4+ и Python 3.10+ без сторонних библиотек. После сборки выполните в корне исходников
 
@@ -199,10 +309,18 @@ Run `python -B ./tests/Offline.py publish-portable` from the source directory on
 
 Для разработки используйте отдельную копию. При публикации исходников проверьте содержимое архива, права на материалы и наличие LICENSE.
 
-## Source file guide
+### Source file guide
 
 C# files contain the window logic, models and services. XAML defines the visual tree and shared styles. PowerShell builds and checks the packages. Python handles maintenance and its offline tests.
 
 - English.tsv pairs Russian interface strings with English translations. Languages/template.json provides the same keys for custom translations. Keep both formats free of inline comments.
 - VERSIONS.md supplies the in-app timeline. LICENSE contains the MIT terms. Both are embedded at build time.
 - Assets contains the application icon and artwork. The ruun.portable marker identifies a portable installation.
+
+</details>
+
+---
+
+<p align="center">
+  <a href="https://github.com/azimoert">azimoert</a> &nbsp; · &nbsp; <a href="LICENSE">MIT License</a> &nbsp; · &nbsp; <a href="https://github.com/azimoert/RuunPanel/issues">Issues / Сообщить о проблеме</a>
+</p>
