@@ -1,0 +1,108 @@
+<!-- Manage optional integrations by role. Users can inspect dependencies, test a profile or choose which
+     variant the panel should operate. -->
+
+<UserControl x:Class="AIControlPanel.AddonsPage"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Foreground="{StaticResource TextBrush}">
+ <UserControl.Resources>
+  <!-- Keep editable fields legible against the dark panel background. -->
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="{StaticResource CanvasBrush}"/>
+   <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+   <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+   <Setter Property="CaretBrush" Value="White"/>
+   <Setter Property="Padding" Value="9,7"/>
+  </Style>
+  <Style TargetType="TextBlock">
+   <Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="Margin" Value="0,10,0,6"/>
+  </Style>
+ </UserControl.Resources>
+ <DockPanel>
+  <!-- Keep page feedback visible while the user edits the form. -->
+  <ui:PageFeedback xmlns:ui="clr-namespace:AIControlPanel" x:Name="Banner" DockPanel.Dock="Top"/>
+
+ <Grid Margin="24,10,24,20">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="285"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <DockPanel Margin="0,0,20,0">
+   <TextBlock DockPanel.Dock="Top" Text="Модули" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+   <!-- Distinguish the saved active profile from the current selection. -->
+   <TextBlock DockPanel.Dock="Top" x:Name="ActiveLabel" Foreground="{StaticResource GreenBrush}" Margin="0,0,0,18"/>
+   <Button DockPanel.Dock="Bottom" Margin="0,14,0,0" Content="+ Добавить профиль" Click="Add" ToolTip="Добавить вариант для выбранной роли"/>
+   <Button Name="CheckChosen" DockPanel.Dock="Bottom" Margin="0,10,0,0" Content="Проверить выбранные" Click="Command" ToolTip="Проверить по одному профилю каждой роли и их зависимости без запуска сервисов"/>
+   <!-- Select a profile to inspect or edit its settings. -->
+   <ListBox x:Name="Profiles" Background="{StaticResource PanelBrush}" BorderThickness="0" Foreground="{StaticResource TextBrush}"
+            SelectionChanged="Selected" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+    <ListBox.ItemTemplate>
+     <DataTemplate><TextBlock Margin="0" Text="{Binding Caption}" TextWrapping="Wrap" ToolTip="{Binding Description}"/></DataTemplate>
+    </ListBox.ItemTemplate>
+    <ListBox.ItemContainerStyle>
+     <Style TargetType="ListBoxItem">
+      <Setter Property="Template">
+       <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+         <Border Background="{TemplateBinding Background}" Margin="5" Padding="12,8" CornerRadius="7">
+          <ContentPresenter/>
+         </Border>
+         <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#243445"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#23464B"/></Trigger>
+         </ControlTemplate.Triggers>
+        </ControlTemplate>
+       </Setter.Value>
+      </Setter>
+     </Style>
+    </ListBox.ItemContainerStyle>
+   </ListBox>
+  </DockPanel>
+  <Border Grid.Column="1" Background="{StaticResource PanelBrush}" CornerRadius="10" Padding="22,10,22,18">
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Bottom">
+     <!-- Show the outcome of checks next to the integration controls. -->
+     <TextBox Name="Report" IsReadOnly="True" TextWrapping="Wrap" Height="80" VerticalScrollBarVisibility="Auto" Margin="0,10" ToolTip="Последняя ручная проверка или команда"/>
+     <WrapPanel>
+      <Button Name="Probe" Content="Проверить" Click="Command" ToolTip="Проверить выбранный профиль и его зависимости"/>
+      <Button Name="Start" Content="Запустить" Click="Command" ToolTip="Запустить существующий сервис"/>
+      <Button Name="Stop" Content="Остановить" Click="Command" ToolTip="Остановить сервис без удаления данных"/>
+      <Button Name="Restart" Content="Перезапустить" Click="Command" ToolTip="Выполнить перезапуск, если он поддерживается"/>
+     </WrapPanel>
+     <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource BorderBrush}" Margin="0,8,0,0"><StackPanel>
+     <WrapPanel Margin="0,8,0,0">
+       <Button Name="Choose" Content="Сохранить и выбрать" Style="{StaticResource PrimaryButton}" Click="Save" ToolTip="Запомнить выбор для этой роли в менеджере модулей"/>
+       <Button Name="Undo" Content="Отменить" Click="Cancel" ToolTip="Вернуть сохранённые значения"/>
+       <Button Name="Remove" Content="Удалить профиль" Style="{StaticResource DangerButton}" Click="Delete" ToolTip="Убрать запись из панели без удаления сервиса"/>
+      </WrapPanel>
+     </StackPanel></Border>
+    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="0,0,12,0">
+      <TextBlock Name="Title" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold"/>
+      <TextBlock Name="SelectedRole" Foreground="{StaticResource GreenBrush}"/>
+      <!-- Summarize the current state before displaying individual entries. -->
+      <TextBlock Name="Summary"/>
+      <TextBlock Name="Method" Foreground="{StaticResource MutedBrush}"/>
+      <!-- Edit the selected tool definition. -->
+      <StackPanel Name="Editor">
+       <TextBlock Text="Название"/>
+       <TextBox Name="Label" MaxLength="80" TextChanged="Edited" ToolTip="Уникальное имя профиля"/>
+       <TextBlock Text="Назначение"/>
+       <TextBox Name="Description" MaxLength="300" TextWrapping="Wrap" TextChanged="Edited" ToolTip="Какие задачи решает модуль"/>
+       <TextBlock Text="Тип подключения"/>
+       <ComboBox Name="Kind" Padding="6,4" SelectionChanged="KindChanged" ToolTip="Docker для управления отдельным контейнером, HTTP или файл для диагностики"/>
+       <TextBlock Name="TargetLabel"/>
+       <TextBox Name="Target" TextChanged="Edited" ToolTip="Не вводите ключи, пароли и токены"/>
+       <TextBlock Text="Зависимости · проверяются перед запуском Docker"/>
+       <!-- Choose the services required by the selected tool. -->
+       <WrapPanel Name="Dependencies"/>
+      </StackPanel>
+      <TextBlock Name="Relations" Foreground="{StaticResource MutedBrush}"/>
+      
+      <TextBlock Foreground="{StaticResource MutedBrush}" Text="Выбор действует в менеджере модулей. Подключения в оболочках и движках настраиваются отдельно. Не храните здесь секреты."/>
+     </StackPanel>
+    </ScrollViewer>
+   </DockPanel>
+  </Border>
+ </Grid>
+ </DockPanel>
+</UserControl>

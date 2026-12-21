@@ -1,0 +1,43 @@
+<!-- Present the proposed changes before enabling a recovery action. -->
+<!-- Shared settings transfer and recovery view, also usable before the dashboard loads. -->
+<UserControl x:Class="AIControlPanel.RecoveryPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="{StaticResource CanvasBrush}" Foreground="{StaticResource TextBrush}">
+ <DockPanel Margin="22,16">
+  <DockPanel DockPanel.Dock="Top">
+   <Button x:Name="Leave" DockPanel.Dock="Right" Content="К обновлениям" Click="LeaveClick" ToolTip="Выйти без применения выбранного плана"/>
+   <TextBlock Text="Перенос и восстановление" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+  </DockPanel>
+  <StackPanel DockPanel.Dock="Bottom">
+   <TextBlock Name="Feedback" TextWrapping="Wrap" Margin="0,10,0,6" MaxHeight="86" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+   <WrapPanel HorizontalAlignment="Right">
+    <Button Name="All" Content="Выбрать все" Click="SelectAll" IsEnabled="False" ToolTip="Отметить все доступные файлы"/>
+    <Button Name="Apply" Content="Применить" Click="ApplyClick" IsEnabled="False" ToolTip="Просмотреть состав перед подтверждением" Style="{StaticResource PrimaryButton}"/>
+   </WrapPanel>
+  </StackPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Name="Scroll">
+   <StackPanel Margin="0,10,10,0">
+    <TextBlock Name="Intro" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+    <TextBlock Name="RootPath" TextWrapping="Wrap" Margin="0,6,0,10"/>
+    <WrapPanel>
+     <Button Content="Экспорт" Click="ExportClick" ToolTip="Выбрать сохранённые на диске настройки для переноса"/>
+     <Button Content="Импорт…" Click="ImportClick" ToolTip="Открыть доверенный файл .ruunconfig для проверки"/>
+     <Button Content="Проверить и исправить" Click="RepairClick" ToolTip="Для повреждённых файлов предложить проверенную .bak или стандартные значения"/>
+     <Button Content="Стандартные настройки" Click="ResetClick" ToolTip="Выбрать файлы для сброса к исходным значениям"/>
+     <Button Name="SkipPending" Content="Отложить план" Click="SkipClick" ToolTip="Сохранить незавершённый план отдельно и оставить текущие файлы на месте"/>
+     <!-- Offer recovery of a previously interrupted operation. -->
+     <Button Name="Pending" Content="Прерванная запись" Click="PendingClick" ToolTip="Проверить оставшийся план и завершить запись с подтверждением"/>
+    </WrapPanel>
+    <DockPanel Margin="0,10,0,0">
+     <Button DockPanel.Dock="Right" Content="Открыть копию" Name="OpenBackup" Click="BackupClick" ToolTip="Проверить локальный снимок и выбрать настройки для возврата"/>
+     <!-- List available restore points for inspection. -->
+     <ComboBox Name="Backups" DisplayMemberPath="Label" ToolTip="Снимки настроек в backups/panel"/>
+    </DockPanel>
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Margin="0,16,0,10"/>
+    <TextBlock Name="Heading" FontWeight="SemiBold" FontSize="{StaticResource SectionSize}" TextWrapping="Wrap"/>
+    <TextBlock Name="Notes" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,6"/>
+    <!-- Bind the result list to the filtered collection. -->
+    <StackPanel Name="Rows"/>
+   </StackPanel>
+  </ScrollViewer>
+ </DockPanel>
+</UserControl>

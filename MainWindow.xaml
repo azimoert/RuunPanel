@@ -1,0 +1,481 @@
+<!-- Coordinate navigation, dashboard polling and user commands in one window. The other MainWindow partial
+     files handle individual features and share this session's state. -->
+
+<Window x:Class="AIControlPanel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:primitives="clr-namespace:System.Windows.Controls.Primitives;assembly=PresentationFramework"
+        Title="Ruun Panel — пульт управления ИИ" Icon="Assets/RuunPanel.png" Width="1320" Height="920" MinWidth="980" MinHeight="720"
+        Background="{StaticResource CanvasBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="NavigationKey" Loaded="Window_Loaded" Closing="Window_Closing">
+  <Grid>
+  <Grid x:Name="FullPanel">
+    <DockPanel x:Name="Workspace">
+      <!-- Retain navigation access when the sidebar is collapsed. -->
+      <DockPanel x:Name="CompactBar" DockPanel.Dock="Top" Background="{StaticResource PanelBrush}" Margin="0,0,0,2">
+        <Button Content="☰  Разделы" x:Name="OpenNav" Click="ToggleNavigation" ToolTip="Открыть навигацию (F6)" Padding="12,5"/>
+        <Button DockPanel.Dock="Right" Content="Меню панели" Click="OpenDesktop" Padding="12,5" ToolTip="Избранное, компактный режим и трей"/>
+        <Button DockPanel.Dock="Right" Name="TopNotices" Content="Уведомления" Click="OpenInbox" Padding="12,5" ToolTip="Центр уведомлений · Ctrl+J"/>
+        <Button DockPanel.Dock="Right" Content="Поиск   Ctrl+K" Click="OpenFinder" Padding="12,5" ToolTip="Найти раздел, модуль или команду"/>
+        <TextBlock x:Name="ActiveTitle" VerticalAlignment="Center" FontWeight="SemiBold"/>
+      </DockPanel>
+    <Grid>
+    <!-- Reserve page hosts for content created by the main window. -->
+    <ContentControl x:Name="ShellHost" Visibility="Collapsed"/>
+    <ContentControl x:Name="InspectionHost" Visibility="Collapsed"/>
+    <ContentControl x:Name="OperationsHost" Visibility="Collapsed"/>
+    <ContentControl x:Name="MonitorHost" Visibility="Collapsed"/>
+    <!-- Compare memory use across inference and generation workloads. -->
+    <ScrollViewer x:Name="VramHost" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="22,16">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Обновить" Click="RefreshVram_Click" ToolTip="Перечитать метрики, GGUF, workflow и зависимости"/>
+          <TextBlock Text="Видеопамять" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+        </DockPanel>
+        <Border Background="{StaticResource PanelBrush}" Padding="18" CornerRadius="10" Margin="0,14,0,10">
+          <StackPanel>
+            <TextBlock x:Name="VramSummary" TextWrapping="Wrap" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold"/>
+            <ProgressBar x:Name="VramUsage" Background="{StaticResource CanvasBrush}" BorderThickness="0" Height="8" Margin="0,12" Maximum="100" ToolTip="Занято всеми приложениями на первом GPU NVIDIA"/>
+            <TextBlock x:Name="VramAdvice" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Border Background="{StaticResource PanelBrush}" Padding="18" CornerRadius="10">
+            <StackPanel>
+              <TextBlock Text="LLM · следующий запуск" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold"/>
+              <TextBlock x:Name="VramLlm" Margin="0,10" TextWrapping="Wrap" LineHeight="21"/>
+              <Button Content="Выбрать или выгрузить модель" HorizontalAlignment="Left" Click="VramModels_Click" ToolTip="Открыть управление моделями текущего движка. Ничего не останавливает."/>
+              <TextBlock x:Name="VramLlmLinks" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="2" Background="{StaticResource PanelBrush}" Padding="18" CornerRadius="10">
+            <StackPanel>
+              <TextBlock Text="Генерация · ComfyUI" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold"/>
+              <TextBlock x:Name="VramGen" Margin="0,10" TextWrapping="Wrap" LineHeight="21"/>
+              <WrapPanel>
+                <Button x:Name="VramRelease" Content="Выгрузить модели" Click="ReleaseMemory_Click" ToolTipService.ShowOnDisabled="True" ToolTip="Только ComfyUI при подтверждённой пустой очереди. Сервер останется работать."/>
+                <Button Content="Настроить" Click="VramGeneration_Click" ToolTip="Изменить размеры, число кадров или режим VAE"/>
+              </WrapPanel>
+              <TextBlock x:Name="VramGenLinks" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <TextBlock Margin="0,14" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Text="Оценка GGUF предполагает полную загрузку и KV FP16 без рабочих буферов. Уже загруженные веса могут учитываться повторно. Связи показывают настройки профилей, а не активные запросы. Панель не освобождает память автоматически."/>
+      </StackPanel>
+    </ScrollViewer>
+    <ContentControl x:Name="TasksHost" Visibility="Collapsed"/>
+    <ContentControl x:Name="AddonsHost" Visibility="Collapsed"/>
+    <ContentControl x:Name="GalleryHost" Visibility="Collapsed"/>
+    <ContentControl x:Name="GenerationHost" Visibility="Collapsed"/>
+    <ContentControl x:Name="ModelsHost" Visibility="Collapsed"/>
+    <ContentControl x:Name="EngineHost" Visibility="Collapsed"/>
+    <ContentControl x:Name="UpdateHost" Visibility="Collapsed"/>
+    <ContentControl x:Name="SettingsHost" Visibility="Collapsed"/>
+    <DockPanel x:Name="Links" Visibility="Collapsed" Margin="24,16,24,16">
+     <DockPanel DockPanel.Dock="Top">
+      <Image Source="Assets/RuunPanel.png" Width="46" Height="46" Margin="0,0,14,0"/>
+      <StackPanel>
+       <TextBlock Name="AboutVersion" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+       <TextBlock Text="Панель управления локальным ИИ   ·   Автор оригинала — azimoert   ·   MIT" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+      </StackPanel>
+     </DockPanel>
+     <WrapPanel Name="AboutTabs" DockPanel.Dock="Top" Margin="0,14,0,8">
+      <Button Content="Справка" Click="SelectAbout" ToolTip="Начало работы и клавиши · F1"/>
+      <Button Content="Ссылки" Click="SelectAbout" ToolTip="Сайты проектов и инструменты"/>
+      <Button Content="История версий" Click="SelectAbout" ToolTip="Изменения от 0.6.0.1 до текущей версии"/>
+      <Button Content="Лицензия" Click="SelectAbout" ToolTip="Условия использования и авторство"/>
+     </WrapPanel>
+     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+      <Button DockPanel.Dock="Right" Content="Сбросить" Click="ResetAbout" ToolTip="Очистить поиск"/>
+      <TextBox Name="AboutQuery" TextChanged="FilterAbout" Padding="8,5" ToolTip="Поиск на выбранной вкладке · Ctrl+F" AutomationProperties.Name="Поиск на выбранной вкладке"/>
+     </DockPanel>
+     <ScrollViewer Name="AboutScroll" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+       <TextBlock Name="AboutHint" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,10"/>
+       <StackPanel Name="AboutCards"/>
+       <WrapPanel x:Name="LinkList"/>
+       <TextBlock Name="AboutEmpty" Text="Совпадений нет. Измените запрос или сбросьте поиск." TextWrapping="Wrap"/>
+      </StackPanel>
+     </ScrollViewer>
+    </DockPanel>
+    <!-- Combine stack status with commands for individual modules. -->
+    <Grid x:Name="Dashboard" Margin="22,14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <Grid Grid.Row="0" Margin="0,0,0,18">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="Обзор" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+        <TextBlock x:Name="ProfileLine" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button Content="Проверить состояние" ToolTip="Проверить состояние всех модулей" Style="{StaticResource QuietButton}" Click="Refresh_Click" />
+        <Button Content="Запустить стек" ToolTipService.ShowOnDisabled="True" ToolTip="Показать план запуска оболочки, движка, ComfyUI, OmniRoute и зависимостей без выполнения." Style="{StaticResource PrimaryButton}" Click="StartAll_Click" />
+        <Button Content="Остановить стек" ToolTipService.ShowOnDisabled="True" ToolTip="Показать план остановки, связи и активные задания до подтверждения." Style="{StaticResource DangerButton}" Margin="0" Click="StopAll_Click" />
+      </StackPanel>
+    </Grid>
+
+    <Border Grid.Row="1" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12,7" Margin="0,0,0,9">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Ellipse x:Name="OverallDot" Width="11" Height="11" Fill="{StaticResource MutedBrush}" VerticalAlignment="Top" Margin="0,5,12,0" />
+        <StackPanel Grid.Column="1">
+          <TextBlock x:Name="OverallSummary" Text="Собираю состояние…" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold" />
+          <TextBlock x:Name="OverallDetail" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" Text="" Foreground="{StaticResource MutedBrush}" Margin="0,5,0,0" />
+        </StackPanel>
+        <TextBlock x:Name="LastRefresh" Grid.Column="2" Text="" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Top" />
+      </Grid>
+    </Border>
+
+    <!-- Group host measurements so users can hide them together. -->
+    <ItemsControl x:Name="MetricsPanel" Grid.Row="2" Margin="0,0,0,10">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><primitives:UniformGrid Columns="4" /></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="12,7" Margin="0,0,10,0">
+        <StackPanel><TextBlock Text="GPU" Foreground="{StaticResource MutedBrush}"/><TextBlock x:Name="GpuValue" Text="—" TextWrapping="Wrap" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold" Margin="0,6,0,0"/><TextBlock x:Name="GpuDetail" MaxHeight="38" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" Text="" Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" Margin="0,4,0,0" TextWrapping="Wrap"/></StackPanel>
+      </Border>
+      <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="12,7" Margin="0,0,10,0">
+        <StackPanel><TextBlock Text="Процессор" Foreground="{StaticResource MutedBrush}"/><TextBlock x:Name="CpuValue" Text="—" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold" Margin="0,6,0,0"/><TextBlock Text="Общая загрузка CPU" Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" Margin="0,4,0,0"/></StackPanel>
+      </Border>
+      <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="12,7" Margin="0,0,10,0">
+        <StackPanel><TextBlock Text="Оперативная память" Foreground="{StaticResource MutedBrush}"/><TextBlock x:Name="RamValue" Text="—" TextWrapping="Wrap" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold" Margin="0,6,0,0"/><TextBlock x:Name="RamDetail" Text="" Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" Margin="0,4,0,0"/></StackPanel>
+      </Border>
+      <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="12,7" Margin="0">
+        <StackPanel><TextBlock Text="Свободно на дисках" Foreground="{StaticResource MutedBrush}"/><TextBlock x:Name="DiskValue" Text="—" TextWrapping="Wrap" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold" Margin="0,6,0,0"/><TextBlock Text="Система и панель" Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" Margin="0,4,0,0"/></StackPanel>
+      </Border>
+    </ItemsControl>
+
+    <Grid Grid.Row="3">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,7">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <TextBlock Text="Поиск" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+          <!-- Narrow the dashboard by text, favorites or service state. -->
+          <TextBox x:Name="ModuleQuery" Width="178" Margin="8,0,15,0" ToolTip="Название, ID, описание или группа · Ctrl+F" AutomationProperties.Name="Поиск модулей" TextChanged="FilterOverview"/>
+          <CheckBox x:Name="OnlyStars" Content="Избранное" VerticalAlignment="Center" Click="FilterOverview"/>
+          <CheckBox x:Name="OnlyIssues" Content="Проблемы" ToolTip="Предупреждения, неизвестное состояние, неполная группа или отсутствующий контейнер" Margin="14,0" VerticalAlignment="Center" Click="FilterOverview"/>
+          <Button Content="Сбросить" Click="ResetOverview" Padding="10,5" Margin="0" ToolTip="Сбросить поиск и фильтры, сохранив избранное"/>
+        </StackPanel>
+        <TextBlock Text="Модули" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <TextBlock x:Name="ModuleCount" Margin="10,0" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+      </DockPanel>
+      <!-- Scroll module rows independently of the console. -->
+      <ScrollViewer Grid.Row="1" x:Name="ModuleScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl ItemsSource="{Binding Sections}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid>
+              <Expander IsExpanded="True" MinHeight="38" Foreground="{StaticResource TextBrush}" Margin="0,0,13,10">
+                <Expander.Header>
+                  <StackPanel Orientation="Horizontal" Margin="5,4,0,7">
+                    <TextBlock Text="{Binding Title}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" FontSize="16"/>
+                    <TextBlock Text="{Binding DisplayItems.Length}" Foreground="{StaticResource MutedBrush}" Margin="9,0,16,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding Hint}" MaxWidth="145" TextTrimming="CharacterEllipsis" ToolTip="{Binding Hint}" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                  </StackPanel>
+                </Expander.Header>
+                <ItemsControl ItemsSource="{Binding DisplayItems}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Margin="0,0,0,4">
+                        <Border.Style>
+                          <Style TargetType="Border">
+                            <Setter Property="Padding" Value="10,6"/>
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding DenseRows,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Padding" Value="8,2"/></DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </Border.Style>
+                        <StackPanel>
+                          <DockPanel>
+                            <Button Content="{Binding Star}" FontSize="19" Foreground="{StaticResource AccentBrush}" Click="OverviewStar" Padding="7,2" Style="{StaticResource QuietButton}" ToolTip="Добавить в избранное или убрать" AutomationProperties.Name="Избранное"/>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                              <TextBlock Text="{Binding State}" Foreground="{Binding StatusBrush}" VerticalAlignment="Center" MaxWidth="190" TextTrimming="CharacterEllipsis" ToolTip="{Binding Detail}" Margin="10,0,16,0"/>
+                              <Button Content="Запустить" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding StartHint}" Visibility="{Binding StartVisibility}" Padding="11,6" Style="{StaticResource QuietButton}" Tag="{Binding Id}" IsEnabled="{Binding CanStart}" Click="StartModule_Click" />
+                              <Button Content="Остановить" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding StopHint}" Visibility="{Binding StopVisibility}" Padding="11,6" Style="{StaticResource QuietButton}" Tag="{Binding Id}" IsEnabled="{Binding CanStop}" Click="StopModule_Click" />
+                            <Button Content="↻" FontSize="17" Padding="9,4" ToolTip="Обновить статус модуля" AutomationProperties.Name="Обновить статус модуля" Style="{StaticResource QuietButton}" Click="RefreshModule_Click"/>
+                              <CheckBox x:Name="More" Content="Детали" IsChecked="{Binding Expanded,Mode=TwoWay}" VerticalAlignment="Center" ToolTip="Статус, параметры запуска и дополнительные команды"/>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" ToolTip="{Binding Detail}">
+                              <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                              <TextBlock Text="{Binding Subtitle}" FontSize="13" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis">
+                                <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
+                                  <MultiDataTrigger><MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding DenseRows,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"/>
+                                    <Condition Binding="{Binding IsChecked,ElementName=More}" Value="False"/>
+                                  </MultiDataTrigger.Conditions><Setter Property="Visibility" Value="Collapsed"/></MultiDataTrigger>
+                                </Style.Triggers></Style></TextBlock.Style>
+                              </TextBlock>
+                            </StackPanel>
+                          </DockPanel>
+                          <StackPanel Margin="45,6,0,3">
+                            <StackPanel.Style><Style TargetType="StackPanel"><Style.Triggers><DataTrigger Binding="{Binding IsChecked,ElementName=More}" Value="False"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></StackPanel.Style>
+                            <TextBlock Text="{Binding Detail}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,5"/>
+                            <TextBlock Text="{Binding ModelLabel}" TextTrimming="CharacterEllipsis" ToolTip="{Binding ModelLabel}" Foreground="{StaticResource GreenBrush}"/>
+                            <WrapPanel Margin="0,0,0,9" ToolTip="При следующем запуске или перезапуске. Закрытие консоли останавливает движок.">
+                              <WrapPanel.Style>
+                                <Style TargetType="WrapPanel">
+                                  <Style.Triggers><DataTrigger Binding="{Binding DirectModel}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding HasLaunchOptions}" Value="False"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+                                </Style>
+                              </WrapPanel.Style>
+                              <ComboBox Width="145" Padding="6,4" SelectedIndex="{Binding LaunchMode, Mode=TwoWay}" Margin="0,0,8,0">
+                                <ComboBox.Style>
+                                  <!-- Style selection controls consistently with the text fields. -->
+                                  <Style TargetType="ComboBox" BasedOn="{StaticResource FieldCombo}">
+                                    <Style.Triggers><DataTrigger Binding="{Binding ManualLaunch}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+                                  </Style>
+                                </ComboBox.Style>
+                                <ComboBoxItem Content="В фоне"/><ComboBoxItem Content="С консолью"/>
+                              </ComboBox>
+                              <ComboBox Width="226" Padding="6,4" ToolTip="{Binding SelectedPreset}" ItemsSource="{Binding Presets}" SelectedItem="{Binding SelectedPreset, Mode=TwoWay}"/>
+                            </WrapPanel>
+                            <WrapPanel Margin="0,0,0,8">
+                              <WrapPanel.Style>
+                                <Style TargetType="WrapPanel">
+                                  <Style.Triggers><DataTrigger Binding="{Binding DirectModel}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding IsKobold}" Value="False"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+                                </Style>
+                              </WrapPanel.Style>
+                              <Button Content="Найти пресеты" Style="{StaticResource QuietButton}" Click="FindPresets_Click" ToolTip="Найти файлы .kcpps рядом с koboldcpp.exe"/>
+                              <TextBlock VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}">
+                                <TextBlock.Style>
+                                  <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                      <DataTrigger Binding="{Binding ManualLaunch}" Value="True"><Setter Property="Text" Value="Запуск откроет окно настройки"/></DataTrigger>
+                                      <DataTrigger Binding="{Binding MissingPreset}" Value="True"><Setter Property="Text" Value="Файл не найден. Выберите пресет."/></DataTrigger>
+                                    </Style.Triggers>
+                                  </Style>
+                                </TextBlock.Style>
+                              </TextBlock>
+                            </WrapPanel>
+                            <WrapPanel Orientation="Horizontal">
+                            
+                            
+                            <Button Content="Перезапустить" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding RestartHint}" Style="{StaticResource QuietButton}" Tag="{Binding Id}" IsEnabled="{Binding CanRestart}" Click="RestartModule_Click" />
+                            <Button Content="Освободить VRAM" ToolTipService.ShowOnDisabled="True" ToolTip="Выгрузить модели ComfyUI при пустой очереди. Память LLM-движка сохранится." Tag="{Binding Id}" IsEnabled="{Binding CanReleaseMemory}" Click="ReleaseMemory_Click">
+                              <Button.Style>
+                                <!-- Share focus, hover and disabled states across action buttons. -->
+                                <Style TargetType="Button" BasedOn="{StaticResource QuietButton}">
+                                  <Setter Property="Visibility" Value="Visible" />
+                                  <Style.Triggers><DataTrigger Binding="{Binding ShowReleaseMemory}" Value="False"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger></Style.Triggers>
+                                </Style>
+                              </Button.Style>
+                            </Button>
+                          </WrapPanel>
+                          </StackPanel>
+                        </StackPanel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Expander>
+              <StackPanel Orientation="Horizontal" Visibility="{Binding Controls}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,20,0">
+                <TextBlock Text="{Binding Summary}" MaxWidth="144" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="{StaticResource MutedBrush}" ToolTip="Статус выбранной оболочки. Детали доступны на карточках."/>
+                <Button Content="Запустить оболочку" Click="StartShell_Click" IsEnabled="{Binding CanStart}" Padding="12,5"
+                        ToolTipService.ShowOnDisabled="True" Style="{StaticResource PrimaryButton}"
+                        ToolTip="Запустить выбранную оболочку и её зависимости. Настройка доступна на вкладке «Оболочки»."/>
+                <Button Content="Остановить оболочку" Click="StopShell_Click" IsEnabled="{Binding CanStop}" Padding="12,5"
+                        ToolTipService.ShowOnDisabled="True" Style="{StaticResource QuietButton}"
+                        ToolTip="Остановить выбранную оболочку и её собственные службы. Текущие запросы прервутся. Общие зависимости останутся работать."/>
+              </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- Keep session output accessible from the dashboard. -->
+    <Expander Grid.Row="4" x:Name="LogPanel" VerticalContentAlignment="Stretch" IsExpanded="False"
+              Foreground="{StaticResource AccentBrush}" Margin="0,8,0,0" FontWeight="SemiBold">
+      <Expander.Header>
+        <StackPanel Orientation="Horizontal" ToolTip="Потяните за границу над фильтрами или нажмите «Развернуть». При нехватке места скрываются метрики и сводка. События с начала сеанса или последней очистки экрана. В консоли видны последние 500 записей.">
+          <TextBlock Text="Консоль" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+          <Border Background="#38212B" CornerRadius="6" Padding="9,3" Margin="14,0,6,0">
+            <TextBlock Foreground="{StaticResource RedBrush}" Text="Ошибки · 0" x:Name="ErrorBadge"/>
+          </Border>
+          <Border Background="#352E1B" CornerRadius="6" Padding="9,3">
+            <TextBlock Foreground="#FFD75C" Text="Предупреждения · 0" x:Name="WarningBadge"/>
+          </Border>
+          <TextBlock x:Name="LogFailure" Foreground="{StaticResource RedBrush}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Expander.Header>
+      <DockPanel Margin="0,5,0,0">
+        <!-- Let the user allocate more vertical space to the log. -->
+        <primitives:Thumb DockPanel.Dock="Top" x:Name="ConsoleGrip" Cursor="SizeNS" Height="12" DragDelta="ConsoleDrag" ToolTip="Потяните вверх или вниз для изменения высоты консоли">
+          <primitives:Thumb.Template><ControlTemplate TargetType="primitives:Thumb">
+            <Grid Background="Transparent"><Border Height="4" Width="110" Background="{StaticResource MutedBrush}" CornerRadius="2"/></Grid>
+          </ControlTemplate></primitives:Thumb.Template>
+        </primitives:Thumb>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,5">
+          <Button DockPanel.Dock="Right" Content="Очистить экран" ToolTip="Очистить только консоль пульта" Style="{StaticResource QuietButton}" Click="ClearConsole_Click"/>
+          <CheckBox x:Name="AutoScroll" Content="Автопрокрутка" IsChecked="True" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+          <Button DockPanel.Dock="Right" Content="Удалить логи" ToolTipService.ShowOnDisabled="True" ToolTip="Удаляет журналы сеансов, включая текущий, после подтверждения. Отдельные логи движков остаются." Style="{StaticResource DangerButton}" Click="DeleteLogs_Click"/>
+          <Button DockPanel.Dock="Right" Content="Папка логов" ToolTipService.ShowOnDisabled="True" ToolTip="Открыть папку журналов в Проводнике" Style="{StaticResource QuietButton}" Click="OpenLogs_Click"/>
+          <TextBlock Text="Хранить" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="16,0,8,0"/>
+          <ComboBox x:Name="Retention" Width="140" HorizontalAlignment="Left" VerticalAlignment="Center" Padding="6,4" ToolTip="Срок с последней записи. Проверка при запуске, смене срока и каждый час."/>
+        </DockPanel>
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,5">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="160"/><ColumnDefinition Width="150"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <!-- Filter the displayed entries without discarding session data. -->
+          <ComboBox x:Name="LogLevel" Padding="6,4" ToolTip="Уровень события. Счётчики сверху относятся ко всему сеансу."/>
+          <ComboBox x:Name="LogSource" Grid.Column="1" Margin="6,0" Padding="6,4" ToolTip="Источник события"/>
+          <Grid Grid.Column="2">
+            <TextBox x:Name="LogSearch" Padding="6,4" ToolTip="Поиск по тексту, источнику и времени без учёта регистра" VerticalContentAlignment="Center"/>
+            <TextBlock Text="Поиск в консоли" Foreground="#586475" Margin="9,0" IsHitTestVisible="False" VerticalAlignment="Center">
+              <TextBlock.Style><Style TargetType="TextBlock">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=LogSearch}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+              </Style></TextBlock.Style>
+            </TextBlock>
+          </Grid>
+          <TextBlock x:Name="LogCount" Grid.Column="3" Margin="8,0" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" ToolTip="Совпадения из последних 500 записей"/>
+          <Button Grid.Column="4" Content="Сбросить" Click="ResetFilters_Click" ToolTip="Показать все записи без очистки консоли" Style="{StaticResource QuietButton}"/>
+          <Button Grid.Column="5" x:Name="MaxConsole" Content="Развернуть" Click="MaxConsole_Click" ToolTip="Развернуть консоль на весь обзор или вернуть прежний размер"/>
+        </Grid>
+        <RichTextBox x:Name="LogView" IsUndoEnabled="False" IsReadOnly="True" Height="128" Background="#080D14" Foreground="#CDE3F8"
+                 BorderBrush="{StaticResource BorderBrush}" FontFamily="Consolas" FontWeight="Normal" FontSize="13"
+                 Padding="8,4" VerticalScrollBarVisibility="Auto">
+          <FlowDocument PagePadding="0"/>
+        </RichTextBox>
+      </DockPanel>
+    </Expander>
+    <Border Grid.Row="5" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="11" Padding="9,9" Margin="0,12,0,0">
+      <DockPanel>
+        <TextBlock Text="Последнее действие" Foreground="{StaticResource MutedBrush}" DockPanel.Dock="Left" Margin="0,0,12,0" />
+        <TextBlock x:Name="ActivityText" Text="Ожидаю команды." TextTrimming="CharacterEllipsis" />
+      </DockPanel>
+    </Border>
+  </Grid>
+    </Grid>
+  </DockPanel>
+    <Border x:Name="Shade" Background="#7005080C" Visibility="Collapsed" MouseLeftButtonDown="DismissNavigation"/>
+    <!-- Group destinations beside the active workspace. -->
+    <Border x:Name="Sidebar" Width="192" HorizontalAlignment="Left" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0" Padding="10,10">
+      <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="4,0,0,0">
+          <Button DockPanel.Dock="Right" Content="‹" FontSize="18" Click="ToggleNavigation" Padding="9,1" Margin="0" ToolTip="Свернуть навигацию (F6)" AutomationProperties.Name="Свернуть навигацию"/>
+          <Image Source="Assets/RuunPanel.png" Width="29" Height="29" Margin="0,0,8,0"/>
+          <TextBlock Text="Ruun Panel" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center"/>
+        </DockPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+          <Button Name="SideNotices" Content="Уведомления" Click="OpenInbox" Margin="0,3,0,0" Padding="6,5" ToolTip="Центр уведомлений · Ctrl+J"/>
+          <Button Content="Поиск     Ctrl+K" Click="OpenFinder" Margin="0,3,0,0" Padding="8,5" ToolTip="Найти раздел, модуль или команду"/>
+          <Button Content="Меню панели" Click="OpenDesktop" ToolTip="Избранное, компактный режим, трей и справка" Margin="0,6,0,3" Padding="8,6"/>
+          <TextBlock x:Name="VersionText" HorizontalAlignment="Center" FontSize="{StaticResource CaptionSize}" Foreground="{StaticResource MutedBrush}"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel x:Name="Nav" RadioButton.Click="NavClicked">
+            <StackPanel.Resources>
+            <Style TargetType="RadioButton">
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Surface" Background="Transparent" CornerRadius="7" Cursor="Hand" Padding="11,5">
+                      <DockPanel>
+                        <Path x:Name="Symbol" Width="18" Height="18" Margin="0,0,10,0" Data="{Binding Tag,RelativeSource={RelativeSource TemplatedParent}}" Stretch="Uniform" Stroke="{StaticResource MutedBrush}" StrokeThickness="1.55" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                        <ContentPresenter VerticalAlignment="Center" TextElement.Foreground="{StaticResource TextBrush}"/>
+                      </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="{StaticResource AccentBrush}"/><Setter TargetName="Surface" Property="BorderThickness" Value="1"/></Trigger>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="{StaticResource PanelRaisedBrush}"/></Trigger>
+                      <Trigger Property="IsChecked" Value="True"><Setter TargetName="Symbol" Property="Stroke" Value="{StaticResource AccentBrush}"/><Setter TargetName="Surface" Property="Background" Value="#23464B"/></Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </StackPanel.Resources>
+          <TextBlock Text="РАБОТА" Margin="11,11,0,4" FontSize="{StaticResource CaptionSize}" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}"/>
+          <RadioButton x:Name="Home" Tag="M3 11 L12 3 21 11 M5 10 V21 H10 V15 H14 V21 H19 V10" Content="Обзор" ToolTip="Состояние компьютера и управление модулями" Checked="Navigate"/>
+          <RadioButton x:Name="GenerationTab" Tag="M3 8 V21 H19 V12 M3 18 L9 12 13 16 16 13 19 16 M16 2 L17.5 6 22 7.5 17.5 9 16 13 14.5 9 10 7.5 14.5 6 Z M5 3 V7 M3 5 H7" Content="Генерация" ToolTip="Профили ComfyUI, проверка workflow и запуск задания" Checked="Navigate"/>
+          <RadioButton x:Name="OperationsTab" Tag="M3 5 H5 M9 5 H21 M3 12 H5 M9 12 H21 M3 19 H5 M9 19 H16" Content="Очередь" ToolTip="Центр задач · выполнение, отмена и результаты" Checked="Navigate"/>
+          <RadioButton x:Name="GalleryTab" Tag="M3 4 H21 V20 H3 Z M3 17 L9 11 14 16 17 13 21 17 M17 8 A1.5 1.5 0 1 1 14 8 A1.5 1.5 0 1 1 17 8" Content="Галерея" ToolTip="Результаты, история запросов и повтор генерации" Checked="Navigate"/>
+          <TextBlock Text="КОНФИГУРАЦИЯ" Margin="11,11,0,4" FontSize="{StaticResource CaptionSize}" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}"/>
+          <RadioButton x:Name="TasksTab" Tag="M7 5 H4 V21 H20 V5 H17 M8 3 H16 V7 H8 Z M8 13 L11 16 16 11" Content="Профили задач" ToolTip="Наборы профилей для разных задач и возврат предыдущего выбора" Checked="Navigate"/>
+          <RadioButton x:Name="ShellTab" Tag="M2 4 H22 V20 H2 Z M2 9 H22 M6 6.5 H7 M10 6.5 H11" Content="Оболочки" ToolTip="Профили запуска и общие зависимости" Checked="Navigate"/>
+          <RadioButton x:Name="EngineTab" Tag="M5 5 H19 V19 H5 Z M9 9 H15 V15 H9 Z M9 2 V5 M15 2 V5 M9 19 V22 M15 19 V22 M2 9 H5 M2 15 H5 M19 9 H22 M19 15 H22" Content="Движки" ToolTip="Локальные LLM-серверы и зависимости" Checked="Navigate"/>
+          <RadioButton x:Name="ModelsTab" Tag="M12 2 L22 7 12 12 2 7 Z M2 12 L12 17 22 12 M2 17 L12 22 22 17" Content="Модели" ToolTip="Каталог и управление загрузкой" Checked="Navigate"/>
+          <RadioButton x:Name="AddonsTab" Tag="M3 3 H10 V10 H3 Z M14 14 H21 V21 H14 Z M3 14 H10 V21 H3 Z M14 6.5 H21 M17.5 3 V10" Content="Модули" ToolTip="Дополнительные сервисы, зависимости и диагностика" Checked="Navigate"/>
+          <TextBlock Text="СИСТЕМА" Margin="11,11,0,4" FontSize="{StaticResource CaptionSize}" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}"/>
+          <RadioButton x:Name="MonitorTab" Tag="M2 13 H7 L10 4 14 20 17 11 H22" Content="Мониторинг" ToolTip="История нагрузки, датчики и замеры производительности" Checked="Navigate"/>
+          <RadioButton x:Name="VramTab" Tag="M2 6 H22 V17 H2 Z M6 10 V13 M10 10 V13 M14 10 V13 M18 10 V13 M5 17 V20 M9 17 V20 M13 17 V20 M17 17 V20" Content="Видеопамять" ToolTip="Свободная видеопамять, прогноз загрузки и выгрузка" Checked="Navigate"/>
+          <RadioButton x:Name="InspectionTab" Tag="M17 10 A7 7 0 1 1 3 10 A7 7 0 1 1 17 10 M15 15 L22 22 M7 10 L9 12 13 8" Content="Диагностика" ToolTip="Проверки, рекомендации и экспорт отчёта" Checked="Navigate"/>
+          <RadioButton x:Name="Versions" Tag="M4 10 A8 8 0 0 1 19 7 L21 10 M21 4 V10 H15 M20 14 A8 8 0 0 1 5 17 L3 14 M3 20 V14 H9" Content="Обновления" ToolTip="Версии, перенос конфигурации, восстановление и откат" Checked="Navigate"/>
+          <TextBlock Text="СПРАВКА И ПУТИ" Margin="11,11,0,4" FontSize="{StaticResource CaptionSize}" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}"/>
+          <RadioButton x:Name="ResourcesTab" Tag="M12 2 A10 10 0 1 1 11.99 2 M12 11 V17 M12 7 V8" Content="О программе" ToolTip="Справка по F1, ссылки, история версий и лицензия" Checked="Navigate"/>
+          <RadioButton x:Name="Paths" Tag="M3 6 H8 M12 6 H21 M3 12 H14 M18 12 H21 M3 18 H6 M10 18 H21 M8 4 H12 V8 H8 Z M14 10 H18 V14 H14 Z M6 16 H10 V20 H6 Z" Content="Настройки" ToolTip="Настроить профиль, найти программы, загрузить инструменты и изменить пути" Checked="Navigate"/>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </Grid>
+  <local:DesktopView xmlns:local="clr-namespace:AIControlPanel" x:Name="Desk" Visibility="Collapsed"/>
+  <!-- Overlay command search without changing the current page. -->
+  <Grid x:Name="Finder" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle" Margin="0">
+    <Border Background="#B0060910" MouseLeftButtonDown="CancelFinder"/>
+    <Border MaxWidth="610" MaxHeight="480" Padding="16" Margin="14" VerticalAlignment="Center" CornerRadius="12" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+      <DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+          <Button DockPanel.Dock="Right" Click="CancelFinder" Content="Закрыть   Esc" Padding="10,5" Margin="10,0,0,0"/>
+          <TextBlock Text="Поиск по панели" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Разделы, профили, модули и команды" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0"/>
+        <TextBox DockPanel.Dock="Top" x:Name="FinderQuery" Margin="0,8,0,8" Padding="10,8" TextChanged="FindMatches" AutomationProperties.Name="Глобальный поиск" ToolTip="Разделы, модули, команды и их описания"/>
+        <TextBlock x:Name="FinderHint" DockPanel.Dock="Bottom" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="13"/>
+        <ListBox x:Name="Matches" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+              <Border x:Name="Hit" Background="Transparent" CornerRadius="6" Padding="10,7" Cursor="Hand">
+                <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Kind}" Foreground="{StaticResource MutedBrush}" Margin="12,0,0,0"/>
+                  <TextBlock Text="{Binding Label}" Foreground="{StaticResource TextBrush}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Label}"/></DockPanel>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hit" Property="Background" Value="#243445"/></Trigger>
+                <Trigger Property="IsSelected" Value="True"><Setter TargetName="Hit" Property="Background" Value="#23464B"/></Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+            <EventSetter Event="MouseLeftButtonUp" Handler="ChooseHit"/>
+          </Style></ListBox.ItemContainerStyle>
+        </ListBox>
+      </DockPanel>
+    </Border>
+  </Grid>
+  <!-- Show recent events without leaving the active view. -->
+  <local:NotificationCenter xmlns:local="clr-namespace:AIControlPanel" x:Name="Inbox" Visibility="Collapsed"/>
+  <!-- Present the planned service changes for review before execution. -->
+  <Grid x:Name="StackOverlay" Visibility="Collapsed" Background="#99000000" KeyboardNavigation.TabNavigation="Cycle">
+    <Border Background="{StaticResource PanelBrush}" MaxWidth="660" MaxHeight="600" Margin="36" Padding="24" CornerRadius="12" VerticalAlignment="Center">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Top" x:Name="StackHeading" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold"/>
+        <TextBlock DockPanel.Dock="Top" x:Name="StackHint" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,6,0,14"/>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+          <Button x:Name="StackCancel" Content="Закрыть" Click="StackChoice" ToolTip="Вернуться без выполнения команд · Esc"/>
+          <Button x:Name="StackConfirm" Style="{StaticResource PrimaryButton}" Click="StackChoice" ToolTip="Повторно проверить и выполнить показанные действия"/>
+        </StackPanel>
+        <ScrollViewer x:Name="StackScroll" VerticalScrollBarVisibility="Auto">
+          <TextBlock x:Name="StackBody" TextWrapping="Wrap" Margin="0,0,12,0"/>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </Grid>
+  </Grid>
+</Window>

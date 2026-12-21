@@ -1,0 +1,105 @@
+<!-- Manage chat frontend profiles and their dependencies. Check a proposed configuration before choosing
+     which frontend the dashboard controls. -->
+
+<UserControl x:Class="AIControlPanel.ShellsPage"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Foreground="{StaticResource TextBrush}">
+ <UserControl.Resources>
+  <!-- Keep editable fields legible against the dark panel background. -->
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="{StaticResource CanvasBrush}"/>
+   <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+   <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+   <Setter Property="CaretBrush" Value="White"/>
+   <Setter Property="Padding" Value="9,7"/>
+  </Style>
+  <Style TargetType="TextBlock">
+   <Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="Margin" Value="0,10,0,6"/>
+  </Style>
+ </UserControl.Resources>
+ <DockPanel>
+  <!-- Keep page feedback visible while the user edits the form. -->
+  <ui:PageFeedback xmlns:ui="clr-namespace:AIControlPanel" x:Name="Banner" DockPanel.Dock="Top"/>
+
+ <Grid Margin="24,10,24,20">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="250"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <DockPanel Margin="0,0,20,0">
+   <TextBlock DockPanel.Dock="Top" Text="Оболочки" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+   <!-- Distinguish the saved active profile from the current selection. -->
+   <TextBlock DockPanel.Dock="Top" x:Name="ActiveLabel" Foreground="{StaticResource GreenBrush}" Margin="0,0,0,18"/>
+   <Button DockPanel.Dock="Bottom" Margin="0,14,0,0" Content="+ Добавить оболочку" Click="Add" ToolTip="Новый профиль Windows или Docker Compose"/>
+   <!-- Select a profile to inspect or edit its settings. -->
+   <ListBox x:Name="Profiles" Background="{StaticResource PanelBrush}" BorderThickness="0" Foreground="{StaticResource TextBrush}"
+            DisplayMemberPath="Name" SelectionChanged="Selected" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+    <ListBox.ItemContainerStyle>
+     <Style TargetType="ListBoxItem">
+      <Setter Property="Template">
+       <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+         <Border Background="{TemplateBinding Background}" Margin="5" Padding="12,8" CornerRadius="7">
+          <ContentPresenter/>
+         </Border>
+         <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#243445"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#23464B"/></Trigger>
+         </ControlTemplate.Triggers>
+        </ControlTemplate>
+       </Setter.Value>
+      </Setter>
+     </Style>
+    </ListBox.ItemContainerStyle>
+   </ListBox>
+  </DockPanel>
+  <Border Grid.Column="1" Background="{StaticResource PanelBrush}" CornerRadius="10" Padding="22,10,22,18">
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Bottom">
+     <TextBlock x:Name="Notice" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" Foreground="{StaticResource MutedBrush}" MaxHeight="76"/>
+     <WrapPanel>
+      <Button Content="Сохранить и выбрать" Click="Activate" Style="{StaticResource PrimaryButton}" ToolTip="Применить профиль без запуска и остановки программ"/>
+      <Button Content="Сохранить" Click="Save" ToolTip="Сохранить параметры без смены активной оболочки"/>
+      <Button Content="Проверить" Click="Check" ToolTip="Проверить файл, зависимости и план запуска без сохранения и запуска программ"/>
+      <Button Content="Отменить" Click="Reset" ToolTip="Отменить несохранённые изменения формы"/>
+     </WrapPanel>
+    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="0,0,12,0">
+      <TextBlock Text="Профиль запуска" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold"/>
+      <TextBlock Text="Чтобы сменить оболочку, нажмите «Сохранить и выбрать». Работающие программы останутся открытыми. Черновики хранятся до закрытия панели." Foreground="{StaticResource MutedBrush}" Margin="0,0,0,10"/>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="210"/></Grid.ColumnDefinitions>
+       <StackPanel Margin="0,0,14,0"><TextBlock Text="Название"/><TextBox x:Name="Label" MaxLength="40"/></StackPanel>
+       <StackPanel Grid.Column="1"><TextBlock Text="Тип запуска"/><ComboBox x:Name="Kind" Padding="8,7" SelectionChanged="KindChanged"/></StackPanel>
+      </Grid>
+      <TextBlock x:Name="PathLabel"/>
+      <DockPanel>
+       <Button DockPanel.Dock="Right" x:Name="Browse" Margin="8,0,0,0" Click="PickFile" Content="Обзор…" ToolTip="Выбирайте только доверенные файлы"/>
+       <TextBox x:Name="Location" VerticalContentAlignment="Center"/>
+      </DockPanel>
+      <!-- Collect connection details for a local server. -->
+      <StackPanel x:Name="ServerFields">
+       <TextBlock Text="Папка данных Open WebUI и локальный порт"/>
+       <DockPanel>
+        <TextBox DockPanel.Dock="Right" x:Name="Port" Width="78" Margin="8,0,0,0" ToolTip="Сервер слушает только 127.0.0.1"/>
+        <Button DockPanel.Dock="Right" Click="PickDirectory" Content="…" Margin="8,0,0,0" ToolTip="Выбрать каталог данных"/>
+        <TextBox x:Name="DataFolder"/>
+       </DockPanel>
+      </StackPanel>
+      <!-- Collect project and service details for container groups. -->
+      <StackPanel x:Name="ComposeFields">
+       <TextBlock Text="Собственные сервисы через запятую"/>
+       <TextBox x:Name="Members" TextWrapping="Wrap" ToolTip="Укажите имена из services, включая все depends_on. Сервисы группы останавливаются вместе."/>
+      </StackPanel>
+      <TextBlock x:Name="Description" Foreground="{StaticResource MutedBrush}"/>
+      <TextBlock Text="Общие зависимости" FontWeight="SemiBold" FontSize="17" Margin="0,18,0,4"/>
+      <TextBlock Text="Панель запросит запуск отмеченных модулей перед оболочкой. При остановке оболочки они останутся работать." Foreground="{StaticResource MutedBrush}" Margin="0,0,0,12"/>
+      <!-- Present dependencies for the selected profile. -->
+      <WrapPanel x:Name="Choices"/>
+     </StackPanel>
+    </ScrollViewer>
+   </DockPanel>
+  </Border>
+ </Grid>
+ </DockPanel>
+</UserControl>

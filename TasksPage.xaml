@@ -1,0 +1,72 @@
+<!-- Compose reusable tasks from engine, frontend, model and generation choices. Show the changes before
+     applying a task or undoing the previous selection. -->
+
+<UserControl x:Class="AIControlPanel.TasksPage"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Foreground="{StaticResource TextBrush}">
+ <UserControl.Resources>
+  <Style TargetType="TextBlock">
+   <Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="Margin" Value="0,6"/>
+  </Style>
+  <!-- Style selection controls consistently with the text fields. -->
+  <Style TargetType="ComboBox" BasedOn="{StaticResource FieldCombo}">
+   <Setter Property="Padding" Value="9,6"/>
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+  </Style>
+ </UserControl.Resources>
+ <DockPanel>
+  <!-- Keep page feedback visible while the user edits the form. -->
+  <ui:PageFeedback xmlns:ui="clr-namespace:AIControlPanel" x:Name="Banner" DockPanel.Dock="Top"/>
+
+ <ScrollViewer VerticalScrollBarVisibility="Auto">
+  <StackPanel Margin="22,12">
+   <TextBlock Text="Профили задач" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+   <TextBlock Text="Соберите набор для следующего запуска. Сохранение и импорт не переключают профили." Foreground="{StaticResource MutedBrush}"/>
+   <Grid Margin="0,12">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="5*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="6*"/></Grid.ColumnDefinitions>
+    <Border Background="{StaticResource PanelBrush}" Padding="18" CornerRadius="10">
+     <StackPanel>
+      <TextBlock Text="Задача" FontWeight="SemiBold"/>
+      <ComboBox x:Name="Slot" SelectionChanged="Switch" ToolTip="По одному набору на каждое назначение"/>
+      <TextBlock Text="Оболочка"/>
+      <ComboBox x:Name="Shell" DisplayMemberPath="Name" SelectionChanged="Changed" ToolTip="Профиль из раздела «Оболочки»"/>
+      <TextBlock Text="LLM-движок"/>
+      <ComboBox x:Name="Engine" DisplayMemberPath="Name" SelectionChanged="Changed" ToolTip="От движка зависит выбор моделей"/>
+      <TextBlock Text="Модель при запуске"/>
+      <ComboBox x:Name="Model" DisplayMemberPath="Label" SelectionChanged="Changed" ToolTip="Сначала сохраните нужную модель и контекст в разделе «Модели»"/>
+      <TextBlock Text="Профиль генерации"/>
+      <ComboBox x:Name="Generation" DisplayMemberPath="Name" SelectionChanged="Changed" ToolTip="Используются сохранённые настройки профиля"/>
+      <CheckBox x:Name="Gpu" Margin="0,14,0,6" Foreground="{StaticResource TextBrush}" Content="VAE автоматически на GPU" Click="Edited" ToolTip="Снимите отметку для CPU. Действует при следующем запуске ComfyUI."/>
+      <WrapPanel>
+       <Button Content="Сохранить" Click="Save" Style="{StaticResource PrimaryButton}" ToolTip="Записать набор в выбранную задачу"/>
+       <Button Content="Из текущих" Click="Capture" ToolTip="Подставить действующие настройки панели"/>
+       <Button Content="Сбросить" Click="Reset" ToolTip="Отменить правки и перечитать сохранённый набор"/>
+      </WrapPanel>
+     </StackPanel>
+    </Border>
+    <StackPanel Grid.Column="2">
+     <Border Background="{StaticResource PanelBrush}" Padding="18" CornerRadius="10">
+      <StackPanel>
+       <TextBlock Text="Сейчас   →   После применения" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold"/>
+       <!-- Show the combined effect of task choices before applying them. -->
+       <TextBlock x:Name="Preview" LineHeight="22"/>
+       <TextBlock Text="Работающие службы останутся запущенными. Для управления ими может понадобиться прежний профиль. Подключения внутри чата не меняются." Foreground="{StaticResource MutedBrush}"/>
+       <WrapPanel Margin="0,8,0,0">
+        <Button x:Name="ApplyButton" Content="Применить" Click="Apply" Style="{StaticResource PrimaryButton}" ToolTip="Переключить сохранённые профили без запуска программ"/>
+        <Button x:Name="UndoButton" Content="Вернуть предыдущие" Click="Apply" ToolTip="Показать и восстановить выбор перед последним применением"/>
+       </WrapPanel>
+      </StackPanel>
+     </Border>
+     <WrapPanel Margin="0,14,0,4">
+      <Button Content="Импорт" Click="Import" ToolTip="Открыть файл как черновик текущей задачи"/>
+      <Button Content="Экспорт" Click="Export" ToolTip="Записать только ссылки и параметры без путей и ключей"/>
+     </WrapPanel>
+     <TextBlock x:Name="Notice" Foreground="{StaticResource MutedBrush}"/>
+    </StackPanel>
+   </Grid>
+  </StackPanel>
+ </ScrollViewer>
+ </DockPanel>
+</UserControl>

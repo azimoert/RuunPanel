@@ -1,0 +1,68 @@
+<!-- Expose desktop behavior and dashboard preferences together. The same view provides a searchable map of
+     commands and shortcuts. -->
+
+<UserControl x:Class="AIControlPanel.DesktopView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <DockPanel Margin="12">
+  <WrapPanel DockPanel.Dock="Top">
+   <Button x:Name="Back" Content="← К панели" Style="{StaticResource PrimaryButton}" ToolTip="Вернуться к открытой вкладке"/>
+   <Button x:Name="Small" Content="Компактно" Style="{StaticResource QuietButton}" ToolTip="Уменьшить окно и оставить список модулей"/>
+   <Button x:Name="Tray" Content="В трей" Style="{StaticResource QuietButton}" ToolTip="Скрыть окно до повторного запуска или двойного щелчка по значку" ToolTipService.ShowOnDisabled="True"/>
+   <Button x:Name="Startup" Style="{StaticResource QuietButton}" ToolTipService.ShowOnDisabled="True"/>
+   <Button x:Name="Notifications" Content="Уведомления" Padding="10,6" ToolTip="Центр уведомлений · Ctrl+J"/>
+   <Button x:Name="Find" Content="Поиск   Ctrl+K" Padding="10,6" ToolTip="Быстрый переход"/>
+  </WrapPanel>
+  <!-- Group interface preferences independently of startup behavior. -->
+  <Expander x:Name="Preferences" Header="Интерфейс и клавиши" DockPanel.Dock="Top" Foreground="{StaticResource TextBrush}" Margin="0,9,0,0">
+   <StackPanel Margin="6,8">
+    <WrapPanel>
+     <CheckBox x:Name="Dense" Content="Плотные строки обзора" Margin="0,3,16,5" ToolTip="Подписи видны при раскрытии деталей"/>
+     <CheckBox x:Name="Metrics" Content="Показатели ПК" Margin="0,3,16,5"/>
+     <CheckBox x:Name="ResumeTab" Content="Открывать последний раздел" Margin="0,3,16,5" ToolTip="При запуске раздел может прочитать локальный каталог или опросить API"/>
+     <Button x:Name="Defaults" Content="Сбросить вид" ToolTip="Вернуть стандартные параметры вида, меню и консоли. Избранное и скрытые модули сохранятся." Padding="10,4"/>
+    </WrapPanel>
+    <TextBlock Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Text="Ctrl+K · быстрый переход     Ctrl+F · поиск на странице     Ctrl+L · консоль     Ctrl+J · уведомления     F6 · навигация     Esc · закрыть поиск или меню"/>
+   </StackPanel>
+  </Expander>
+  <Expander DockPanel.Dock="Bottom" Header="Справка и карта зависимостей" Foreground="{StaticResource TextBrush}" Margin="0,8">
+   <ScrollViewer MaxHeight="152" VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+     <TextBlock TextWrapping="Wrap" Margin="0,6" Text="★ поднимает модуль в списке. Скрытие убирает карточку из обзора и списка, службы продолжают работать. Для возврата включите «Скрытые». Поле поиска фильтрует этот список. Ctrl+K ищет по панели. Пресеты и перезапуск доступны в обзоре. Крестик закрывает панель, фоновые движки продолжают работу."/>
+     <TextBlock x:Name="Map" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+    </StackPanel>
+   </ScrollViewer>
+  </Expander>
+  <WrapPanel DockPanel.Dock="Top" Margin="0,10">
+   <TextBlock Text="Поиск" VerticalAlignment="Center"/>
+   <!-- Narrow the visible list as the user types. -->
+   <TextBox x:Name="Query" Width="175" Margin="8,0" ToolTip="Название, описание или ID модуля"/>
+   <CheckBox x:Name="Stars" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" Content="Избранное" ToolTip="Оставить отмеченные звёздочкой"/>
+   <CheckBox x:Name="Hidden" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" Margin="10,0" Content="Скрытые" ToolTip="Включить в список также скрытые модули"/>
+  </WrapPanel>
+  <TextBlock x:Name="Count" DockPanel.Dock="Top" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+   <!-- Bind the result list to the filtered collection. -->
+   <ItemsControl x:Name="Rows">
+    <ItemsControl.ItemTemplate>
+     <DataTemplate>
+      <Border Background="{StaticResource PanelBrush}" Padding="8" CornerRadius="8" Margin="0,0,0,5">
+       <DockPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+         <Button Content="{Binding Star}" Tag="{Binding Module.Id}" ToolTip="Добавить в избранное или убрать" Click="Favorite" Style="{StaticResource QuietButton}"/>
+         <Button Content="{Binding Toggle}" Tag="{Binding Module.Id}" ToolTip="Переключить видимость карточки" Click="ToggleHidden" Style="{StaticResource QuietButton}"/>
+         <StackPanel DataContext="{Binding Module}" Orientation="Horizontal">
+          <Button Content="▶" Tag="{Binding Id}" IsEnabled="{Binding CanStart}" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding StartHint}" Click="Start" Style="{StaticResource PrimaryButton}"/>
+          <Button Content="■" Tag="{Binding Id}" IsEnabled="{Binding CanStop}" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding StopHint}" Click="Stop" Style="{StaticResource QuietButton}"/>
+         </StackPanel>
+        </StackPanel>
+        <StackPanel ToolTip="{Binding Module.Detail}">
+         <TextBlock Text="{Binding Module.Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+         <TextBlock Text="{Binding Module.State}" Foreground="{Binding Module.StatusBrush}" TextWrapping="Wrap"/>
+        </StackPanel>
+       </DockPanel>
+      </Border>
+     </DataTemplate>
+    </ItemsControl.ItemTemplate>
+   </ItemsControl>
+  </ScrollViewer>
+ </DockPanel>
+</UserControl>

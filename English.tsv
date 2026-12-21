@@ -1,0 +1,2055 @@
+)? Первая очистка пройдёт сразу.	)? First cleanup will happen immediately.
++ Добавить движок	+ Add engine
++ Добавить оболочку	+ Add Frontend
++ Добавить профиль	+ Add Profile
++ Папка	+ Folder
+, затем проверю API модели.	, then check model API.
+, пропущено	, skipped
+, шаг	, step
+. Владелец не подтверждён как ComfyUI.	. Owner not confirmed as ComfyUI.
+. Выберите другой пресет или измените порт в разделе «Движки».	. Select another preset or change the port in the "Engine" section.
+. Готовность API проверяется отдельно.	. API readiness checked separately.
+. Данные сохранены.	. Data saved.
+. Доступно обновлений ·	. Updates available ·
+. Каталог	. Directory
+. Он использует	. It uses
+. Операция прервана.	. Operation interrupted.
+. Папка —	. Folder —
+. Пик VRAM зависит от размеров, кадров и выгрузки на CPU.	. Peak VRAM depends on sizes, frames, and CPU offloading.
+. После смены EXE панель может не распознать уже запущенный процесс по старому пути. Сохранить новые пути всё равно?	. After changing EXE, the panel may not recognize the already running process by the old path. Save new paths anyway?
+. Потребуется свободное место.	. Free space required.
+. Проверьте журнал контейнера.	. Check the container log.
+. Проверьте профиль.	. Check the profile.
+. Программы не изменялись.	. Programs unchanged.
+. Работающие процессы сохранены.	. Running processes saved.
+. Сбросьте замены.	. Reset replacements.
+. Текст из копии заменит поля запроса. Автоотправки нет.	. Text from the copy will replace the request fields. No auto-send.
+.NET 10 · Desktop Runtime и SDK	.NET 10 · Desktop Runtime and SDK
+.bak. Основной файл оставлен без изменений.	.bak. Main file remains unchanged.
+0.6.0.1 · Единое окно (ранее 0.6.0.1)	0.6.0.1 · Single Window (original 0.6.0.1)
+0.6.0.2 · Зависимости (ранее 0.6.0.2)	0.6.0.2 · Dependencies (original 0.6.0.2)
+0.6.1.3 · Оболочки (ранее 0.6.1.0)	0.6.1.3 · Frontends (original 0.6.1.0)
+0.6.2.4 · Движки (ранее 0.6.2.0)	0.6.2.4 · Engines (original 0.6.2.0)
+0.6.2.5 · Стабильность (ранее 0.6.2.1)	0.6.2.5 · Stability (original 0.6.2.1)
+0.6.3.7 · Языковые модели (ранее 0.6.3.0)	0.6.3.7 · Language Models (original 0.6.3.0)
+0.6.4.9 · Видео (ранее 0.6.4.1)	0.6.4.9 · Video (original 0.6.4.1)
+0.6.4.10 · Модели генерации (ранее 0.6.4.2)	0.6.4.10 · Generation Models (original 0.6.4.2)
+0.6.4.11 · Генерация (ранее 0.6.4.3)	0.6.4.11 · Generation (original 0.6.4.3)
+0.6.4.12 · История (ранее 0.6.4.4)	0.6.4.12 · History (original 0.6.4.4)
+0.6.5.13 · Модули (ранее 0.6.5.0)	0.6.5.13 · Modules (original 0.6.5.0)
+0.6.5.14 · Фоновый запуск (ранее 0.6.5.1)	0.6.5.14 · Background Execution (original 0.6.5.1)
+0.7.0.15 · Задачи (ранее 0.7.0.0)	0.7.0.15 · Tasks (original 0.7.0.0)
+0.7.1.16 · Видеопамять (ранее 0.7.1.0)	0.7.1.16 · Video Memory (original 0.7.1.0)
+0.8.0.17 · Мониторинг (ранее 0.8.0.0)	0.8.0.17 · Monitoring (original 0.8.0.0)
+0.8.1.18 · Очередь (ранее 0.8.1.0)	0.8.1.18 · Queue (original 0.8.1.0)
+0.8.2.19 · Диагностика (ранее 0.8.2.0)	0.8.2.19 · Diagnostics (original 0.8.2.0)
+0.8.2.20 · Консоль (ранее 0.8.2.1)	0.8.2.20 · Console (original 0.8.2.1)
+0.9.0.21 · Трей (ранее 0.9.0.0)	0.9.0.21 · Tray (original 0.9.0.0)
+0.9.1.22 · Обслуживание (ранее 0.9.1.0)	0.9.1.22 · Maintenance (original 0.9.1.0)
+0.9.2.23 · Навигация (ранее 0.9.2.0)	0.9.2.23 · Navigation (original 0.9.2.0)
+0.9.3.24 · Главный экран (ранее 0.9.3.0)	0.9.3.24 · Main screen (original 0.9.3.0)
+0.9.4.25 · Оформление форм (ранее 0.9.4.0)	0.9.4.25 · Form styling (original 0.9.4.0)
+0.9.5.26 · Быстрый доступ (ранее 0.9.5.0)	0.9.5.26 · Quick access (original 0.9.5.0)
+0.9.6.0 · Готовность к выпуску (без сборки)	0.9.6.0 · Release readiness (review only)
+0.9.6.27 · Портативная версия (ранее 0.9.6.1)	0.9.6.27 · Portable version (original 0.9.6.1)
+0.9.6.28 · Черновики (ранее 0.9.6.2)	0.9.6.28 · Drafts (original 0.9.6.2)
+0.9.7.29 · План стека (ранее 0.9.7.0)	0.9.7.29 · Stack plan (original 0.9.7.0)
+0.9.7.30 · Настройка профиля (ранее 0.9.7.1)	0.9.7.30 · Profile settings (original 0.9.7.1)
+0.9.7.31 · Подключение программ (ранее 0.9.7.1-r2)	0.9.7.31 · Connecting programs (original 0.9.7.1-r2)
+0.9.7.32 · Перенос (ранее 0.9.7.2)	0.9.7.32 · Transfer (original 0.9.7.2)
+0.9.7.33 · Уведомления (ранее 0.9.7.3)	0.9.7.33 · Notifications (original 0.9.7.3)
+0.9.7.34 · Галерея (ранее 0.9.7.4)	0.9.7.34 · Gallery (original 0.9.7.4)
+0.9.7.35 · О программе (ранее 0.9.7.5)	0.9.7.35 · About (original 0.9.7.5)
+0.9.8.36 · Приёмочная сборка (ранее 0.9.8.0)	0.9.8.36 · Pre-release build (original 0.9.8.0)
+0.9.8.37 · Язык интерфейса (ранее 0.9.8.1)	0.9.8.37 · Interface language (original 0.9.8.1)
+1 из 3   ·   Поиск компонентов	1 of 3   ·   Component search
+1 час	1 hour
+15 минут	15 minutes
+2 из 3   ·   Инструменты	2 of 3   ·   Tools
+3 из 3   ·   Проверьте пути	3 of 3   ·   Check paths
+5 минут	5 minutes
+: ожидается файл с расширением	: expects a file with extension
+API доступен, модель не загружена.	API available, model not loaded.
+API не подтверждён	API not confirmed
+API отвечает	API responding
+API подтвердил загрузку ·	API confirmed loading ·
+AnythingLLM · приложение	AnythingLLM · application
+CPU · веса не переносятся на GPU. Проверьте свободную RAM.	CPU · weights not transferred to GPU. Check free RAM.
+CPU · мощность	CPU · power
+CPU · температура	CPU · temperature
+CPU экономит VRAM. GPU использует автоматический выбор ComfyUI и может потребовать больше видеопамяти.	CPU saves VRAM. GPU uses automatic ComfyUI selection and may require more video memory.
+ComfyUI · генерация	ComfyUI · generation
+ComfyUI · локальные workflow	ComfyUI · local workflows
+ComfyUI · принято задание	ComfyUI · job accepted
+ComfyUI · статистика и очередь	ComfyUI · statistics and queue
+ComfyUI выбран. Отдельно отметьте Python именно этой установки.	ComfyUI selected. Mark Python of this installation separately.
+ComfyUI выгрузил свои модели и очистил кэш узлов.	ComfyUI unloaded its models and cleared node cache.
+ComfyUI не подтвердил ID.	ComfyUI did not confirm ID.
+ComfyUI остановлен.	ComfyUI stopped.
+ComfyUI сообщает о другом типе устройства.	ComfyUI reports a different device type.
+Compose недоступен	Compose unavailable
+Ctrl+J открывает уведомления. Нажмите «Причина» для перехода к операции. Ctrl+L открывает консоль. После устранения ошибки проверьте очередь и продолжите её вручную.	Ctrl+J opens notifications. Click "Reason" to go to operation. Ctrl+L opens console. After fixing error check queue and continue manually.
+Ctrl+K · быстрый переход     Ctrl+F · поиск на странице     Ctrl+L · консоль     Ctrl+J · уведомления     F6 · навигация     Esc · закрыть поиск или меню	Ctrl+K · quick access     Ctrl+F · page search     Ctrl+L · console     Ctrl+J · notifications     F6 · navigation     Esc · close search or menu
+Docker Compose · порт 20128	Docker Compose · port 20128
+Docker · запущено	Docker · running
+Docker · контейнеры	Docker · containers
+Docker для управления отдельным контейнером, HTTP или файл для диагностики	Docker for managing a single container, HTTP or file for diagnostics
+Docker доступен, проект не прочитан.	Docker available, project not read.
+Docker может загрузить образ или собрать его из проекта. Данные размещаются согласно Compose.	Docker can download image or build it from project. Data is placed according to Compose.
+Docker не подтвердил переход ·	Docker did not confirm transition ·
+Docker не подтвердил точное имя и ID контейнера.	Docker did not confirm exact container name and ID.
+Docker недоступен	Docker unavailable
+Docker-сервис «	Docker service "
+Docker-сервисы:	Docker services:
+EXE найден	EXE found
+FLUX Klein · правка	FLUX Klein · Edit
+Faster Whisper · локальный Docker-сервис	Faster Whisper · local Docker service
+Faster-Whisper · речь	Faster-Whisper · speech
+GPU · авто	GPU · auto
+GPU · мощность	GPU · power
+GPU · температура	GPU · temperature
+GiB  ·  веса и	GiB · weights and
+GiB · веса	GiB · weights
+GiB · кэш неизвестен	GiB · cache unknown
+GiB кэша KV (FP16)	GiB KV cache (FP16)
+GiB на диске.	GiB on disk.
+GiB попробуйте контекст	GiB try context
+KoboldCpp · модель пресета	KoboldCpp · preset model
+KoboldCpp · последний ответ	KoboldCpp · last response
+KoboldCpp · пресет	KoboldCpp · preset
+KoboldCpp · языковой движок	KoboldCpp · language engine
+KoboldCpp не слушает порт профиля. Закройте его окно вручную.	KoboldCpp is not listening on the profile port. Close its window manually.
+KoboldCpp сообщает версию при работе. Для Docker показаны теги образов.	KoboldCpp reports version when running. For Docker, image tags are shown.
+KoboldCpp уже работает без подтверждённого порта. Проверьте окно запуска.	KoboldCpp is already running without a confirmed port. Check the launch window.
+LLM · следующий запуск	LLM · next run
+LLM-движки	LLM engines
+LLM-движок	LLM engine
+LLM-движок запущен.	LLM engine started.
+LLM-оболочка	LLM frontend
+LLM-оболочки	LLM frontends
+LM Studio · сервер	LM Studio · server
+LM Studio не подтвердила порт профиля.	LM Studio did not confirm the profile port.
+LM Studio не подтвердила порт профиля. Остановка отменена.	LM Studio did not confirm the profile port. Stopping canceled.
+LM Studio уже использует порт	LM Studio is already using the port
+LibreChat · чат и администрирование	LibreChat · chat and administration
+MOSS · изображение	MOSS · Image
+Meilisearch · поиск	Meilisearch · search
+MongoDB · история чатов	MongoDB · chat history
+MongoDB для LibreChat	MongoDB for LibreChat
+Node.js для MCP	Node.js for MCP
+Ollama · документация	Ollama · documentation
+Ollama запущена вне текущего сеанса. Закройте её через трей или исходную консоль.	Ollama is running outside of the current session. Close it via the tray or original console.
+OmniRoute · выбор провайдера вручную	OmniRoute · manual provider selection
+OmniRoute · маршрутизация	OmniRoute · routing
+OmniRoute и Redis перезапущены.	OmniRoute and Redis restarted.
+Open WebUI · документация	Open WebUI · documentation
+PostgreSQL · база данных	PostgreSQL · database
+Python ComfyUI уже работает без подтверждённого порта. Проверьте процесс перед повторным запуском.	Python ComfyUI is already running without a confirmed port. Check the process before restarting.
+Python для ComfyUI	Python for ComfyUI
+Python работает без подтверждённого порта.	Python running without confirmed port.
+Qwen · языковые модели	Qwen · language models
+RAG API · документы	RAG API · documents
+RAG API · документы и эмбеддинги	RAG API · documents and embeddings
+RAG · индексация	RAG · indexing
+RU · Русский	RU · Russian
+Redis · хранилище	Redis · storage
+Ruun Panel · аварийное восстановление	Ruun Panel · emergency recovery
+Ruun Panel · временный профиль	Ruun Panel · temporary profile
+Ruun Panel — пульт управления ИИ	Ruun Panel — AI control panel
+SHA-256 совпадает ·	SHA-256 matches ·
+VAE автоматически на GPU	VAE automatically on GPU
+VAE при запуске	VAE on launch
+VRAM: нет данных	VRAM: no data
+Wan 2.2 · из картинки	Wan 2.2 · Image to video
+Wan 2.2 · из текста	Wan 2.2 · Text to video
+Workflow · JSON в формате API	Workflow · JSON in API format
+Workflow изменился. Откройте профиль и проверьте параметры.	Workflow changed. Open profile and check parameters.
+Workflow не найден.	Workflow not found.
+Workflow превышает 4 МиБ.	Workflow exceeds 4 MiB.
+[ACCESS_DENIED] Windows отказала в запуске.	[ACCESS_DENIED] Windows denied execution.
+[ACCESS_DENIED] Доступ запрещён. Проверьте права на ресурс.	[ACCESS_DENIED] Access denied. Check resource permissions.
+[API_INVALID] Некорректный формат ответа API.	[API_INVALID] Invalid API response format.
+[API_UNAVAILABLE] ComfyUI не отвечает на порту 8188.	[API_UNAVAILABLE] ComfyUI is not responding on port 8188.
+[API_UNAVAILABLE] Не удалось получить ответ сервиса.	[API_UNAVAILABLE] Could not get service response.
+[COMMIT_LIMIT] Исчерпан лимит выделения памяти Windows. Проверьте RAM и файл подкачки.	[COMMIT_LIMIT] Windows memory allocation limit exhausted. Check RAM and swap file.
+[COMMIT_LIMIT] Исчерпан лимит памяти Windows.	[COMMIT_LIMIT] Windows memory limit exceeded.
+[COMPOSE_FAILED] Сбой команды Docker Compose. Проверьте конфигурацию проекта и журнал Docker.	[COMPOSE_FAILED] Docker Compose command failed. Check the project configuration and Docker logs.
+[CONNECTION_REFUSED] Сервис не принимает соединения.	[CONNECTION_REFUSED] Service is not accepting connections.
+[CONNECTION_REFUSED] Соединение отклонено. Проверьте сервис и порт.	[CONNECTION_REFUSED] Connection refused. Check the service and port.
+[CONNECTION_RESET] Сервис разорвал соединение.	[CONNECTION_RESET] Service terminated the connection.
+[CONTAINER_MISSING] Контейнер не найден в проекте Compose.	[CONTAINER_MISSING] Container not found in Compose project.
+[CONTAINER_MISSING] Контейнер не создан. Проверьте проект Compose.	[CONTAINER_MISSING] Container not created. Check the Compose project.
+[CONTAINER_UNHEALTHY] Проверьте журнал контейнера и его зависимости.	[CONTAINER_UNHEALTHY] Check container log and its dependencies.
+[DEPENDENCY_FAILED] Проверьте зависимые контейнеры.	[DEPENDENCY_FAILED] Check dependent containers.
+[DEPENDENCY_MISSING] Проверьте зависимости окружения Python.	[DEPENDENCY_MISSING] Check Python environment dependencies.
+[DISK_FULL] Нет места на диске. Проверьте также хранилище Docker.	[DISK_FULL] No disk space. Check Docker storage as well.
+[DNS_FAILED] Имя узла не разрешается. Проверьте адрес и сеть.	[DNS_FAILED] Host name cannot be resolved. Check the address and network.
+[DNS_FAILED] Не удалось определить адрес сервиса.	[DNS_FAILED] Could not determine service address.
+[DOCKER_UNAVAILABLE] Нет связи с Docker Engine. Проверьте запуск Docker Desktop и контекст Docker.	[DOCKER_UNAVAILABLE] No connection to Docker Engine. Check Docker Desktop launch and Docker context.
+[EXE_INVALID] Несовместимый или повреждённый исполняемый файл.	[EXE_INVALID] Incompatible or corrupted executable file.
+[EXE_MISSING] Docker · docker.exe не найден в PATH.	[EXE_MISSING] Docker · docker.exe not found in PATH.
+[GPU_UNAVAILABLE] CUDA недоступна. Проверьте драйвер и сборку движка.	[GPU_UNAVAILABLE] CUDA unavailable. Check driver and engine build.
+[MEMORY_OOM] Ошибка выделения памяти. Проверьте RAM, VRAM и лимиты контейнера.	[MEMORY_OOM] Memory allocation error. Check RAM, VRAM, and container limits.
+[NETWORK_ERROR] Ошибка соединения ·	[NETWORK_ERROR] Connection error
+[PATH_EMPTY] Не задан путь:	[PATH_EMPTY] No path specified:
+[PORT_IN_USE] Порт	[PORT_IN_USE] Port
+[PORT_IN_USE] Порт 8188 · PID	[PORT_IN_USE] Port 8188 · PID
+[PORT_IN_USE] Порт занят или недоступен для привязки. Проверьте владельца порта.	[PORT_IN_USE] Port is occupied or unavailable for binding. Check port owner.
+[PORT_TIMEOUT] Порт	[PORT_TIMEOUT] Port
+[PRESET_INVALID] KoboldCpp · повреждён JSON ·	[PRESET_INVALID] KoboldCpp · corrupted JSON ·
+[PRESET_MISSING] Выберите пресет KoboldCpp.	[PRESET_MISSING] Select KoboldCpp preset.
+[PROCESS_EXIT] Процесс завершён с кодом	[PROCESS_EXIT] Process exited with code
+[QUEUE_BUSY] В ComfyUI есть выполняемое или ожидающее задание. Подтвердите остановку с прерыванием очереди.	[QUEUE_BUSY] ComfyUI has running or waiting job. Confirm stop with queue interruption.
+[QUEUE_BUSY] Сначала дождитесь пустой очереди ComfyUI. Видеопамять не освобождена.	[QUEUE_BUSY] Wait for an empty ComfyUI queue first. Video memory not freed.
+[QUEUE_UNKNOWN] Состояние очереди не подтверждено.	[QUEUE_UNKNOWN] Queue status not confirmed.
+[QUEUE_UNKNOWN] Состояние очереди не подтверждено. Повторите после проверки ComfyUI.	[QUEUE_UNKNOWN] Queue status not confirmed. Repeat after checking ComfyUI.
+[RAM_OOM] Не удалось выделить системную память. Проверьте свободную RAM и лимит памяти.	[RAM_OOM] System memory allocation failed. Check free RAM and memory limit.
+[RAM_OOM] Недостаточно системной памяти.	[RAM_OOM] Insufficient system memory.
+[RECOVERED] Связь восстановлена.	[RECOVERED] Connection restored.
+[SERVICE_MISSING] Проверьте имя сервиса в Compose.	[SERVICE_MISSING] Check the service name in Compose.
+[TIMEOUT] Истекло время ожидания. Проверьте нагрузку и доступность сервиса.	[TIMEOUT] Timeout expired. Check the load and service availability.
+[TIMEOUT] Сервис не ответил вовремя.	[TIMEOUT] Service did not respond in time.
+[TLS_FAILED] Проверьте сертификат и адрес сервиса.	[TLS_FAILED] Check the certificate and service address.
+[VRAM_OOM] Ошибка выделения видеопамяти. Освободите VRAM или уменьшите нагрузку на GPU.	[VRAM_OOM] Video memory allocation error. Free VRAM or reduce GPU load.
+[Скрыто потенциально конфиденциальное сообщение]	[Hidden potentially confidential message]
+azimoert · автор Ruun Panel	azimoert · author Ruun Panel
+docker engine недоступен	docker engine unavailable
+generation.json · VAE на CPU ·	generation.json · VAE on CPU ·
+keep resolution сохраняет входной размер, resize использует мегапиксели.	keep resolution preserves input size, resize uses megapixels.
+n8n · автоматизация	n8n · automation
+n8n · отдельный запуск	n8n · standalone run
+n8n и распознавание речи отдельно не останавливаются. Данные и контейнеры сохраняются.	n8n and speech recognition cannot be stopped separately. Data and containers are preserved.
+netstat завершился с ошибкой.	netstat failed with error.
+node.exe найден в PATH.	node.exe found in PATH.
+node.exe не найден в PATH.	node.exe not found in PATH.
+nvidia-smi видит видеокарту.	nvidia-smi detects the GPU.
+pgvector · векторный поиск	pgvector · vector search
+uv · установка	uv · installation
+|  Поиск по имени, пути или задаче	|  Search by name, path, or task
+·   Скрыто	·   Hidden
+·   время	·   time
+·   запуск	·   start
+·   конец	·   end
+·   найдено	·   found
+·   ожидают	·   waiting
+·   показано	·   shown
+·   только текущий сеанс	· only current session
+·   точек	·   points
+·   ↑ ↓ выбор   ·   Enter открыть   ·   Без запуска и смены профиля	· ↑ ↓ select · Enter open · Without launch and profile switch
+· Docker перезапускает контейнер. Проверьте журнал или остановите группу.	· Docker is restarting the container. Check the log or stop the group.
+· Не удалось сохранить историю.	· Failed to save history.
+· Панель ·	· Panel ·
+· Проверка	· Check
+· Уменьшите разрешение или число кадров. Для VAE попробуйте CPU.	· Reduce resolution or number of frames. For VAE try CPU.
+· владелец не подтверждён как	· owner not confirmed as
+· выполнено	· completed
+· диагностика	· diagnostics
+· для всех профилей со следующего запуска сервера.	· for all profiles from the next server start.
+· есть скрытые проблемы	· hidden issues exist
+· задание принято ·	· job accepted ·
+· запуск уже выполнен или запрошен.	· launch already executed or requested.
+· изменений не требуется.	· no changes required.
+· контейнеры запущены. Готовность API проверяется отдельно.	· containers started. API readiness is checked separately.
+· контекст	· context
+· малый запас	· low reserve
+· нажмите «Сохранить VAE» для смены режима.	· click "Save VAE" to change mode.
+· не найден исполняемый файл ·	· executable not found ·
+· не найден файл ·	· file not found ·
+· не найдена папка ·	· folder not found ·
+· недоступное значение.	· unavailable value.
+· нет данных	· no data
+· нет доступа ·	· no access ·
+· нет свежих данных о свободной VRAM.	· no fresh data about free VRAM.
+· ожидалось	· expected
+· остановлена.	· stopped.
+· остановлено контейнеров	· containers stopped
+· от	· from
+· отсутствует	· missing
+· очередь на паузе	· queue paused
+· ошибка чтения	· read error
+· повреждён, исключён из экспорта	· corrupted, excluded from export
+· повреждён, пропущен	· corrupted, skipped
+· подключение провайдера эмбеддингов не проверялось	· provider embedding connection not checked
+· порт	· port
+· порт свободен.	· port is free.
+· порт сервера свободен.	· server port is free.
+· предварительная	· preliminary
+· предварительная проверка, без запуска.	· pre-check, without running.
+· проверка отменена	· check cancelled
+· проверка…	· checking…
+· проверьте тип и наличие файла.	· check file type and existence.
+· проверяю службы и зависимости	· checking services and dependencies
+· путь выбран. Проверьте его перед сохранением.	· path selected. Check it before saving.
+· путь не задан.	· path not set.
+· размещением управляет сервер.	· placement is managed by the server.
+· свободно	· free
+· сервер не предлагает	· server not offering
+· состояние	· status
+· только просмотр. Для обновления проверьте версии заново.	· only view. To update, check versions again.
+· файлы проверены ·	· files verified ·
+· черновик	· draft
+· шаг	· step
+» в очередь панели для автоматической отправки в ComfyUI? Используйте только доверенные workflow. Запрос и параметры сохранятся в локальной истории. Возможна высокая нагрузка на GPU.	» to the panel queue for automatic sending to ComfyUI? Use only trusted workflows. Request and parameters will be saved in local history. May cause high GPU load.
+» в очередь панели?	” in the panel queue?
+» выполнен.	" completed.
+» из каталога? Сервис продолжит работать.	» from directory? Service will continue working.
+» из списка? Файлы останутся на диске.	» from the list? Files will remain on disk.
+» остановлен.	" stopped.
+» перезапущен.	" restarted.
+» через Compose, без пересоздания контейнера.	» via Compose, without recreating the container.
+Аварийное восстановление	Emergency recovery
+Аварийный режим. Основное окно и мониторинг не запускались. После восстановления откройте панель заново.	Emergency mode. Main window and monitoring not started. After recovery, reopen the panel.
+Автоматизация	Automation
+Автоматизация и интеграции	Automation and integrations
+Автоматического запуска нет.	No automatic launch.
+Автопрокрутка	Auto-scroll
+Автор оригинала · azimoert	Original author · azimoert
+Администрирование	Administration
+Адрес скопирован.	Address copied.
+Активен ·	Active ·
+Активная ·	Active ·
+Активная оболочка ·	Active frontend ·
+Активное задание не подтверждено. Команда не отправлена.	Active job not confirmed. Command not sent.
+Активный LLM-движок	Active LLM engine
+Активный LLM-движок ·	Active LLM engine ·
+Активный ·	Active ·
+Актуально	Current
+Алгоритм выборки.	Sampling algorithm.
+Апскейлер	Upscaler
+Б	B
+База чатов	Chat database
+Базовые пути	Base paths
+Базовый путь профиля KoboldCpp	Base path for KoboldCpp profile
+Без LoRA	No LoRA
+Без выбора модели	No model selected
+Без загрузок → Проверить пути	No downloads → Check paths
+Без названия	Untitled
+Без пресета · окно KoboldCpp	Without preset · KoboldCpp window
+Без удаления	Without deletion
+Без файла	No file
+Больше шагов увеличивает время обработки.	More steps increase processing time.
+Будет проверена контрольная сумма EXE.	EXE checksum will be verified.
+Будет создан новый файл. Возможна высокая нагрузка на GPU.	A new file will be created. May cause high GPU load.
+Будут изменены только отмеченные файлы. Проверьте связанные профили и внешние пути после переноса.	Only marked files will be changed. Check related profiles and external paths after transfer.
+Быстрые действия	Quick actions
+Быстрый переход	Quick access
+В ComfyUI	In ComfyUI
+В «Настройках» откройте мастер профиля. Укажите существующие программы или выберите загрузку. Проверьте найденные пути перед сохранением.	In "Settings", open the profile wizard. Specify existing programs or select download. Check found paths before saving.
+В «Обновлениях» экспортируйте настройки. На другом ПК проверьте пути. Для аварийного входа удерживайте Shift при запуске. Параметр --safe открывает временный профиль.	In "Updates" export settings. On another PC check paths. For emergency access hold Shift at launch. Parameter --safe opens temporary profile.
+В галерею	To gallery
+В каталоге сервера	In server directory
+В копию войдут пути и профили. Черновики, базы, модели и история генераций не копируются.	Copy will include paths and profiles. Drafts, databases, models, and generation history are not copied.
+В мастере можно указать путь к уже установленному компоненту.	In the wizard, you can specify the path to an already installed component.
+В новые	Mark unread
+В очереди	Queued
+В очереди уже 20 заданий.	Already 20 jobs in queue.
+В очередь	In queue
+В папке	Show in folder
+В работе	In progress
+В релизе отсутствует	Missing in release
+В трей	Hide in tray
+В фоне	Background
+Введите длительность в секундах.	Enter duration in seconds.
+Введите желаемую длительность, затем нажмите «Рассчитать кадры»	Enter desired duration, then click "Calculate frames"
+Введите запрос.	Enter request.
+Введите название и выберите тип запуска.	Enter name and select launch type.
+Введите число токенов	Enter number of tokens
+Веб-панель LibreChat	LibreChat web panel
+Векторная база	Vector database
+Вернуть	Back
+Вернуть все модели из исходного JSON	Restore all models from original JSON
+Вернуть запрос и очередь на паузе без отправки	Restore request and paused queue without sending
+Вернуть исходное	Restore original
+Вернуть параметры из JSON, оставив модели и LoRA	Return parameters from JSON, leaving models and LoRA
+Вернуть предыдущие	Restore previous
+Вернуть предыдущую версию выбранного компонента	Restore previous version of selected component
+Вернуть предыдущую версию из	Restore previous version from
+Вернуть предыдущую версию после проверки совместимости	Restore previous version after checking compatibility
+Вернуть сохранённые значения	Restore saved values
+Вернуть стандартные параметры вида, меню и консоли. Избранное и скрытые модули сохранятся.	Restore default view, menu, and console settings. Favorites and hidden modules will be preserved.
+Вернуться без выполнения команд · Esc	Return without executing commands · Esc
+Вернуться без изменений	Go back without changes
+Вернуться к выбору локальных программ без скачивания	Return to local program selection without downloading
+Вернуться к обнаруженным программам	Return to detected programs
+Вернуться к открытой вкладке	Return to open tab
+Вернуться к текущему разделу	Return to current section
+Версии, перенос конфигурации, восстановление и откат	Versions, configuration transfer, recovery and rollback
+Версия базы Meilisearch несовместима с движком. Панель не выполняет миграцию.	Meilisearch database version is incompatible with the engine. Panel does not perform migration.
+Версия восстановлена.	Version restored.
+Версия настроек не поддерживается.	Settings version not supported.
+Веса ≈	Weights ≈
+Весь каталог · просмотр	Whole catalog · view
+Видео	Video
+Видео из изображения · для ускорения VAE выберите GPU до запуска ComfyUI.	Video from image · for faster VAE, select GPU before starting ComfyUI.
+Видео не удалось открыть. Проверьте кодек или откройте файл из папки.	Video failed to open. Check codec or open file from folder.
+Видеопамять	Video memory
+Включите все зависимости depends_on. Запускаются только уже созданные контейнеры. При остановке выключается вся указанная группа.	Enable all dependencies depends_on. Only already created containers are launched. On stop, the entire specified group is turned off.
+Включить автозапуск	Enable auto-start
+Включить в список также скрытые модули	Include hidden modules in the list
+Владелец порта ComfyUI не подтверждён.	ComfyUI port owner not confirmed.
+Владелец порта не подтверждён как KoboldCpp.	Port owner not confirmed as KoboldCpp.
+Внешние модели	External models
+Внешний провайдер	External provider
+Внешний сервер Ollama не будет остановлен. Сначала закройте его в трее или исходной консоли.	External Ollama server will not be stopped. Close it first from the tray or original console.
+Внутренний поисковый сервис	Internal search service
+Внутренняя ошибка сервиса. Проверьте его журнал.	Internal service error. Check its logs.
+Воспроизвести	Play
+Воспроизвести или приостановить ролик	Play or pause video
+Восстановить	Restore
+Восстановить на просмотр? Заданий на паузе ·	Restore for viewing? Jobs paused ·
+Восстановлен черновик. Сохраните изменения или нажмите «Отмена».	Draft restored. Save changes or click «Cancel».
+Восстановлена совместимость с Meilisearch. Проверены шесть контейнеров и временный поисковый индекс.	Meilisearch compatibility restored. Six containers and temporary search index verified.
+Восстановление	Restore
+Временный профиль · приложения и службы общие. Данные останутся в	Temporary profile · shared applications and services. Data will remain in
+Время загрузки и генерации · пока нет замеров	Load and generation time · no measurements yet
+Время ожидания истекло.	Timeout expired.
+Время ожидания команды истекло.	Command timeout expired.
+Вручную	Manual
+Все	All
+Все источники	All sources
+Все события	All events
+Все узлы доступны.	All nodes available.
+Все уровни	All levels
+Вспомогательный файл. Не загружается как отдельная модель.	Auxiliary file. Not loaded as a standalone model.
+Встроенный	Built-in
+Встроенный профиль нельзя удалить.	Built-in profile cannot be deleted.
+Вт	W
+Выберите JSON в формате API.	Select JSON in API format.
+Выберите lms.exe из комплекта LM Studio.	Select lms.exe from the LM Studio package.
+Выберите ollama.exe.	Select ollama.exe.
+Выберите движок, затем модель и оболочку. На главной проверьте зависимости и план запуска. Если порт занят, откройте диагностику до повторной попытки.	Select engine, then model and frontend. On the main page check dependencies and launch plan. If port is occupied, open diagnostics before retrying.
+Выберите действие	Select action
+Выберите и загрузите модель на вкладке «Модели».	Select and load model on the "Models" tab.
+Выберите изображение из папки input.	Select image from input folder.
+Выберите исполняемый файл	Select executable file
+Выберите исполняемый файл на вкладке «Движки».	Select an executable file on the "Engine" tab.
+Выберите каталог программы или папку с инструментами	Select the program directory or tools folder
+Выберите локальный EXE или файл Compose соответствующего типа.	Select a local EXE or a Compose file of the appropriate type.
+Выберите модель.	Select model.
+Выберите модуль в таблице.	Select a module in the table.
+Выберите неактивный сохранённый профиль для удаления.	Select an inactive saved profile to delete.
+Выберите однозначную модель в разделе «Модели» и повторите импорт.	Select a single model in the "Models" section and retry import.
+Выберите папку вне рабочих настроек.	Select a folder outside working settings.
+Выберите рабочую папку	Select working folder
+Выберите родительскую папку для новой установки	Select parent folder for new installation
+Выберите сборку для вашего оборудования	Select build for your hardware
+Выберите строку после проверки.	Select a line after verification.
+Выберите существующий профиль движка или оболочки	Choose existing engine or frontend profile
+Выберите только нужные инструменты. Проверка версии обращается к GitHub. Загрузка требует подтверждения. Распакуйте архив вручную и вернитесь к поиску через «Назад». Модели и драйверы в комплект не входят.	Select only needed tools. Version check refers to GitHub. Download requires confirmation. Extract archive manually and return to search via "Back". Models and drivers are not included in the package.
+Выберите файл .kcpps или откройте окно настройки KoboldCpp.	Select a .kcpps file or open KoboldCpp settings window.
+Выберите файл в рабочих путях. Для работы нужна модель GGUF.	Select a file in the working paths. A GGUF model is required for operation.
+Выберите файл модели	Select model file
+Выберите файлы из списка.	Select files from the list.
+Выберите языковую модель.	Select a language model.
+Выбирайте только доверенные workflow	Choose only trusted workflows
+Выбирайте только доверенные файлы	Select only trusted files
+Выбор CPU или GPU для VAE, диагностика и профиль Wan 2.2.	Select CPU or GPU for VAE, diagnostics, and Wan 2.2 profile.
+Выбор ·	Select ·
+Выбор действует в менеджере модулей. Подключения в оболочках и движках настраиваются отдельно. Не храните здесь секреты.	Selection applies in the module manager. Connections in frontends and engines are configured separately. Do not store secrets here.
+Выбор для роли ·	Selection for role ·
+Выбор провайдера	Provider selection
+Выбор профиля управляет запуском в Ruun Panel. Подключение самой оболочки к API настраивается отдельно. Для Docker адрес хоста может отличаться.	Profile selection controls launch in Ruun Panel. Connecting the frontend to the API is configured separately. For Docker, the host address may differ.
+Выборочный перенос конфигурации, аварийное восстановление и временный профиль. Проверен перенос между папками одного ПК.	Selective configuration transfer, emergency recovery, and temporary profile. Verified transfer between folders on one PC.
+Выбран для проверки	Selected for verification
+Выбран профиль ·	Selected profile ·
+Выбран профиль другой роли.	Profile of another role selected.
+Выбран файл. Сохраните изменения.	File selected. Save changes.
+Выбранная модель	Selected model
+Выбрано	Selected
+Выбрано ·	Selected ·
+Выбрано файлов ·	Files selected ·
+Выбрать	Select
+Выбрать все	Select All
+Выбрать или выгрузить модель	Select or unload model
+Выбрать исполняемый файл движка	Select engine executable file
+Выбрать каталог данных	Select data directory
+Выбрать папку	Select folder
+Выбрать путь на компьютере	Choose path on computer
+Выбрать родительский каталог новой установки	Select parent directory for new installation
+Выбрать сохранённые на диске настройки для переноса	Choose saved disk settings for transfer
+Выбрать существующий файл внутри ComfyUI/input	Select existing file inside ComfyUI/input
+Выбрать файл для отдельного профиля и проверить его в редакторе	Choose file for separate profile and check it in editor
+Выбрать файлы для сброса к исходным значениям	Choose files to reset to original values
+Выбрать…	Select…
+Выгрузить	Unload
+Выгрузить модели	Unload models
+Выгрузить модели ComfyUI при пустой очереди. Память LLM-движка сохранится.	Unload ComfyUI models when queue is empty. LLM engine memory is preserved.
+Выгрузить модели ComfyUI при пустой очереди? При следующем запросе потребуется повторная загрузка.	Unload ComfyUI models when queue is empty? Next request will require reloading.
+Выгрузить модель	Unload model
+Выгрузить текущую модель вместе с сервером	Unload current model along with server
+Выгрузить экземпляр модели на сервере	Unload model instance on server
+Выгрузка	Unload
+Выгрузка ·	Unloading ·
+Выделить файл в Проводнике	Select file in Explorer
+Выйти без применения выбранного плана	Exit without applying selected plan
+Выполнение	Running
+Выполнение прервано в ComfyUI.	Execution interrupted in ComfyUI.
+Выполнены команды ·	Commands executed ·
+Выполнить перезапуск, если он поддерживается	Perform restart if supported
+Выполняется ·	Running ·
+Выполняю выбранное действие.	Executing selected action.
+Выполняю действие…	Executing action...
+Выполняю команду…	Executing command…
+Выполняю проверку…	Running check…
+Высота, px	Height, px
+Выход	Exit
+Галерея	Gallery
+Галерея изображений и видео с повтором запросов.	Image and video gallery with request re-run.
+Генерация	Generation
+Генерация ·	Generation ·
+Генерация · ComfyUI	Generation · ComfyUI
+Генерация изображений и видео	Image and video generation
+ГиБ	GiB
+Главная	Home
+Глобальный поиск	Global search
+Глобальный поиск, горячие клавиши и персонализация.	Global search, hotkeys, and personalization.
+Готов	Ready
+Готова	Ready
+Готовность не подтверждена.	Readiness not confirmed.
+Готово	Done
+Готово ·	Done ·
+Готовы основные модули:	Main modules ready:
+Готовые	Completed
+Графика	Graphics
+Графики ресурсов и замеры производительности.	Resource graphs and performance metrics.
+Групповой запуск и остановка служб оболочки.	Group start and stop of frontend services.
+Да	Yes
+Да — выбрать сохранение на диске. Нет — выйти без новой копии. Отмена — вернуться.	Yes — choose to save on disk. No — exit without new copy. Cancel — return.
+Датчик NVIDIA	NVIDIA sensor
+Движки	Engines
+Движок ·	Engine ·
+Движок запущен	Engine running
+Движок и ComfyUI работают одновременно и могут конкурировать за память.	Engine and ComfyUI are running simultaneously and may compete for memory.
+Движок не подтверждён как запущенный	Engine not confirmed as running
+Движок удалён.	Engine was deleted.
+Детали	Details
+Диагностика	Diagnostics
+Диффузионная модель	Diffusion model
+Длительность, с	Duration, s
+Для GGUF мало запаса или оценка неполная. Уменьшите контекст, выберите CPU или меньшую модель.	GGUF has low memory reserve or incomplete evaluation. Reduce context, select CPU, or choose a smaller model.
+Для LibreChat и OmniRoute потребуются настроенные проекты Compose. Ссылки на Docker, Python и другие инструменты есть в README и разделе «Ссылки».	LibreChat and OmniRoute require configured Compose projects. Links to Docker, Python, and other tools are in README and "Links" section.
+Для Wan допустимы 1, 5, 9, 13 и далее с шагом 4.	For Wan allowed are 1, 5, 9, 13 and further with step 4.
+Для дополнительной LoRA нужен один UNETLoader или CheckpointLoaderSimple.	One UNETLoader or CheckpointLoaderSimple needed for additional LoRA.
+Для замены выберите вход workflow в списке выше.	To replace, select an input workflow from the list above.
+Для замены поддерживается Safetensors.	Safetensors supported for replacement.
+Для запаса	For reserve
+Для запуска	To launch
+Для запуска нажмите «Сохранить и выбрать».	To start, click "Save and Select".
+Для запуска потребуется исходное изображение.	Original image required for launch.
+Для обслуживания нужен Python 3.12+	For maintenance needs Python 3.12+
+Для обслуживания нужен Python 3.12+ в PATH или tools\python\python.exe. См. README.md.	For maintenance, Python 3.12+ is needed in PATH or tools\python\python.exe. See README.md.
+Для обслуживания проектов	For project maintenance
+Для повреждённых файлов предложить проверенную .bak или стандартные значения	For damaged files, offer verified .bak or default values
+Для повтора	For repeat
+Для проверки нужна активная оболочка LibreChat.	Active LibreChat frontend required for verification.
+Для проверки работающей службы запустите её из обзора.	To check running service, start it from overview.
+Добавить «	Add «
+Добавить в избранное или убрать	Add to favorites or remove
+Добавить в очередь панели. Задания отправляются по одному при пустой очереди ComfyUI.	Add to panel queue. Jobs are sent one by one when ComfyUI queue is empty.
+Добавить вариант для выбранной роли	Add an option for the selected role
+Добавить каталог в список сканирования	Add directory to scanning list
+Добавить повтор «	Queue another run of “
+Добавить профиль для одного из поддерживаемых движков	Add a profile for one of the supported engines
+Добавлено в очередь панели ·	Added to panel queue ·
+Добавьте папку с GGUF.	Add GGUF folder.
+Добавьте профиль TTS для локальной озвучки.	Add a TTS profile for local voice.
+Дождитесь завершения заданий или отмените их в разделе «Очередь».	Wait for jobs to complete or cancel them in the "Queue" section.
+Дождитесь завершения операции.	Wait for the operation to complete.
+Дождитесь завершения операций и очереди.	Wait for operations and queue to finish.
+Дождитесь загрузки и проверьте привязку порта.	Wait for load and check port binding.
+Дождитесь загрузки или нажмите «Отменить загрузку», затем закройте панель.	Wait for download or click "Cancel download", then close panel.
+Дождитесь окончания операции.	Wait for operation to complete.
+Дождитесь окончания текущей операции.	Wait for current operation to finish.
+Дождитесь проверки состояния	Wait for status check
+Документы	Documents
+Доля занятой памяти первой видеокарты NVIDIA	Share of memory occupied by first NVIDIA GPU
+Доля процесса шумоподавления от 0 до 1.	Noise suppression process share from 0 to 1.
+Дополнительная LoRA · только MODEL	Additional LoRA · only MODEL
+Дополнительные модули стека	Additional stack modules
+Дополнительные сервисы, зависимости и диагностика	Additional services, dependencies and diagnostics
+Допустимый порт от 1 до 65535.	Port must be between 1 and 65535.
+Доступна только последняя неиспользованная копия. Для Meilisearch требуется отдельная миграция.	Only the latest unused copy is available. Meilisearch requires a separate migration.
+Доступно	Available
+Доступно обновлений ·	Updates available ·
+Доступно при активной оболочке LibreChat.	Available when LibreChat frontend is active.
+Другие движки и оболочки	Other engines and frontends
+Другие сервисы	Other services
+Дублируется ·	Duplicate ·
+Единое отображение загрузки, ошибок и несохранённых изменений.	Unified display of loading, errors, and unsaved changes.
+Если нужен GPU, проверьте окружение PyTorch и параметры запуска.	If GPU is needed, check PyTorch environment and launch parameters.
+Есть задания	Jobs exist
+Есть локальная копия · восстановление без отправки	There is a local copy · restore without sending
+Есть неотправленный запрос	There is an unsent request
+Есть несохранённые изменения	Unsaved changes exist
+Есть несохранённые изменения. Закрыть панель и отбросить черновики?	Unsaved changes exist. Close panel and discard drafts?
+Есть черновики других профилей	Drafts from other profiles exist
+Журналы сеансов · удалено	Session logs · deleted
+Завершите очередь и сохраните или очистите текущие правки.	Finish the queue and save or clear current edits.
+Завершённые шаги ·	Completed steps ·
+Зависимости	Dependencies
+Зависимости ·	Dependencies ·
+Зависимости · проверяются перед запуском Docker	Dependencies · checked before Docker launch
+Заголовок GGUF и контекст проверены.	GGUF header and context verified.
+Загружаю галерею…	Loading gallery…
+Загружена ·	Loaded ·
+Загружена копия	Copy loaded
+Загруженный KoboldCpp	Downloaded KoboldCpp
+Загружено · SHA-256 проверен	Downloaded · SHA-256 verified
+Загрузить	Load
+Загрузить выделенную модель сейчас без смены сохранённого выбора	Load the selected model without changing the saved selection
+Загрузить и установить стабильную версию в новую папку?	Download and install stable version in new folder?
+Загрузить программу в новую папку после подтверждения	Download program to new folder after confirmation
+Загрузка ·	Loading ·
+Загрузка из «Моделей» измеряется до ответа движка. Время ComfyUI включает очередь и ожидание файла.	Downloads from «Models» are measured until engine response. ComfyUI time includes queue and file waiting.
+Загрузка не удалась	Download failed
+Загрузка недоступна ·	Download unavailable ·
+Загрузка первой видеокарты NVIDIA	Loading first NVIDIA GPU
+Загрузка подтверждена ·	Loading confirmed ·
+Загрузка с GitHub	Download from GitHub
+Загрузка с GitHub · по желанию	Download from GitHub · optional
+Загрузка…	Loading…
+Задание ·	Job ·
+Задание завершено без доступного файла в output/ruun.	Job completed without available file in output/ruun.
+Задание сменилось.	Job changed.
+Задание уже перешло к выполнению. Проверьте статус.	Job already moved to execution. Check status.
+Задание уже снято или отправлено в другом окне.	Job already taken or sent in another window.
+Задания из «Генерации» и повторы из галереи отправляются по одному. Для переноса ожидающих заданий выберите «Генерация» → «Сохранить копию». Отмена доступна только для своих заданий текущего сеанса.	Tasks from «Generation» and repeats from gallery are sent one by one. To transfer pending tasks, select «Generation» → «Save copy». Cancellation is available only for your current session tasks.
+Задача	Task
+Задача ·	Task ·
+Задачи	Tasks
+Задачи ·	Tasks ·
+Закрепить график вверху	Pin chart to top
+Закройте	Close
+Закрыть	Close
+Закрыть   Esc	Close   Esc
+Закрыть без отправки	Close without sending
+Закрыть без сохранения?	Close without saving?
+Заменить перечисленные файлы? Текущие файлы сохранятся отдельной копией. Несохранённые размеры окна и выбор пресетов будут потеряны. Панель закроется. Откройте её снова.	Replace listed files? Current files will be saved as a separate copy. Unsaved window sizes and preset selections will be lost. Panel will close. Reopen it again.
+Замеры (	Measurements (
+Занятая доля физической памяти	Occupied share of physical memory
+Занято всеми приложениями на первом GPU NVIDIA	Occupied by all applications on first NVIDIA GPU
+Записать набор в выбранную задачу	Write the set to the selected task
+Записать только ссылки и параметры без путей и ключей	Write only links and parameters without paths and keys
+Запись изменилась.	Entry changed.
+Запомнить активный профиль без запуска задания	Remember active profile without launching job
+Запомнить выбор для этой роли в менеджере модулей	Remember selection for this role in the module manager
+Запрашивать запуск вместе с оболочкой ·	Request launch together with frontend ·
+Запрос	Prompt
+Запрос · изменения только для этого повтора	Query · changes only for this repeat
+Запрос восстановлен из файла	Request restored from file
+Запрос для пустого поля CLIPTextEncode	Request for empty CLIPTextEncode field
+Запрос отклонён. Проверьте адрес и параметры.	Request rejected. Check the address and parameters.
+Запросить доступные версии через интернет без установки	Request available versions via internet without installation
+Запросить запуск перед движком ·	Request launch before engine ·
+Запросить остановку в ComfyUI	Request stop in ComfyUI
+Запросы и настройки заданий хранятся в %LOCALAPPDATA%\RuunPanel\History	Queries and job settings are stored in %LOCALAPPDATA%\RuunPanel\History
+Запрошен запуск	Launch requested
+Запрошен запуск ·	Start requested ·
+Запрошено окно KoboldCpp.	KoboldCpp window requested.
+Запуск	Start
+Запуск ComfyUI запрошен.	ComfyUI launch requested.
+Запуск Docker-сервиса	Docker service launch
+Запуск Docker-сервиса «	Docker service "
+Запуск OmniRoute	OmniRoute launch
+Запуск OmniRoute и Redis выполнен.	OmniRoute and Redis launch completed.
+Запуск ollama serve. Панель останавливает только свой процесс текущего сеанса. Внешний сервер остановите в трее или исходной консоли.	Run ollama serve. Panel stops only its current session process. Stop external server from tray or original console.
+Запуск зависимости ·	Dependency launch
+Запуск откроет окно настройки	Launch opens the settings window
+Запуск прерван. Для завершения уже запущенных служб остановите группу.	Startup was interrupted. Stop the group to shut down the services that already started.
+Запуск сервера не подтверждён	Server launch not confirmed
+Запуск стека	Launch Stack
+Запуск через serve на 127.0.0.1. Панель может остановить только сервер, который запустила в этом сеансе.	Launch via serve on 127.0.0.1. The panel can stop only the server launched in this session.
+Запускается или не отвечает	Starting or unresponsive
+Запускаю	Starting
+Запускаю ComfyUI и проверю его API.	Starting ComfyUI and checking its API.
+Запускаю ComfyUI…	Launching ComfyUI…
+Запускаю Docker-сервис «	Starting Docker service «
+Запускаю OmniRoute и его Redis-контейнер через отдельный Compose-проект.	Starting OmniRoute and its Redis container via a separate Compose project.
+Запустите ComfyUI. В «Генерации» выберите доверенный workflow, проверьте модели и запрос. В галерее нажмите «Изменить…» для разового повтора с другими параметрами.	Launch ComfyUI. In "Generation" select trusted workflow, check models and request. In gallery click "Edit…" for one-time repeat with other parameters.
+Запустить	Start
+Запустить ComfyUI	Run ComfyUI
+Запустить выбранную оболочку и её зависимости. Настройка доступна на вкладке «Оболочки».	Launch selected frontend and its dependencies. Settings are available on the "Frontends" tab.
+Запустить оболочку	Launch frontend
+Запустить с текущими параметрами	Run with current parameters
+Запустить сервер с параметрами из обзора. Остановка и очистка VRAM доступны в обзоре.	Run server with parameters from overview. Stop and clear VRAM available in overview.
+Запустить стек	Start stack
+Запустить существующий сервис	Run existing service
+Запущена, API не отвечает	Running, API unresponsive
+Запущенные службы в Compose-проекте LibreChat. Другие проекты не входят.	Running services in LibreChat Compose project. Other projects are not included.
+Запущено	Running
+Зафиксировать текущее соотношение сторон. Вторая сторона округляется до шага	Lock current aspect ratio. Second side rounded to step
+Здесь появятся задания генерации.	Generated tasks will appear here.
+Здесь появятся результаты из output/ruun.	Results from output/ruun will appear here.
+Здесь появятся события текущего сеанса.	Events of current session will appear here.
+Из workflow	From workflow
+Из текущих	From current
+Из файла	From file
+Избранное	Favorites
+Избранное, компактный режим и трей	Favorites, compact mode and tray
+Избранное, компактный режим, трей и справка	Favorites, compact mode, tray and help
+Изменение пути работающего модуля	Changing path of running module
+Изменений не требуется.	No changes required.
+Изменений нет.	No changes.
+Изменений пока нет. Перед выполнением панель ещё раз сверит план.	No changes yet. Before execution, the panel will recheck the plan.
+Изменения вступят в силу после сохранения рабочих путей.	Changes will take effect after saving working paths.
+Изменения от 0.6.0.1 до текущей версии	Changes from 0.6.0.1 to current version
+Изменения по версиям · введите номер сборки или название функции.	Version changes · enter build number or feature name.
+Изменился workflow. Сбросьте параметры ·	Workflow changed. Reset parameters ·
+Изменился состав действий Compose.	Compose action list changed.
+Измените фильтр или поисковый запрос.	Change filter or search query.
+Изменить запрос и параметры для одного повтора	Edit query and parameters for one repeat
+Изменить размеры, число кадров или режим VAE	Change sizes, number of frames or VAE mode
+Изменить…	Edit…
+Изображения	Images
+Изображения и видео	Images and video
+Изображения|*.png;*.jpg;*.jpeg;*.webp	Images|*.png;*.jpg;*.jpeg;*.webp
+Импорт	Import
+Импорт ·	Import ·
+Импорт…	Import…
+Интерфейс и клавиши	Interface and keys
+Информация	Information
+Искать в папке…	Search in folder…
+Исключить	Exclude
+Исполняемый файл Windows	Windows Executable
+Исполняемый файл Windows (*.exe)|*.exe	Windows Executable (*.exe)|*.exe
+Исполняемый файл активного окружения ComfyUI	Executable file of active ComfyUI environment
+Использована резервная копия.	Backup used.
+Используйте только свои доверенные копии. Настройки могут указывать на исполняемые файлы и проекты Compose.	Use only your trusted copies. Settings may point to executables and Compose projects.
+Использую стандартные пути. Модули проверяются, ничего автоматически не запускаю.	Using standard paths. Modules checked, nothing is automatically started.
+Используют ·	Used ·
+Используются сохранённые настройки профиля	Saved profile settings are used
+Исправление	Fix
+Исправлено определение статуса LibreChat при прямой проверке профиля. Предпросмотр ограничен по длинной стороне без увеличения небольших файлов. Проверка портативного запуска, восстановления и работы с локальными службами перед релиз-кандидатом.	Fixed LibreChat status detection during direct profile checks. Limited preview dimensions without enlarging small images. Tested portable startup, recovery and local services.
+Исправьте ошибки проверки.	Fix validation errors.
+История версий	Version history
+История копий	Copy history
+История нагрузки, датчики и замеры производительности	Load history, sensors and performance measurements
+История недоступна ·	History unavailable ·
+История предыдущего запуска. Активность не подтверждена.	History of previous run. Activity not confirmed.
+История хранится в памяти окна до часа. Разрывы означают отсутствие данных. Проценты показаны от 0 до 100, остальные шкалы от нуля до максимума выбранного периода. Наведите курсор на график для точного значения.	History is stored in window memory up to an hour. Breaks mean no data. Percentages shown from 0 to 100, other scales from zero to max of selected period. Hover over graph for exact value.
+История хранится на этом компьютере	History is stored on this computer
+Источник события	Event source
+Исходник ·	Source ·
+Исходное значение ·	Original value ·
+Исходное изображение из папки input	Original image from input folder
+Исходное изображение изменилось. Проверьте файл в input.	Original image changed. Check file in input.
+Исходные значения доступны в подсказках.	Original values are available in hints.
+Исходный профиль удалён или путь к workflow изменился.	Original profile deleted or workflow path changed.
+К загрузкам	Continue to downloads
+К обновлениям	To updates
+КОНФИГУРАЦИЯ	CONFIGURATION
+Кадров в секунду	Frames per second
+Кадры	Frames
+Как проверить вручную	How to check manually
+Какие задачи решает модуль	What tasks does the module solve
+Какой вход графа настроить	Which graph input to configure
+Кандидат для KoboldCpp · поддержка зависит от версии	Candidate for KoboldCpp · support depends on version
+Каталог и управление загрузкой	Catalog and download management
+Каталог моделей и LoRA, проверка совместимости.	Model and LoRA catalog with compatibility checks.
+Каталог программы недоступен для записи. Данные этого пользователя хранятся в	Program directory not writable. User data stored in
+Каталог сервера не проверен.	Server directory not checked.
+Каталог, Python и main.py найдены.	Directory, Python, and main.py found.
+Каталоги для рекурсивного поиска	Directories for recursive search
+Каталоги и выбор моделей	Catalogs and model selection
+Кеш версий и старые временные файлы не найдены.	Version caches and old temporary files not found.
+Кеш от	Cache from
+Клиент запускает мост через stdio. Проверяется файл сервера. Для генерации нужен ComfyUI.	Client launches bridge via stdio. Server file is checked. ComfyUI is needed for generation.
+Клиент найден.	Client found.
+Клиент не найден.	Client not found.
+Код	Code
+Команда выполнена ·	Command executed ·
+Команда не соответствует состоянию ·	Command does not match state ·
+Команда недоступна для выбранной оболочки.	Command not available for selected frontend.
+Команда принята. Итоговый статус показан в карточке.	Command accepted. Final status shown in card.
+Команды ещё не выполняются.	Commands are not yet executed.
+Команды заблокированы. Исправьте ошибки и повторите проверку.	Commands blocked. Fix errors and recheck.
+Компактно	Compact mode
+Компактные строки модулей, фильтры, быстрые действия и значки.	Compact module rows, filters, quick actions, and icons.
+Компактный режим	Compact Mode
+Консоль	Console
+Контейнер	Container
+Контейнер RAG запущен.	RAG container running.
+Контейнер healthy	Container healthy
+Контейнер будет пересоздан. Возможен перерыв в работе зависимых сервисов. Остановленный сервис останется выключенным.	Container will be recreated. Possible interruption in dependent services. Stopped service will remain off.
+Контейнер запущен · индексация не проверена	Container running · indexing not checked
+Контейнер не создан	RAG container not created
+Контейнер отсутствует.	Container missing.
+Контейнер работает	Container running
+Контейнер работает, API не готов	Container running, API not ready
+Контейнер работает, HTTP-проверка не прошла	Container running, HTTP check failed
+Контейнер управляется Compose. Используйте профиль проекта.	Container is managed by Compose. Use project profile.
+Контейнеры запущены	Containers launched
+Контекст	Context
+Контекст выходит за пределы модели.	Context exceeds model capacity.
+Контекст, токенов	Context, tokens
+Контрольная сумма копии не совпадает.	Copy checksum does not match.
+Конфликт портов оболочки, движка или ComfyUI. Проверьте профили.	Port conflict between panel, engine, or ComfyUI. Check profiles.
+Копии, модели и данные приложений сохранятся.	Copies, models, and application data will be preserved.
+Копий в истории ·	Copies in history ·
+Копировать	Copy
+Копия настроек	Settings copy
+Копия не сохранена	Copy not saved
+Копия сохранена.	Copy saved.
+Корень установки, где находится main.py	Installation root where main.py is located
+Кратно	Multiple
+Лицензия	License
+Лицензия MIT	MIT License
+Лицензия кода Ruun Panel. Сторонние программы, модели и workflow имеют собственные условия.	Ruun Panel code license. Third-party programs, models and workflows have their own terms.
+Локальная версия  →  версия на GitHub или npm	Local version  →  GitHub or npm version
+Локальная копия	Local copy
+Локальная очередь останется на паузе.	Local queue will remain paused.
+Локальная панель HTTP 200 · API закрыт API-ключом · провайдеры настраиваются отдельно	Local panel HTTP 200 · API closed by API key · providers configured separately
+Локальная проверка прошла.	Local check passed.
+Локально	Locally
+Локальные LLM-серверы и зависимости	Local LLM servers and dependencies
+Локальные модели	Local models
+Локальный HTTP	Local HTTP
+Локальный TCP-порт прослушивается.	Local TCP port is listening.
+Локальный слушатель отсутствует.	Local listener missing.
+Макс.	Max.
+Маршрут API не найден.	API route not found.
+Маршрутизация	Routing
+Мастер настройки	Setup wizard
+Мастер первого запуска, поиск компонентов и повторная настройка.	First-run wizard, component search, and reconfiguration.
+Мегапиксели	Megapixels
+Менеджер генерации. Проверены изображение MOSS, правка FLUX Klein и видео Wan 2.2.	Generation manager. Verified MOSS image, FLUX Klein edit, and Wan 2.2 video.
+Менеджер моделей. Проверен ответ Qwen3-14B в KoboldCpp.	Model manager. Verified Qwen3-14B response in KoboldCpp.
+Меню панели	Panel menu
+Меню панели и управление из области уведомлений.	Panel menu and control from the notification area.
+Место на системном томе	Free space on system volume
+Место на томе панели	Free space on panel volume
+Метка сохранена.	Tag saved.
+МиБ	MiB
+МиБ?	MiB?
+Мин.	Min.
+Минимум VRAM	Minimum VRAM
+Модели	Models
+Модели ·	Models ·
+Модели и LoRA	Models and LoRA
+Модель	Model
+Модель GGUF	GGUF model
+Модель GGUF (*.gguf)|*.gguf|Все файлы (*.*)|*.*	GGUF Model (*.gguf)|*.gguf|All Files (*.*)|*.*
+Модель GGUF|*.gguf	Model GGUF|*.gguf
+Модель ·	Model ·
+Модель загружена	Model loaded
+Модель или параметры не подходят.	Model or parameters not suitable.
+Модель при запуске	Model at launch
+Модель принадлежит другому движку.	Model belongs to another engine.
+Модель уже выгружена.	Model already unloaded.
+Модель уже загружена.	Model already loaded.
+Модель эмбеддингов не предназначена для чата.	Embedding model not intended for chat.
+Модули	Modules
+Модуль	Module
+Модуль использует локальные модели ComfyUI.	Module uses local ComfyUI models.
+Можно отменить только своё текущее задание.	Only current job can be canceled.
+Можно перейти к проверке без скачивания.	You can proceed to check without downloading.
+Мониторинг	Monitoring
+На паузе	Paused
+На паузе · проверьте задания в разделе «Очередь»	Paused · check jobs in the "Queue" section
+На паузе · проверьте задания перед продолжением	Paused · check jobs before continuing
+Набор сохранён.	Set saved.
+Наборы профилей для разных задач и возврат предыдущего выбора	Profile sets for different tasks and return to previous selection
+Нажмите «Проверить версии» для проверки через интернет.	Click "Check versions" to check via internet.
+Нажмите «Проверить» для получения текущего состояния.	Click «Check» to get current status.
+Нажмите «Проверить», чтобы получить отчёт.	Click "Check" to get report.
+Назад	Back
+Название	Name
+Название профиля	Profile name
+Название, ID, описание или группа · Ctrl+F	Name, ID, description or group · Ctrl+F
+Название, описание или ID модуля	Module name, description, or ID
+Названия модулей и имена контейнеров должны быть уникальны.	Module names and container names must be unique.
+Названия профилей должны быть уникальными.	Profile names must be unique.
+Назначение	Purpose
+Назначение модели	Model assignment
+Найдено	Found
+Найдено ·	Found ·
+Найдено файлов .kcpps —	Found .kcpps files —
+Найти на Hugging Face ↗	Find on Hugging Face ↗
+Найти пресеты	Find presets
+Найти раздел, модуль или команду	Find section, module or command
+Найти файлы .kcpps рядом с koboldcpp.exe	Find .kcpps files near koboldcpp.exe
+Наличие узлов на сервере проверяется кнопкой «Проверить» и перед отправкой.	Node availability on the server is checked by the "Check" button and before sending.
+Например, код, перевод или документы. Очистите для удаления метки	For example, code, translation, or documents. Clear to remove label
+Нарушена связь с профилем или GGUF.	Profile or GGUF connection broken.
+Настраивается в разделе «Движки»	Configured in the "Engine" section
+Настроить	Configure
+Настроить профиль	Set up profile
+Настроить профиль, найти программы, загрузить инструменты и изменить пути	Configure profile, find programs, download tools and change paths
+Настройка	Settings
+Настройка профиля	Profile setup
+Настройки	Settings
+Настройки Ruun|*.ruunconfig	Ruun settings|*.ruunconfig
+Настройки ·	Settings ·
+Настройки и копии компонентов перед обновлением	Settings and copies of components before update
+Настройки изменились во время восстановления.	Settings changed during recovery.
+Настройки изменились после просмотра. Повторите проверку.	Settings changed after viewing. Recheck.
+Настройки изменились. Обновите список экспорта.	Settings changed. Update the export list.
+Настройки изменились. Откройте задачи заново.	Settings have changed. Reopen tasks.
+Настройки панели	Panel settings
+Настройки профиля	Profile settings
+Настройки путей прочитаны или используются стандартные.	Path settings read or default used.
+Настройте подключение и сохраните профиль перед проверкой.	Configure connection and save profile before checking.
+Начало работы и клавиши · F1	Getting started and keys · F1
+Начальное число для шума. Новый Seed выбирается один раз.	Initial number for noise. New Seed is chosen once.
+Не вводите ключи, пароли и токены	Do not enter keys, passwords, and tokens
+Не менять пути. Вернуться можно через настройки	Do not change paths. You can return via settings
+Не найден	Not found
+Не найден docker-compose.override.yml	docker-compose.override.yml not found
+Не найден файл ·	File not found
+Не найден файл запуска.	Startup file not found.
+Не найдена зависимость ·	Dependency not found ·
+Не найдены обязательные файлы или каталог данных.	Required files or data directory not found.
+Не подтверждён владелец порта.	Port owner not confirmed.
+Не подтверждён процесс ComfyUI.	ComfyUI process not confirmed.
+Не распознаны тензоры LoRA.	LoRA tensors not recognized.
+Не удалось вернуть файлы. Проверьте копию before и	Failed to return files. Check the before copy and
+Не удалось завершить проверку. Сверьте настройки и повторите опрос.	Failed to complete check. Verify settings and retry.
+Не удалось запустить	Failed to start
+Не удалось запустить Ollama.	Failed to launch Ollama.
+Не удалось обновить копию ·	Failed to update copy ·
+Не удалось остановить модуль на порту	Failed to stop module on port
+Не удалось открыть главное окно. Проверьте конфигурацию.	Failed to open main window. Check configuration.
+Не удалось открыть консоль.	Failed to open console.
+Не удалось открыть ссылку	Failed to open link
+Не удалось подготовить граф.	Failed to prepare the graph.
+Не удалось полностью вернуть настройки. Проверьте копии .bak.	Failed to fully restore settings. Check .bak copies.
+Не удалось проверить GGUF	Failed to check GGUF
+Не удалось проверить зависимости Compose. Проверьте настройки оболочки.	Failed to check Compose dependencies. Check the frontend settings.
+Не удалось проверить релиз	Failed to check release
+Не удалось проверить связи ·	Failed to check links ·
+Не удалось прочитать метаданные	Failed to read metadata
+Не удалось прочитать параметры запуска. Исходные файлы сохранены без изменений.	Failed to read startup parameters. Original files saved unchanged.
+Не удалось прочитать профили.	Failed to read profiles.
+Не удалось прочитать состояние	Failed to read status
+Не удалось прочитать состояние контейнера.	Failed to read container state.
+Не удалось прочитать файл настроек; использованы стандартные пути.	Failed to read settings file; default paths used.
+Не удалось создать папки данных. Распакуйте панель в доступную для записи папку.	Failed to create data folders. Extract panel into a writable folder.
+Не удалось сохранить выбор.	Failed to save selection.
+Не удалось сохранить настройки	Failed to save settings
+Не удалось сохранить отчёт. Выберите доступную папку и расширение .md.	Failed to save report. Choose an accessible folder and .md extension.
+Не удалось сохранить параметры окна.	Failed to save window settings.
+Не удалось сохранить рабочие пути:	Failed to save working paths:
+Не удалось сохранить срок хранения ·	Failed to save retention period ·
+Не указана модель.	Model not specified.
+Не хватает зависимостей ·	Missing dependencies ·
+Не хватает файлов ComfyUI.	ComfyUI files missing.
+Не хватает файлов или нарушены связи графа.	Missing files or graph connections broken.
+Неверное имя копии.	Invalid copy name.
+Неверные размеры заголовка.	Invalid header sizes.
+Неверный номер задания.	Invalid job number.
+Неверный формат копии.	Invalid copy format.
+Недопустимая зависимость движка.	Invalid engine dependency.
+Недопустимый массив GGUF.	Invalid GGUF array.
+Недопустимый относительный путь.	Invalid relative path.
+Недопустимый путь @ruun.	Invalid @ruun path.
+Недопустимый путь в workflow.	Invalid path in workflow.
+Недопустимый черновик или повтор ID задания.	Invalid draft or duplicate job ID.
+Недостаточно данных для оценки	Insufficient data for evaluation
+Недостаточно данных для оценки VRAM.	Not enough data to estimate VRAM.
+Недостаточно места для загрузки.	Not enough space for download.
+Недоступная команда.	Unavailable command.
+Неизвестная группа.	Unknown group.
+Неизвестная команда.	Unknown command.
+Неизвестный модуль ·	Unknown module ·
+Неизвестный модуль.	Unknown module.
+Неизвестный пакет.	Unknown package.
+Неизвестный сервер.	Unknown server.
+Неизвестный тип GGUF.	Unknown GGUF type.
+Неизвестный тип движка.	Unknown engine type.
+Неизвестный файл в копии.	Unknown file in copy.
+Неизвестный файл.	Unknown file.
+Неизвестный формат профиля.	Unknown profile format.
+Некорректный ID задания.	Invalid job ID.
+Некорректный заголовок или превышен лимит 16 МиБ.	Incorrect header or exceeded 16 MiB limit.
+Некорректный путь для «	Invalid path for «
+Нельзя проверить источник, размер или SHA-256 файла.	Cannot check the source, size, or SHA-256 of the file.
+Неподдерживаемая версия или состав пакета.	Unsupported package version or composition.
+Непрочитанные	Unread
+Несовместимые настройки в	Incompatible settings in
+Несохранённые изменения.	Unsaved changes.
+Нет	No
+Нет EXE	No EXE
+Нет SaveImage или SaveVideo.	No SaveImage or SaveVideo.
+Нет архитектуры.	No architecture.
+Нет готовых основных модулей	No ready core modules
+Нет данных	No data
+Нет данных ·	No data ·
+Нет данных для точного повтора	No data for exact repeat
+Нет загруженной модели ·	No model loaded
+Нет идентификатора экземпляра.	No instance identifier.
+Нет каталога данных ·	No data directory ·
+Нет кеша. Сначала проверьте версии.	No cache. Check versions first.
+Нет моделей для показа.	No models to show.
+Нет модели ·	No model ·
+Нет модели в локальном списке сервера. Проверьте каталог.	No model in local server list. Check the directory.
+Нет номера задания.	No job number.
+Нет папки ·	No folder ·
+Нет поддерживаемых числовых полей.	No supported numeric fields.
+Нет подключения MODEL для LoRA.	No MODEL connection for LoRA.
+Нет подтверждённого порта. Проверьте окно KoboldCpp.	No confirmed port. Check KoboldCpp window.
+Нет подтверждённого состояния.	No confirmed state.
+Нет подтверждённых действий.	No confirmed actions.
+Нет подходящих операций	No matching operations
+Нет работающего процесса	No running process
+Нет разрешённого плана.	No allowed plan.
+Нет результатов для показа.	No results to show.
+Нет свежих данных VRAM · обновите показатели	No fresh VRAM data · update indicators
+Нет связанного профиля. Сначала добавьте его в панели.	No linked profile. Add it first in the panel.
+Нет событий по выбранным условиям.	No events match selected conditions.
+Нет совпадений	No matches
+Нет совпадений. Измените поиск или фильтр.	No matches. Change search or filter.
+Нет совпадений. Измените поиск.	No matches. Change search.
+Нет совпадений. Попробуйте другое название.	No matches. Try another name.
+Нет состояния Docker Compose.	No Docker Compose state.
+Нет сохранённых настроек для экспорта.	No saved settings for export.
+Нет сохранённых настроек.	No saved settings.
+Нет стабильного релиза с подходящей версией.	No stable release with a suitable version.
+Нет тензоров.	No tensors.
+Нет файла ·	No file ·
+Нет файла модели. Выберите другую.	No model file. Select another.
+Нет файлов Safetensors для этого входа. Проверьте папку и фильтр.	No Safetensors files for this input. Check the folder and filter.
+Нет черновика или ожидающих заданий.	No draft or pending jobs.
+Нет явного выбора модели. Для прогноза сохраните GGUF в «Моделях».	No model is explicitly selected. For prediction, save GGUF in "Models".
+Новые	Unread
+Новый	New
+Новый профиль Windows или Docker Compose	New Windows or Docker Compose profile
+Новый профиль ·	New profile ·
+Новых ·	New ·
+Нужен compose.yaml проекта OmniRoute	Need compose.yaml for OmniRoute project
+Нужен docker.exe и настроенный Docker Desktop	Need docker.exe and configured Docker Desktop
+Нужен koboldcpp.exe	Need koboldcpp.exe
+Нужен запуск через AIControlPanel.exe и свободная запись RuunPanel либо запись этой сборки.	Requires launch via AIControlPanel.exe and free RunPanel entry or entry of this build.
+Нужен работающий LibreHardwareMonitor или OpenHardwareMonitor с датчиком CPU Package или Tctl/Tdie	Requires running LibreHardwareMonitor or OpenHardwareMonitor with CPU Package or Tctl/Tdie sensor
+Нужен работающий аппаратный монитор с датчиком CPU Package	Requires running hardware monitor with CPU Package sensor
+Нужен экспорт ComfyUI в формате API с class_type и inputs.	Need ComfyUI export in API format with class_type and inputs.
+Нужна настройка	Needs configuration
+Нужна подтверждённая пустая очередь ComfyUI.	Confirmed empty ComfyUI queue required.
+Нужно пустое поле text в CLIPTextEncode для запроса.	Need empty text field in CLIPTextEncode for job.
+Нужно расширение .ruunconfig.	.ruunconfig extension needed.
+Нужны Git и Python 3.13. Будут загружены PyTorch CUDA 13.0 и зависимости в отдельное окружение.	Git and Python 3.13 needed. PyTorch CUDA 13.0 and dependencies will be downloaded into a separate environment.
+Нужны docker-compose.yml и docker-compose.override.yml	Need docker-compose.yml and docker-compose.override.yml
+О программе	About
+Обзор	Overview
+Обзор…	Browse…
+Обновить	Refresh
+Обновить выбранную программу после подтверждения	Update selected program after confirmation
+Обновить выбранный	Update selected
+Обновить историю	Refresh history
+Обновить результаты, сохранив отмеченные доступные пути	Update results, preserving marked available paths
+Обновить список	Refresh list
+Обновить список копий настроек и версий без сети	Update list of settings copies and versions without network
+Обновить статус модуля	Update module status
+Обновить только	Update only
+Обновление	Update
+Обновления	Updates
+Обновления не устанавливались.	Updates were not installed.
+Обновления, резервные копии, откат и очистка кеша.	Updates, backups, rollback, and cache clearing.
+Обновлено	Updated
+Оболочка	Frontend
+Оболочка ·	Frontend ·
+Оболочки	Frontends
+Обработка документов. Локальные эмбеддинги требуют отдельной настройки.	Document processing. Local embeddings require separate setup.
+Общая загрузка CPU	CPU Total Load
+Общая загрузка процессора между двумя чтениями	Total CPU load between two readings
+Общие зависимости	Common dependencies
+Общие зависимости ·	Common dependencies ·
+Общий стиль интерфейса и боковое меню.	Shared visual style and sidebar navigation.
+Ожидается GGUF v2/v3.	GGUF v2/v3 expected.
+Ожидается локальный GGUF.	Local GGUF expected.
+Ожидание API	Waiting for API
+Ожидание завершено	Waiting completed
+Ожидаю команды.	Ready.
+Ожидаю ответа движка…	Waiting for engine response…
+Ожидаю отмены…	Waiting for cancellation…
+Ожидаю подтверждения движка…	Waiting for engine confirmation…
+Ожидаю подтверждения остановки…	Waiting for stop confirmation…
+Окно и навигация	Window and navigation
+Оперативная память	RAM
+Операции	Operations
+Операция остановлена ·	Operation stopped ·
+Операция остановлена.	Operation stopped.
+Операция уже недоступна в очереди сеанса.	Operation is already unavailable in the session queue.
+Ориентир без рабочих буферов и накладных расходов движка	Estimate without working buffers and engine overhead
+Освободить VRAM	Free VRAM
+Оставить отмеченные звёздочкой	Keep starred entries
+Оставьте пустым для поиска docker.exe через PATH	Leave empty to search docker.exe via PATH
+Останавливаю OmniRoute и Redis. Данные провайдеров остаются в локальном хранилище.	Stopping OmniRoute and Redis. Provider data remains in local storage.
+Останавливаю только модуль «	Stopping only module «
+Остановите внешний Open WebUI в исходной консоли.	Stop external Open WebUI in original console.
+Остановите нативный движок. Контейнер Docker будет пересоздан. Возможен перерыв в работе. Базы и пользовательские данные не откатываются.	Stop native engine. Docker container will be recreated. Possible interruption in work. Databases and user data are not rolled back.
+Остановить	Stop
+Остановить KoboldCpp	Stop KoboldCpp
+Остановить KoboldCpp и выгрузить текущую модель независимо от выделения?	Stop KoboldCpp and unload the current model regardless of the selection?
+Остановить выбранную оболочку и её собственные службы. Текущие запросы прервутся. Общие зависимости останутся работать.	Stop selected frontend and its own services. Current jobs will be interrupted. Shared dependencies will remain active.
+Остановить и заново запустить модуль	Stop and restart module
+Остановить модуль. Связанные функции могут стать недоступны.	Stop module. Associated functions may become unavailable.
+Остановить оболочку	Stop frontend
+Остановить сервис без удаления данных	Stop service without deleting data
+Остановить стек	Stop stack
+Остановка	Stop
+Остановка Docker-сервиса	Docker service stop
+Остановка OmniRoute	OmniRoute stop
+Остановка стека	Stop Stack
+Остановлен	Stopped
+Остановлена	Stopped
+Остановлено	Stopped
+Остановлены OmniRoute и его Redis. Данные и конфигурация сохранены.	OmniRoute and its Redis stopped. Data and configuration saved.
+От движка зависит выбор моделей	Model selection depends on the engine
+Отбор по результату проверки	Filter by check result
+Отбросить изменения профиля?	Discard profile changes?
+Отбросить изменения путей и вернуться к обзору	Discard path changes and return to overview
+Отбросить правки задачи?	Discard task edits?
+Отдельная копия без моделей. Пути Ruun не изменятся. Для Docker используются каталоги и тома Compose.	Separate copy without models. Ruun paths will not change. For Docker, Compose directories and volumes are used.
+Откат	Roll back
+Откат версии не отменяет миграции баз и не восстанавливает пользовательские данные.	Rolling back version does not undo database migrations or restore user data.
+Откатить	Rollback
+Откатить версию	Roll back version
+Отключить автозапуск	Disable auto-start
+Открепить график	Unpin chart
+Откройте «Задачи» и сохраните набор заново.	Open "Jobs" and save the set again.
+Откройте карточку службы в обзоре и проверьте зависимости.	Open service card in overview and check dependencies.
+Откройте проверку профиля генерации.	Open generation profile check.
+Открывать последний раздел	Open last section
+Открываю…	Opening…
+Открыть	Open
+Открыть ·	Open ·
+Открыть в браузере поиск по имени модели	Open model name search in browser
+Открыть доверенный файл .ruunconfig для проверки	Open trusted .ruunconfig file for verification
+Открыть копию	Open copy
+Открыть навигацию (F6)	Open navigation (F6)
+Открыть папку	Open folder
+Открыть папку журналов в Проводнике	Open logs folder in File Explorer
+Открыть связанный раздел без изменения настроек	Open related section without changing settings
+Открыть управление моделями текущего движка. Ничего не останавливает.	Open model management for current engine. Nothing is stopped.
+Открыть файл как черновик текущей задачи	Open file as a draft for the current task
+Открыть этот файл в галерее для просмотра или повтора	Open this file in gallery for viewing or repeating
+Отложить восстановление	Postpone recovery
+Отложить план	Postpone plan
+Отмена	Cancel
+Отмена задания	Cancel job
+Отмена не подтверждена ·	Cancellation not confirmed ·
+Отменено	Canceled
+Отменено.	Canceled.
+Отменить	Cancel
+Отменить загрузку	Cancel download
+Отменить несохранённые изменения формы	Cancel unsaved form changes
+Отменить правки и перечитать сохранённый набор	Undo edits and reload the saved set
+Отменённые	Cancelled
+Отметить все доступные файлы	Mark all available files
+Отметить все прочитанными	Mark all as read
+Отметить все события сеанса, включая скрытые фильтром	Mark all session events, including those filtered
+Отметить прочитанным или вернуть в новые	Mark as read or return to new
+Отметьте нужные файлы.	Select the needed files.
+Отметьте файлы. Пакет не зашифрован и может содержать личные пути и параметры.	Mark files. Package is not encrypted and may contain personal paths and parameters.
+Относительный путь внутри input	Relative path inside input
+Отправка остановлена ·	Sending stopped ·
+Отправка отменена до загрузки моделей.	Sending canceled before model loading.
+Отчёт сохранён.	Report saved.
+Оценка GGUF предполагает полную загрузку и KV FP16 без рабочих буферов. Уже загруженные веса могут учитываться повторно. Связи показывают настройки профилей, а не активные запросы. Панель не освобождает память автоматически.	GGUF estimation assumes full load and KV FP16 without working buffers. Already loaded weights may be reused. Connections show profile settings, not active requests. Panel does not automatically free memory.
+Оценка без рабочих буферов. Можно уменьшить контекст или выбрать CPU. Продолжить?	Evaluation without working buffers. You can reduce context or select CPU. Continue?
+Очередь	Queue
+Очередь ComfyUI занята или недоступна. Остановка может прервать задание. Остановить ComfyUI?	ComfyUI queue is busy or unavailable. Stopping may interrupt the job. Stop ComfyUI?
+Очередь ComfyUI занята или недоступна. Перезапуск может прервать задание. Продолжить?	ComfyUI queue is busy or unavailable. Restarting may interrupt the job. Continue?
+Очередь ComfyUI изменилась.	ComfyUI queue changed.
+Очередь генерации	Generation Queue
+Очередь и ошибки	Queue and errors
+Очередь панели свободна	Panel queue is free
+Очередь •	Queue •
+Очередь:	Queue:
+Очистить	Clear
+Очистить графики и замеры текущего сеанса?	Clear charts and measurements of current session?
+Очистить поиск	Clear search
+Очистить только консоль пульта	Clear only the console panel
+Очистить только прочитанные уведомления. Журнал и очередь сохранятся	Clear only read notifications. Log and queue will be saved
+Очистить экран	Clear screen
+Очистка кеша	Cache cleanup
+Очищено ·	Cleaned ·
+Ошибка	Error
+Ошибка Docker	Docker error
+Ошибка GGUF ·	GGUF error ·
+Ошибка engines.json. Выбран KoboldCpp.	Error in engines.json. KoboldCpp selected.
+Ошибка shells.json. Выбран LibreChat.	Error in shells.json. LibreChat selected.
+Ошибка ·	Error ·
+Ошибка выполнения или получения результата	Execution or output retrieval failed
+Ошибка выполнения. Проверьте историю ComfyUI.	Execution error. Check ComfyUI history.
+Ошибка границ тензора.	Tensor boundary error.
+Ошибка записи журнала	Log write error
+Ошибка очистки журналов ·	Log cleanup error ·
+Ошибка проверки	Validation error
+Ошибка проверки записи копии.	Copy write verification error.
+Ошибка проверки состояния:	Status check error:
+Ошибка просмотра ·	Viewing error ·
+Ошибки	Errors
+Ошибки + предупреждения	Errors + warnings
+Ошибки ·	Errors ·
+Ошибки · 0	Errors · 0
+Ошибки и прочее	Errors and others
+Пакет настроек превышает 32 МиБ.	Settings package exceeds 32 MiB.
+Память и общие службы	Memory and system services
+Панель	Panel
+Панель · свободно	Panel · free
+Панель администрирования	Admin panel
+Панель запросит запуск отмеченных модулей перед движком. Остановка движка оставит их работать.	Panel will prompt to launch marked modules before the engine. Stopping the engine will leave them running.
+Панель запросит запуск отмеченных модулей перед оболочкой. При остановке оболочки они останутся работать.	The panel will prompt to launch marked modules before the frontend. When the frontend stops, they will continue running.
+Панель использует резервные или стандартные пути после ошибки чтения.	Panel uses backup or default paths after read error.
+Панель управления локальным ИИ   ·   Автор оригинала — azimoert   ·   MIT	Local AI Control Panel · Original author — azimoert · MIT
+Папка ComfyUI	ComfyUI folder
+Папка LibreChat	LibreChat folder
+Папка OmniRoute	OmniRoute folder
+Папка данных Open WebUI и локальный порт	Open WebUI data folder and local port
+Папка журналов является ссылкой.	The logs folder is a symlink.
+Папка логов	Logs folder
+Папка с main.py	Folder with main.py
+Папки GGUF	GGUF Folders
+Параллельные результаты увеличивают расход памяти.	Parallel results increase memory usage.
+Параметры ·	Parameters ·
+Параметры выбранного workflow. Сохраняются отдельно для каждого профиля.	Parameters of selected workflow. Saved separately for each profile.
+Параметры генерации	Generation settings
+Параметры генерации · изменено	Generation parameters · modified
+Параметры запуска	Launch parameters
+Параметры из workflow восстановлены в черновике.	Workflow parameters restored in the draft.
+Параметры изменены. Нажмите «Проверить» для повторной проверки.	Parameters changed. Click "Check" to recheck.
+Пауза	Pause
+Первое устройство ComfyUI использует CUDA.	First ComfyUI device uses CUDA.
+Первый запуск	First launch
+Перевыберите модель и контекст на вкладке «Модели».	Re-select the model and context on the "Models" tab.
+Перед загрузкой оставьте запас для рабочих буферов и других программ.	Before downloading, leave memory for working buffers and other programs.
+Перед заменой будет создана резервная копия в	A backup will be created in
+Перед отправкой отчёта	Before sending report
+Перед сменой порта или EXE остановите движок либо создайте отдельный профиль.	Before changing port or EXE, stop the engine or create a separate profile.
+Перед сменой проекта остановите службы LibreChat и STT.	Before changing project, stop LibreChat and STT services.
+Перезапуск	Restart
+Перезапуск Docker	Docker restart
+Перезапуск Docker-сервиса	Docker service restart
+Перезапуск OmniRoute	OmniRoute restart
+Перезапуск уже выполняется	Restart already in progress
+Перезапускаю модуль «	Restarting module «
+Перезапустить	Restart
+Перейдите к проверке путей или выберите другой инструмент.	Go to path verification or select another tool.
+Перейти к выбранным путям, пропустив GitHub	Go to selected paths, skipping GitHub
+Перейти к первому кадру	Go to first frame
+Перейти к событию без повторного запуска	Go to event without restarting
+Переключить видимость карточки	Toggle card visibility
+Переключить сохранённые профили без запуска программ	Switch saved profiles without launching programs
+Перенаправление за пределы разрешённых адресов GitHub.	Redirection outside allowed GitHub addresses.
+Перенос и восстановление	Transfer and recovery
+Переносятся только настройки с диска. Модели, история, черновики, программы и журналы в пакет не входят.	Only settings from disk are moved. Models, history, drafts, programs, and logs are not included in the package.
+Переход	Switch
+Перечитать workflow и папки ComfyUI/models	Re-read workflow and ComfyUI/models folders
+Перечитать историю и папку output/ruun	Re-read history and output/ruun folder
+Перечитать каталоги и состояние активного движка	Re-read directories and active engine state
+Перечитать локальную историю и результаты галереи	Re-read local history and gallery results
+Перечитать метрики, GGUF, workflow и зависимости	Re-read metrics, GGUF, workflow and dependencies
+Период до текущего момента	Period up to current moment
+Пиковое потребление неизвестно. Возможна нехватка памяти. Отправить задание?	Peak usage unknown. Memory shortage possible. Submit job?
+План запуска стека	Stack launch plan
+План остановки стека	Stack stop plan
+Планировщик	Scheduler
+Плотные строки обзора	Dense review lines
+По одному набору на каждое назначение	One set per assignment
+Повреждены параметры запуска.	Startup parameters corrupted.
+Повреждён профиль задачи.	Task profile is corrupted.
+Повреждён список задач.	Tasks list is corrupted.
+Повтор ·	Repeat ·
+Повтор генерации	Repeat generation
+Повторите проверку версий.	Repeat version check.
+Повторите проверку.	Repeat check.
+Повторить поиск	Repeat search
+Повторить поиск компонентов и выбрать загрузки GitHub	Repeat component search and choose GitHub downloads
+Повторить…	Repeat…
+Повторно проверить и выполнить показанные действия	Recheck and execute the displayed actions
+Повторно проверяю план…	Rechecking the plan…
+Подбор файлов для этого профиля. Исходный JSON останется без изменений.	File selection for this profile. Original JSON remains unchanged.
+Подключение в клиенте или шлюзе. Запросы к платным API не выполняются.	Connection in client or gateway. Paid API requests are not executed.
+Подобрать ближайшее число кадров Wan для текущей частоты	Find closest number of frames Wan for current frame rate
+Подписи видны при раскрытии деталей	Labels visible when details are expanded
+Подробности	Details
+Подставить выбранный путь на последнем шаге	Apply selected path on the last step
+Подставить действующие настройки панели	Apply current panel settings
+Подставить загруженный KoboldCpp в рабочие пути для проверки? Текущий путь в форме будет заменён.	Apply downloaded KoboldCpp to working paths for verification? The current path in the form will be replaced.
+Подставить стандартные пути в форму без сохранения	Fill in standard paths in the form without saving
+Подтвердите остановку	Confirm stop
+Подтвердите перезапуск	Confirm restart
+Подтвердить загрузку и проверить SHA-256	Confirm download and check SHA-256
+Подтвердить отправку ожидающих заданий в ComfyUI	Confirm sending pending tasks to ComfyUI
+Подтверждение восстановления	Restore confirmation
+Подтверждено в группе ·	Confirmed in group ·
+Поиск	Search
+Поиск     Ctrl+K	Search     Ctrl+K
+Поиск   Ctrl+K	Search   Ctrl+K
+Поиск LibreChat	LibreChat search
+Поиск в консоли	Search in console
+Поиск компонентов	Find components
+Поиск моделей	Search models
+Поиск модулей	Search modules
+Поиск на выбранной вкладке	Search on selected tab
+Поиск на выбранной вкладке · Ctrl+F	Search on selected tab · Ctrl+F
+Поиск не завершён ·	Search not completed ·
+Поиск по запросу, профилю или файлу	Search by query, profile, or file
+Поиск по названию и состоянию · Ctrl+F	Search by name and status · Ctrl+F
+Поиск по названию, пути, архитектуре, квантизации и задаче	Search by name, path, architecture, quantization, and task
+Поиск по названию, рекомендации или локальным подробностям	Search by name, recommendations or local details
+Поиск по панели	Search Ruun Panel
+Поиск по профилю, запросу, файлу и ID	Search by profile, request, file, and ID
+Поиск по справке · Ctrl+F    /    Поиск по панели · Ctrl+K	Help search · Ctrl+F    /    Panel search · Ctrl+K
+Поиск по тексту, источнику и времени без учёта регистра	Search by text, source, and time case-insensitively
+Поиск по чатам	Chat search
+Поиск уведомлений	Search notifications
+Показано	Shown
+Показано ·	Shown ·
+Показатели ПК	PC indicators
+Показать все записи без очистки консоли	Show all entries without clearing the console
+Показать и восстановить выбор перед последним применением	Show and restore selection before last application
+Показать операции по состоянию	Show operations by status
+Показать папку проверенного файла в Проводнике	Show folder of verified file in File Explorer
+Показать план запуска оболочки, движка, ComfyUI, OmniRoute и зависимостей без выполнения.	Show launch plan for frontend, engine, ComfyUI, OmniRoute and dependencies without execution.
+Показать план остановки, связи и активные задания до подтверждения.	Show stop plan, connections and active jobs before confirmation.
+Показать последний результат в Проводнике	Show last result in Explorer
+Полный путь к локальному файлу	Full path to local file
+Получить сведения о последнем стабильном релизе GitHub	Get info about last stable GitHub release
+Порт	Port
+Порт 20128 · API защищён ключом	Port 20128 · API protected by key
+Порт 8188 · локальные workflow	Port 8188 · local workflows
+Порт занят	Port in use
+Порт занят или API не подтверждён ·	Port in use or API not confirmed
+Порт и адрес OpenAI-совместимого API	Port and address of OpenAI-compatible API
+Порт локального сервера от 1 до 65535	Local server port from 1 to 65535
+Порт назначен нескольким компонентам.	Port assigned to multiple components.
+Порт пресета	Preset port
+Порты	Ports
+Порты движка и ComfyUI совпадают.	Engine and ComfyUI ports match.
+Порядок запуска	Startup order
+Порядок запуска ·	Launch order ·
+Порядок остановки	Shutdown order
+Последнее действие	Last action
+Последние 100 событий сеанса	Last 100 session events
+Последняя проверка	Last check
+Последняя ручная проверка или команда	Last manual check or command
+Последняя скорость декодирования по /api/extra/perf. Значение может повторяться в простое.	Last decoding speed from /api/extra/perf. Value may repeat in idle.
+Поставка в ZIP, раздельные папки данных и исходников. Проверена распаковка на одном ПК.	ZIP delivery, separate data and source folders. Verified unpacking on one PC.
+Потребление видеокарты по nvidia-smi	NVIDIA GPU power consumption via nvidia-smi
+Потяните вверх или вниз для изменения высоты консоли	Drag up or down to change console height
+Потяните за границу над фильтрами или нажмите «Развернуть». При нехватке места скрываются метрики и сводка. События с начала сеанса или последней очистки экрана. В консоли видны последние 500 записей.	Drag the edge above the filters or click "Expand". When space is limited, metrics and summary are hidden. Events from the start of the session or last screen clear. The console shows the last 500 entries.
+Превышен лимит запросов.	Request limit exceeded.
+Превышен размер запроса.	Request size exceeded.
+Превышен размер файла.	File size exceeded.
+Превышена граница метаданных.	Metadata boundary exceeded.
+Предупреждения	Warnings
+Предупреждения ·	Warnings ·
+Предупреждения · 0	Warnings · 0
+Предупреждения, неизвестное состояние, неполная группа или отсутствующий контейнер	Warnings, unknown state, incomplete group or missing container
+Предыдущая запись прервана	The previous settings update was interrupted
+Предыдущая копия будет заменена.	Previous copy will be replaced.
+Предыдущий выбор восстановлен.	Previous selection restored.
+Предыдущий незавершённый план будет заменён.	Previous unfinished plan will be replaced.
+Прерванная запись	Interrupted settings update
+Прервать запрос и удалить незавершённый файл	Abort request and delete unfinished file
+Пресет .kcpps и режим запуска выбираются в обзоре. Файлы пресетов ищутся рядом с EXE.	.kcpps preset and launch mode selected in browse. Preset files are searched near EXE.
+При входе в Windows открывается только панель.	On Windows login, only the panel opens.
+При запуске ·	On launch ·
+При запуске · пресет из обзора	On start · preset from overview
+При запуске · только сервер	On start · only server
+При запуске раздел может прочитать локальный каталог или опросить API	On launch, the section can read a local directory or query an API
+При сбое удерживайте Shift при запуске или используйте --recover. Для отдельного временного профиля используйте --safe.	On failure, hold Shift during launch or use --recover. For a temporary profile, use --safe.
+При следующем запуске или перезапуске. Закрытие консоли останавливает движок.	On next launch or restart. Closing the console stops the engine.
+Приложение Windows|*.exe	Windows Application|*.exe
+Применено ·	Applied ·
+Применить	Apply
+Применить выбор и закрыть панель? Откройте её снова вручную.	Apply selection and close panel? Open it manually again.
+Применить к черновику профиля	Apply to draft profile
+Применить при следующем старте профиля движка	Apply on next engine profile start
+Применить профиль без запуска и остановки программ	Apply profile without starting or stopping programs
+Применить…	Apply…
+Применяется кнопкой «Выбрать» только к дополнительной LoRA для MODEL	Applies with the "Select" button only to additional LoRA for MODEL
+Применяется ко всем профилям при следующем запуске ComfyUI. Работающий сервер не перезапускается.	Applies to all profiles on next ComfyUI launch. Running server is not restarted.
+Применяю профиль…	Applying profile…
+Принадлежность проверяйте по статусу API.	Ownership check by API status.
+Принято	Accepted
+Причина	Cause
+Проблемы	Issues
+Проверена генерация MOSS и повтор из галереи.	Kept background process output available after the window closes. Verified MOSS generation and gallery repeats.
+Проверено ·	Checked ·
+Проверено модулей ·	Modules checked ·
+Проверены граф и файлы весов.	Graph and weight files checked.
+Проверить	Check
+Проверить версии	Check versions
+Проверить версию	Check version
+Проверить выбранную папку, типовые каталоги и PATH без обхода дисков	Check selected folder, typical directories, and PATH without disk scanning
+Проверить выбранные	Check selected
+Проверить выбранный профиль и его зависимости	Check the selected profile and its dependencies
+Проверить и восстановить сохранённые настройки	Check and restore saved settings
+Проверить и запросить подтверждение	Check and request confirmation
+Проверить и исправить	Check and fix
+Проверить локальный снимок и выбрать настройки для возврата	Check local snapshot and choose settings for rollback
+Проверить оставшийся план и завершить запись с подтверждением	Review the pending changes and confirm to finish saving settings
+Проверить пакет настроек	Check settings package
+Проверить по одному профилю каждой роли и их зависимости без запуска сервисов	Check one profile per role and their dependencies without starting services
+Проверить пути	Check paths
+Проверить пути и записать их для следующих запусков	Check paths and save them for future launches
+Проверить состояние	Check status
+Проверить состояние всех модулей	Check status of all modules
+Проверить сохранённые профили, локальные API и файлы без запуска служб	Check saved profiles, local APIs and files without starting services
+Проверить файл и локальный API без запуска движка	Check file and local API without starting engine
+Проверить файл, зависимости и план запуска без сохранения и запуска программ	Check file, dependencies, and launch plan without saving or running programs
+Проверить файлы и запросить доступные узлы у сервера	Check files and request available nodes from server
+Проверка	Check
+Проверка версий	Version check
+Проверка завершена. Кеш недоступен.	Check completed. Cache unavailable.
+Проверка задания не пройдена	Job check failed
+Проверка контейнеров	Container check
+Проверка не пройдена ·	Check failed ·
+Проверка не пройдена.	Check not passed.
+Проверка недоступна.	Check unavailable.
+Проверка отменена или истекло время ожидания. Снимок не обновлён.	Check canceled or timeout. Snapshot not updated.
+Проверка прервана.	Check interrupted.
+Проверка путей	Path check
+Проверка релиза…	Checking release…
+Проверка состояния компонентов и отчёты.	Component status checks and reports.
+Проверка состояния пройдена.	State check passed.
+Проверка читает настройки, файлы и состояния Docker. Для выбранных локальных HTTP-модулей и их зависимостей выполняется GET. Генерация и установка не запускаются.	Check reads settings, files and Docker status. GET is performed for selected local HTTP modules and their dependencies. Generation and setup are not started.
+Проверки, рекомендации и экспорт отчёта	Checks, recommendations and report export
+Проверьте Compose ·	Check Compose ·
+Проверьте Docker Desktop, контекст Docker и файлы Compose.	Check Docker Desktop, Docker context, and Compose files.
+Проверьте Docker Desktop, контекст и доступ к службе Docker.	Check Docker Desktop, context, and Docker service access.
+Проверьте JSON, модели и параметры в «Генерации».	Check JSON, models, and parameters in "Generation".
+Проверьте SEARCH в LibreChat. Переписки не читались.	Check SEARCH in LibreChat. Chats not read.
+Проверьте settings.json в разделе настроек.	Check settings.json in settings section.
+Проверьте авторизацию и права.	Check authorization and permissions.
+Проверьте активный профиль, уникальность названий и локальный путь к JSON.	Check active profile, uniqueness of names, and local path to JSON.
+Проверьте версии через интернет или откройте «Последняя проверка» без сети.	Check versions via internet or open «Last Check» offline.
+Проверьте вручную в клиенте. Запросы не отправлялись.	Check manually in the client. Requests not sent.
+Проверьте выбор моделей и силу LoRA.	Check model selection and LoRA strength.
+Проверьте граф и доступность /object_info.	Check graph and /object_info availability.
+Проверьте длительность и FPS. Максимум 16 381 кадр.	Check duration and FPS. Maximum 16 381 frames.
+Проверьте драйвер NVIDIA и доступность nvidia-smi.	Check NVIDIA driver and nvidia-smi availability.
+Проверьте журнал или остановите группу.	Check the log or stop the group.
+Проверьте журналы контейнера и его зависимости.	Check container logs and dependencies.
+Проверьте зависимость	Check dependency
+Проверьте запуск сервера и наличие моделей.	Check server launch and model availability.
+Проверьте изменения и сохраните профиль перед запуском.	Check changes and save the profile before starting.
+Проверьте историю ComfyUI ·	Check ComfyUI history ·
+Проверьте каталог LibreChat, файлы Compose и плагин docker compose.	Check LibreChat directory, Compose files, and Docker Compose plugin.
+Проверьте каталог и Python в настройках.	Check the directory and Python in the settings.
+Проверьте каталог модулей.	Check module directory.
+Проверьте конфигурацию и резервные копии	Check configuration and backups
+Проверьте локальные пути в settings.json.	Check local paths in settings.json.
+Проверьте локальный адрес, путь или контейнер.	Check local address, path, or container.
+Проверьте название (до 40 символов) и зависимости.	Check the name (up to 40 characters) and dependencies.
+Проверьте название и тип движка.	Check the engine name and type.
+Проверьте настройки и повторите опрос.	Check the settings and retry the poll.
+Проверьте основной файл и сохраните исправленные настройки.	Check main file and save corrected settings.
+Проверьте отчёт на личные данные. Запросы, черновики и история могут содержать конфиденциальную информацию. Не публикуйте рабочую папку целиком.	Check report for personal data. Requests, drafts and history may contain confidential information. Do not publish entire target folder.
+Проверьте параметры окна.	Check window settings.
+Проверьте подключение провайдера эмбеддингов в LibreChat. Документы не отправлялись.	Check the embedding provider connection in LibreChat. Documents not sent.
+Проверьте порт.	Check port.
+Проверьте порты и пути в профилях.	Check ports and paths in profiles.
+Проверьте процесс и порт в профиле. Не останавливайте неизвестный процесс.	Check process and port in profile. Do not stop unknown process.
+Проверьте пути и доступность службы в обзоре.	Check paths and service availability in overview.
+Проверьте пути и параметры моделей.	Check model paths and parameters.
+Проверьте пути на вкладке «Оболочки».	Check paths on "Frontend" tab.
+Проверьте путь и нажмите «Сохранить». Для продолжения вернитесь в «Настройки».	Check path and click "Save". Return to "Settings" to continue.
+Проверьте путь к docker.exe.	Check the path to docker.exe.
+Проверьте раздел Docker в этом отчёте.	Check Docker section in this report.
+Проверьте связи профиля.	Check profile connections.
+Проверьте совместимость движка, модели и контекста.	Check compatibility between engine, model, and context.
+Проверьте соответствие выбранной установке ComfyUI	Check ComfyUI installation compatibility
+Проверьте состав группы	Check group composition
+Проверьте состав проекта Compose.	Check Compose project composition.
+Проверьте состояние	Check status
+Проверьте состояние и откройте новый план. Автоматического отката нет.	Check state and open new plan. No automatic rollback.
+Проверьте сохранённое задание ·	Check saved job ·
+Проверьте устройства в /system_stats работающего ComfyUI.	Check devices in /system_stats of running ComfyUI.
+Проверьте файл Compose.	Check Compose file.
+Проверьте формат JSON и копию .bak.	Check JSON format and .bak copy.
+Проверьте цель и зависимости в разделе «Модули».	Check the target and dependencies in the "Modules" section.
+Проверьте явный путь к Node.js в клиенте MCP.	Check the explicit path to Node.js in the MCP client.
+Проверяется наличие весов. Подключение к RAG настраивается отдельно.	Checking for weights. RAG connection is configured separately.
+Проверяю API…	Checking API…
+Проверяю ID и состояние задания…	Checking job ID and status…
+Проверяю выбранную оболочку…	Checking selected frontend…
+Проверяю выбранный движок…	Checking selected engine…
+Проверяю локальные папки…	Checking local folders…
+Проверяю локальный API…	Checking local API…
+Проверяю модули и доступные версии…	Checking modules and available versions…
+Проверяю настройки…	Checking settings…
+Проверяю очередь ComfyUI и прошу выгрузить его модели из VRAM.	Checking ComfyUI queue and requesting to unload its models from VRAM.
+Проверяю профиль…	Checking profile…
+Проверяю систему…	Checking system…
+Проверяю состояние служб, порты и зависимости…	Checking service status, ports, and dependencies…
+Проверяю узлы и очередь…	Checking nodes and queue…
+Проверяю узлы…	Checking nodes…
+Проверяются изменённые пути. Порт LLM и индивидуальные пути задаются во вкладке «Движки». Перед сменой пути остановите программу, чтобы сохранить возможность управления.	Modified paths are checked. LLM port and individual paths are set in the "Engine" tab. Stop the program before changing paths to preserve control.
+Проверяю…	Checking…
+Программа Windows|*.exe	Windows program|*.exe
+Программы	Programs
+Программы, порты, API, контейнеры, CUDA, MCP, модели, граф генерации и связи профилей.	Programs, ports, API, containers, CUDA, MCP, models, generation graph and profile connections.
+Прогресс текущего узла. Бегущая полоса означает ожидание данных.	Progress of current node. A running bar means waiting for data.
+Продолжить без запуска программ	Continue without launching programs
+Продолжить отправку ожидающих заданий в ComfyUI? Проверьте запросы и доверенные workflow. Возможна нагрузка на GPU. Запросы сохранятся в истории.	Continue sending waiting jobs to ComfyUI? Check requests and trusted workflows. Possible GPU load. Requests will be saved in history.
+Продолжить очередь	Continue queue
+Пропустить	Skip
+Просмотр зависимостей и подтверждение действий перед запуском.	Dependency viewing and action confirmation before launch.
+Просмотр операций, прогресс и отмена заданий.	View operations, task progress, and cancel jobs.
+Просмотреть размер кеша версий и старых временных файлов панели	View size of version cache and old temporary panel files
+Просмотреть состав перед подтверждением	View contents before confirmation
+Профили ComfyUI, проверка workflow и запуск задания	ComfyUI profiles, workflow validation and job launch
+Профили KoboldCpp, Ollama и LM Studio.	Profiles for KoboldCpp, Ollama, and LM Studio.
+Профили LibreChat, AnythingLLM и Open WebUI.	Profiles for LibreChat, AnythingLLM, and Open WebUI.
+Профили генерации	Generation profiles
+Профили для разных сценариев работы.	Profiles for different work scenarios.
+Профили задач	Task profiles
+Профили запуска и общие зависимости	Launch profiles and shared dependencies
+Профили прочитаны или используются стандартные.	Profiles read or default used.
+Профиль LLM-движка	LLM engine profile
+Профиль Ruun|*.json	Profile Ruun|*.json
+Профиль генерации	Generation Profile
+Профиль движка	Engine Profile
+Профиль запуска	Launch Profile
+Профиль из раздела «Оболочки»	Profile from the "Frontends" section
+Профиль изменился. Обновите обзор и повторите команду.	Profile changed. Refresh the overview and repeat the command.
+Профиль изменился. Откройте раздел «Движки».	Profile changed. Open "Engines" section.
+Профиль изменился. Откройте раздел «Оболочки».	Profile changed. Open "Frontends" section.
+Профиль оболочки	Frontend Profile
+Профиль оболочки неполный.	Incomplete frontend profile.
+Профиль отсутствует. Проверьте выбранный workflow перед запуском.	Profile missing. Check the selected workflow before starting.
+Профиль пока не сохранён.	Profile is not saved yet.
+Процесс запущен	Process started
+Процесс работает ·	Process running
+Процессор	Processor
+Прочитано	Mark read
+Прочитать кеш версий без сети и без возможности установки	Read version cache without network and without installation possibility
+Прямой запуск EXE без аргументов. Если приложение свернётся в трей, завершите его через меню приложения.	Direct EXE launch without arguments. If the application minimizes to tray, terminate it via the application menu.
+Пульт выполняет выбранную операцию.	The panel performs the selected operation.
+Пустая конфигурация.	Empty configuration.
+Пустой workflow.	Empty workflow.
+Пустые настройки.	Empty settings.
+Пути	Paths
+Пути загружены из локального settings.json. Проверяю модули.	Paths loaded from local settings.json. Checking modules.
+Путь выходит за пределы каталога.	Path exceeds directory.
+Путь выходит за пределы папки Ruun.	Path exceeds Ruun folder.
+Путь задаётся в настройках. Состав базовой группы LibreChat фиксирован.	Path is set in settings. Base group of LibreChat is fixed.
+Путь к GGUF	Path to GGUF
+Путь к KoboldCpp	Path to KoboldCpp
+Путь к lms.exe · командная строка LM Studio	Path to lms.exe · LM Studio command line
+Путь к ollama.exe	Path to ollama.exe
+Путь к файлу с узлами class_type и inputs	Path to file with node class_type and inputs
+Путь уже занят. Выберите другую папку.	Path already occupied. Select another folder.
+РАБОТА	WORKSPACE
+Работает	Running
+Работают служб ·	Running services ·
+Работающие службы останутся запущенными. Для управления ими может понадобиться прежний профиль. Подключения внутри чата не меняются.	Running services will remain running. Managing them may require the previous profile. Chat connections do not change.
+Работающие службы останутся запущенными. Переключить выбор?	Running services will remain running. Switch selection?
+Работающий движок	Running engine
+Рабочие пути	Local paths
+Рабочие пути сохранены; настройки применены к последующим проверкам и запускам.	Working paths saved; settings applied to subsequent checks and launches.
+Развернуть	Expand
+Развернуть консоль на весь обзор или вернуть прежний размер	Expand console to full view or return to previous size
+Раздел	Section
+Разделы панели, подсказки и ссылки на проекты.	Panel sections, hints, and project links.
+Разделы, модули, команды и их описания	Sections, modules, commands, and their descriptions
+Разделы, профили, модули и команды	Sections, profiles, modules, and commands
+Разделённый GGUF. Прямой запуск не поддерживается.	Split GGUF. Direct launch not supported.
+Размер весов неизвестен	Weight size unknown
+Размер или SHA-256 не совпадает. Файл отклонён.	Size or SHA-256 does not match. File rejected.
+Размер неизвестен	Size unknown
+Размер пакета	Packet size
+Размер референса	Reference size
+Размещение и контекст определяет сервер. Прогноз VRAM недоступен.	Placement and context define the server. VRAM prediction unavailable.
+Разные варианты Wan · граф 5B, файл 14B.	Different Wan variants · graph 5B, file 14B.
+Разные семейства ·	Different families ·
+Распакуйте 7z и укажите папку ComfyUI_windows_portable для поиска. Проверьте драйверы и модели.	Extract 7z and specify the ComfyUI_windows_portable folder for search. Check drivers and models.
+Распакуйте ZIP и выберите ollama.exe в разделе «Движки».	Extract the ZIP and select ollama.exe in the "Engine" section.
+Распознавание речи	Speech recognition
+Распознавание речи. Отдельная служба проекта LibreChat.	Speech recognition. Separate service from LibreChat project.
+Распределение шума по шагам.	Noise distribution across steps.
+Рассчитать кадры	Calculate frames
+Ревизия архитектуры и запуска зависимостей.	Reviewed startup order and dependency handling.
+Ревизия функций и требований к переносимости.	Feature review and portability requirements.
+Редактирование параметров workflow из панели.	Editing workflow parameters from the panel.
+Редактировать	Edit
+Режим VAE не сохранён	VAE mode not saved
+Результат	Result
+Результат перемещён или удалён.	Result moved or deleted.
+Результат проверки	Check result
+Результаты	Results
+Результаты генерации	Generation results
+Результаты, история запросов и повтор генерации	Results, query history and regeneration
+Русский / English	Russian / English
+Русский и английский в мастере и настройках. Выбранный язык сохраняется между запусками.	Choose Russian or English in setup or settings. The panel remembers your choice.
+Ручная настройка без ключей	Manual setup without keys
+С консолью	With console
+С начала	Restart
+СИСТЕМА	SYSTEM
+СПРАВКА И ПУТИ	HELP AND SETTINGS
+Сайты открываются во внешнем браузере. Наведите курсор на кнопку, чтобы увидеть адрес.	Sites open in external browser. Hover over the button to see the address.
+Сайты проектов и инструменты	Project and tool websites
+Сбой ·	Failure ·
+Сбой запуска	Startup failure
+Сбой проверки Docker	Docker check failed
+Сброс выбранных настроек	Reset selected settings
+Сбросить	Reset
+Сбросить вид	Reset view
+Сбросить выбор профиля. Для KoboldCpp вернуть пресет	Reset profile selection. For KoboldCpp, restore preset
+Сбросить выбранное поле или отключить дополнительную LoRA	Reset selected field or disable additional LoRA
+Сбросить замены	Reset replacements
+Сбросить изменения профиля	Reset profile changes
+Сбросить параметры	Reset parameters
+Сбросить поиск и фильтры, сохранив избранное	Reset search and filters, keeping favorites
+Сбросить правки профиля и ссылку на исходник? Текст запроса останется.	Reset profile edits and source link? Request text will remain.
+Сведения	Details
+Сверить SHA-256 и формат настроек	Verify SHA-256 and settings format
+Сверить workflow и зависимости, затем запросить подтверждение	Check workflow and dependencies, then request confirmation
+Свернуть	Collapse
+Свернуть навигацию	Collapse navigation
+Свернуть навигацию (F6)	Collapse navigation (F6)
+Сверьте граф с каталогом сервера в «Генерации».	Compare graph with server directory in "Generation".
+Свободная видеопамять, прогноз загрузки и выгрузка	Free video memory, load forecast and unload
+Свободно	Free
+Свободно VRAM	Free VRAM
+Свободно меньше 1 GiB. Проверьте очередь и выгрузите ненужные модели.	Less than 1 GiB free. Check the queue and unload unnecessary models.
+Свободно на дисках	Free on Disks
+Связанные клиенты могут прервать запросы.	Connected clients may interrupt requests.
+Связанные клиенты могут прервать запросы. Продолжить?	Connected clients may interrupt requests. Continue?
+Связанные профили найдены.	Related profiles found.
+Связанный профиль удалён. Сохраните задачу заново.	Linked profile was deleted. Save the task again.
+Связи ·	Links ·
+Связи в профилях не указаны.	Profile links are not specified.
+Связи задач	Task relations
+Связь восстановлена	Connection restored
+Сгенерировать одно новое значение Seed	Generate one new Seed value
+Сдвиг расписания шума.	Noise schedule shift.
+Сеанс завершён.	Session ended.
+Сейчас	Now
+Сейчас   →   После применения	Now   →   After applying
+Сейчас ·	Now ·
+Сейчас работают	Currently running
+Сейчас свободно	Currently free
+Семейство совпадает ·	Family matches ·
+Сервер ComfyUI сменился. Повторите проверку.	ComfyUI server changed. Repeat check.
+Сервер Docker отвечает.	Docker server is responding.
+Сервер доступен	Server available
+Сервер запущен	Server running
+Сервер не подтвердил загрузку · HTTP	Server did not confirm download · HTTP
+Сервер не подтвердил изменение состояния. Обновите список.	Server did not confirm state change. Refresh list.
+Сервер не подтвердил команду отмены.	Server did not confirm cancel command.
+Сервер не подтвердил номер задания.	Server did not confirm job number.
+Сервер не предлагает часть узлов или параметров.	Server does not offer part of the nodes or parameters.
+Сервер подтвердил удаление из очереди.	Server confirmed removal from queue.
+Сервер слушает только 127.0.0.1	Server listens only on 127.0.0.1
+Сервис или его зависимость пока недоступны.	Service or its dependency is currently unavailable.
+Сервис не готов. Проверьте журнал или остановите группу.	Service not ready. Check log or stop group.
+Сервис не задан	Service not set
+Сервис не ответил вовремя.	Service did not respond in time.
+Сетка миниатюр	Thumbnail grid
+Сетка миниатюр, правка параметров перед повтором и фиксация пропорций. Проверены пересчёт размеров и сохранность исходного задания.	Added a thumbnail grid, editable repeat requests and an aspect ratio lock. Checked dimension updates and preservation of the original request.
+Сила LoRA	LoRA strength
+Сила влияния запроса. Высокое значение может исказить результат.	Strength of prompt influence. High value may distort result.
+Синтез речи	Speech synthesis
+Система · свободно	System · free
+Система и панель	System and Panel
+Скачать	Download
+Скачать…	Download…
+Скопировать адрес для локальных приложений	Copy address for local apps
+Скорость воспроизведения видео.	Video playback speed.
+Скрытые	Hidden
+Скрытые модули можно вернуть через меню панели. Групповые команды действуют на всю оболочку.	Hidden modules can be restored via panel menu. Group commands apply to entire frontend.
+Скрытый модуль	Hidden Module
+Скрыть	Hide
+Скрыть окно до повторного запуска или двойного щелчка по значку	Hide window until restart or double-click on icon
+Скрыть ошибку	Hide error
+Скрыть сообщение	Hide message
+Слишком большой профиль.	Profile is too large.
+Слишком большой файл черновика.	Draft file too large.
+Слишком большой файл.	File too large.
+Слишком длинная строка GGUF.	GGUF string too long.
+Служба доступна и занята.	Service available and busy.
+Служба не запущена.	Service not running.
+Службы	Services
+Службы оболочки →	Frontend services →
+Смена отменена.	Switch cancelled.
+Смена профиля генерации очистит текст запроса и ссылку на исходник. Продолжить?	Switching the generation profile will clear the query text and source link. Continue?
+Смена профиля отменена.	Profile change canceled.
+Смените модель для этого движка.	Change model for this engine.
+Сначала выгрузите текущую модель KoboldCpp.	First unload current KoboldCpp model.
+Сначала завершите или снимите задания в разделе «Очередь».	First complete or remove jobs in the "Queue" section.
+Сначала завершите правки в разделе «Движки».	Finish edits in "Engines" section first.
+Сначала завершите правки в разделе «Оболочки».	Finish edits in "Frontends" section first.
+Сначала завершите текущую очередь.	First complete current queue.
+Сначала исправьте	Fix first
+Сначала исправьте размеры	First fix the dimensions
+Сначала остановите	Stop first
+Сначала остановите движок. Он останется выключенным.	Stop the engine first. It will remain off.
+Сначала остановите оболочку или сохраните параметры в отдельном профиле.	First stop the frontend or save settings to a separate profile.
+Сначала отложите повреждённый план восстановления.	First defer damaged recovery plan.
+Сначала снимите зависимость у	First remove dependency from
+Сначала сохраните нужную модель и контекст в разделе «Модели»	First save the desired model and context in the "Models" section
+Сначала сохраните профиль или отмените его правки.	First save the profile or cancel its edits.
+Снимите отметку для CPU. Действует при следующем запуске ComfyUI.	Uncheck for CPU. Applies at the next ComfyUI launch.
+Снимите отметку для переноса слоёв на GPU	Uncheck to move layers to GPU
+Снимите отметку для просмотра списком	Uncheck to view as list
+Снимки настроек в backups/panel	Setting snapshots in backups/panel
+Снято до отправки в ComfyUI.	Removed before sending to ComfyUI.
+Снять все	Clear all
+Снять выбор	Deselect
+Снять выбранное задание из локальной очереди или запросить адресную отмену в ComfyUI	Remove selected task from local queue or request address cancellation in ComfyUI
+Снять из очереди	Remove from queue
+Соберите набор для следующего запуска. Сохранение и импорт не переключают профили.	Create a set for the next launch. Saving and importing do not switch profiles.
+Собираю данные…	Gathering data...
+Собираю состояние…	Gathering state…
+Собственные сервисы через запятую	Custom services, separated by commas
+Совместимость неизвестна	Compatibility unknown
+Совпадает с текущим выбором.	Matches current selection.
+Совпадений нет. Измените запрос или сбросьте поиск.	No matches. Change query or reset search.
+Совпадения из последних 500 записей	Matches from last 500 entries
+Содержимое ·	Content ·
+Содержит compose.yaml отдельного проекта	Contains compose.yaml of separate project
+Содержит docker-compose.yml и override	Contains docker-compose.yml and override
+Создано ·	Created ·
+Создать	Create
+Создать контейнер	Create container
+Создать отсутствующий контейнер без запуска	Create missing container without launching
+Создать профиль из локального workflow ComfyUI	Create profile from local ComfyUI workflow
+Состав снимка не поддерживается.	Snapshot composition not supported.
+Состав узлов изменился. Сбросьте параметры.	Node composition changed. Reset parameters.
+Состояние	Status
+Состояние изменилось. Откройте план заново.	State changed. Open plan again.
+Состояние изменилось. Проверьте	Status changed. Check
+Состояние компьютера и управление модулями	Computer status and module management
+Состояние контейнера поиска. Настройка SEARCH в LibreChat не меняется.	Search container status. LibreChat SEARCH configuration remains unchanged.
+Состояние модулей обновлено.	Module status updated.
+Состояние очереди не подтверждено.	Queue state not confirmed.
+Состояние проекта прочитано.	Project state read.
+Сохранение запроса и восстановление очереди на паузе.	Optional draft persistence and manual queue recovery.
+Сохранено	Saved
+Сохранено ·	Saved ·
+Сохранено · в очереди	Saved · in queue
+Сохранено. Активная оболочка ·	Saved. Active frontend ·
+Сохранено. Активный движок ·	Saved. Active engine ·
+Сохранено. Работающий сервер не изменён.	Saved. Running server unchanged.
+Сохранены настройки каталога моделей ·	Model directory settings saved ·
+Сохраните или отмените правки и завершите загрузки мастера.	Save or cancel edits and complete master downloads.
+Сохраните настройки генерации перед переключением.	Save generation settings before switching.
+Сохраните нужную модель и контекст в разделе «Модели».	Save the required model and context in the «Models» section.
+Сохраните путь в редакторе профиля. Затем вернитесь в «Настройки», чтобы продолжить.	Save path in profile editor. Then return to "Settings" to continue.
+Сохраните черновики оболочки, движка и генерации и дождитесь завершения задания.	Save frontend, engine, and generation drafts and wait for the job to complete.
+Сохранить	Save
+Сохранить VAE	Save VAE
+Сохранить и выбрать	Save and select
+Сохранить копию	Save a copy
+Сохранить метку задачи для поиска	Save task label for search
+Сохранить настройки с диска в	Save settings to disk in
+Сохранить незавершённый план отдельно и оставить текущие файлы на месте	Save unfinished plan separately and leave current files in place
+Сохранить новый пакет настроек	Save new settings package
+Сохранить пакет…	Save package…
+Сохранить параметры	Save settings
+Сохранить параметры без смены активного движка	Save settings without changing active engine
+Сохранить параметры без смены активной оболочки	Save settings without changing the active frontend
+Сохранить план как .skipped и закрыть окно? Часть изменений уже могла записаться. Текущие настройки останутся без изменений.	Save plan as .skipped and close window? Some changes may have already been saved. Current settings will remain unchanged.
+Сохранить полный отчёт без локальных подробностей и ответов API	Save full report without local details and API responses
+Сохранить текст, ссылку на исходник и ожидающие задания на этом ПК	Save text, source link and pending jobs on this PC
+Сохранить файлы настроек панели с диска	Save panel settings files from disk
+Сохранить черновик и ожидающие задания открытым текстом на этом ПК? Текущее задание и файлы изображений не копируются.	Save the draft and waiting jobs as plain text on this PC? This excludes the running job and image files.
+Сохранить черновик и ожидающие задания перед выходом?	Save draft and pending jobs before exiting?
+Сохранять пропорции	Keep aspect ratio
+Сохранять пропорции ·	Save aspect ratio ·
+Сохраняю движок…	Saving engine…
+Сохраняю профиль…	Saving profile…
+Сохраняю пути…	Saving paths…
+Сохранённая очередь изменилась в другом окне.	Saved queue changed in another window.
+Список изменился. Повторите просмотр.	List changed. Refresh.
+Список папок сохранён. Выбор для запуска сохранён отдельно.	Folder list saved. Selection for launch saved separately.
+Список слушателей недоступен.	Listener list unavailable.
+Справка	Help
+Справка и карта зависимостей	Help and dependency map
+Справка по F1, поиск по ссылкам, лицензия и встроенный журнал версий.	F1 help, link search, license, and built-in version log.
+Справка по F1, ссылки, история версий и лицензия	Help via F1, links, version history and license
+Справочно. Модель задаёт пресет.	Reference. Model defines preset.
+Сред.	Avg.
+Срок с последней записи. Проверка при запуске, смене срока и каждый час.	Time since last entry. Checked on launch, time change, and every hour.
+Ссылка в пути. Операция отменена.	Link in path. Operation canceled.
+Ссылки	Links
+Ссылки на проекты	Project links
+Стандартные настройки	Default settings
+Стандартные папки и PATH	Standard folders and PATH
+Стандартный	Standard
+Статус	Status
+Статус выбранной оболочки. Детали доступны на карточках.	Status of selected frontend. Details are available on cards.
+Статус неизвестен	Status unknown
+Статус, параметры запуска и дополнительные команды	Status, launch parameters and additional commands
+Стек уже в нужном состоянии.	Stack is already in the desired state.
+Сценарии n8n и доступ к внешним моделям через OmniRoute	n8n scenarios and access to external models via OmniRoute
+Сценарии автоматизации. Служба управляется отдельно от стека.	Automation scripts. Service is managed separately from the stack.
+Сэмплер	Sampler
+Также вернуть модель для	Also return model for
+Текст	Text
+Текст можно выделить и скопировать	Text can be selected and copied
+Текст передаётся локальному серверу и может попасть в метаданные результата	Text is sent to local server and may appear in result metadata
+Текст, изображения, видео и распознавание речи	Text, images, video, and speech recognition
+Текстовый энкодер	Text encoder
+Текущее задание не входит в копию и может продолжиться в ComfyUI. Закрыть окно?	Current job is not part of the copy and may continue in ComfyUI. Close the window?
+Текущие файлы сохранятся в резервной копии. Несохранённые параметры окна и запуска будут потеряны.	Current files will be saved in a backup. Unsaved window and launch parameters will be lost.
+Текущий узел	Current node
+Тип запуска	Launch type
+Тип источника соответствует движку.	Source type matches the engine.
+Тип подключения	Connection type
+Только CPU	Only CPU
+Только ComfyUI при подтверждённой пустой очереди. Сервер останется работать.	Only ComfyUI with confirmed empty queue. Server will remain running.
+Точное имя отдельного контейнера вне Compose	Exact name of a separate container outside Compose
+Требуется ручная проверка ·	Manual check required ·
+Требуют внимания	Require attention
+У сервиса	Service
+Убрать запись из панели без удаления сервиса	Remove entry from panel without deleting service
+Убрать папку из списка без удаления файлов	Remove folder from list without deleting files
+Убрать профиль «	Remove profile «
+Убрать прочитанные	Remove read
+Уведомления	Notifications
+Уведомления ·	Notifications ·
+Удаление журналов	Deleting logs
+Удалить безвозвратно все доступные журналы сеансов Ruun, включая текущий? Экран консоли очистится, запись продолжится в новом файле. Старые отдельные логи движков останутся.	Permanently delete all available Ruun session logs, including the current one? The console will clear and logging will continue in a new file. Separate engine logs will be kept.
+Удалить запись без удаления JSON и моделей	Delete entry without deleting JSON and models
+Удалить кеш версий и временные файлы настроек старше суток?	Delete version caches and temporary settings files older than a day?
+Удалить копию	Delete copy
+Удалить логи	Delete logs
+Удалить локальную копию? Текст и очередь в окне останутся.	Delete local copy? Text and queue in the window will remain.
+Удалить показания и замеры только из памяти этого окна	Delete readings and measurements only from this window's memory
+Удалить профиль	Delete profile
+Удалить только сохранённую копию с диска	Delete only saved copy from disk
+Удаляет журналы сеансов, включая текущий, после подтверждения. Отдельные логи движков остаются.	Deletes session logs, including current, after confirmation. Individual engine logs remain.
+Удалять завершённые журналы старше выбранного срока (	Delete completed logs older than selected period (
+Уже запущен	Already running
+Уже используете локальный ИИ? Укажите путь к установленной программе или отметьте найденную. Скачать можно только недостающие инструменты. Запуск программ не требуется.	Already using local AI? Specify path to installed program or mark found one. Only missing tools can be downloaded. Launching programs is not required.
+Уже установлено · указать путь…	Already installed · specify path…
+Узел	Node
+Узел изменён ·	Node changed ·
+Узлы ComfyUI	ComfyUI Nodes
+Узлы ·	Nodes ·
+Узлы и варианты доступны.	Nodes and options available.
+Узлы не проверены. Запустите ComfyUI из панели и повторите проверку.	Nodes not verified. Run ComfyUI from the panel and recheck.
+Укажите все связи. Удалённые профили нужно выбрать заново.	Specify all connections. Remote profiles need to be selected again.
+Укажите имена из services, включая все depends_on. Сервисы группы останавливаются вместе.	Specify names from services, including all depends_on. Group services stop together.
+Укажите имя и доверенный API workflow.	Specify a name and trusted API workflow.
+Укажите каталог моделей. Модели не скачиваются.	Specify model directory. Models are not downloaded.
+Укажите локальный JSON в формате API.	Specify local JSON in API format.
+Укажите полный локальный путь к файлу.	Specify full local file path.
+Укажите полный путь к данным Open WebUI и порт от 1 до 65535.	Specify the full path to Open WebUI data and a port from 1 to 65535.
+Укажите полный путь к локальному EXE.	Specify the full path to the local EXE.
+Укажите путь к EXE.	Specify path to EXE.
+Укажите расположение файлов, которые использует текущий стек Ruun Panel. Изменения сохраняются в локальный settings.json.	Specify location of files used by current Ruun Panel stack. Changes are saved in local settings.json.
+Укажите роль, уникальное имя, описание и тип подключения.	Specify role, unique name, description, and connection type.
+Укажите точное имя существующего контейнера Docker.	Specify exact name of existing Docker container.
+Укажите уникальные имена сервисов Compose через запятую.	Specify unique Compose service names separated by commas.
+Указать путь…	Specify path…
+Уменьшить окно и оставить список модулей	Reduce window and leave module list
+Уникальное имя профиля	Unique profile name
+Управление дополнительными компонентами.	Management of additional components.
+Управление доступно при активной оболочке LibreChat.	Management available when LibreChat frontend is active.
+Управление загрузкой и выгрузкой моделей.	Model loading and unloading management.
+Управление локальным сервером через lms. Остановка сервера прервёт запросы. Модели выбираются в LM Studio.	Manage local server via lms. Stopping server will interrupt requests. Models are selected in LM Studio.
+Управление стеком	Stack Management
+Уровень события. Счётчики сверху относятся ко всему сеансу.	Event level. Counters above relate to the entire session.
+Ускорение	Acceleration
+Условия использования и авторство	Usage terms and authorship
+Успешные загрузки из «Моделей» и завершённые задания панели, включая ожидание очереди и опрос API	Successful downloads from «Models» and completed panel jobs, including queue waiting and API polling
+Установить	Install
+Установка	Install
+Установка в новую папку	Install in new folder
+Установлен	Installed
+Файл	File
+Файл Docker Compose	Docker Compose File
+Файл GGUF	GGUF File
+Файл вне каталога.	File outside directory.
+Файл выбран. Сохраните изменения.	File selected. Save changes.
+Файл движка не найден.	Engine file not found.
+Файл запуска найден.	Startup file found.
+Файл найден.	File found.
+Файл найден. Выбор профиля не запускает программу.	File found. Profile selection does not launch the program.
+Файл найден. Выполнение не проверялось.	File found. Execution not checked.
+Файл найден. Нажмите «Проверить» для проверки API.	File found. Click «Check» to test API.
+Файл не найден	File not found
+Файл не найден ·	File not found
+Файл не найден.	File not found.
+Файл не найден. Выберите пресет.	File not found. Select a preset.
+Файл не найден. Укажите путь через «Обзор…».	File not found. Specify path via «Browse…».
+Файл обрезан.	File is truncated.
+Файл отсутствует. Обновите историю.	File missing. Refresh history.
+Файл результата больше не найден. Проверьте путь в подробностях.	Result file no longer found. Check the path in details.
+Файл уже существует. Выберите его вручную или перенесите в другую папку.	File already exists. Select it manually or move it to another folder.
+Файл:	File:
+Файлы ·	Files ·
+Файлы весов ·	Weight Files ·
+Файлы весов занимают	Weight files occupy
+Файлы профиля найдены.	Profile files found.
+Физическая память	Physical memory
+Фильтр по имени или подпапке	Filter by name or subfolder
+Фильтр по типу результата	Filter by result type
+Фильтр уведомлений	Notification filter
+Фильтры и изменение размера консоли. Проведена живая проверка ветки 0.8.	Console filters and resizing. Live testing on 0.8 branch conducted.
+Формат или контрольная сумма пакета не совпадает.	Package format or checksum does not match.
+Фото	Image
+Функции	Features
+Функциональную проверку см. в разделе «Функции».	Functional check in "Functions" section.
+Хранение журналов	Log retention
+Хранение журналов ·	Log retention ·
+Хранилище векторов LibreChat.	LibreChat vector storage.
+Хранить	Save
+Целевая площадь при resize с сохранением пропорций.	Target area when resizing while preserving proportions.
+Центр задач · выполнение, отмена и результаты	Task center · execution, cancellation, and results
+Центр событий по Ctrl+J, переход к результатам и ошибкам, закрепление графиков.	Event center via Ctrl+J, navigation to results and errors, and graph pinning.
+Центр уведомлений · Ctrl+J	Notification center · Ctrl+J
+Цикл зависимостей ·	Dependency cycle ·
+Циклическая зависимость ·	Cyclic dependency ·
+Циклический перезапуск.	Cyclic restart.
+Чат	Chat
+Чат и вызов инструментов	Chat and tool invocation
+Чат и языковые модели	Chat and language models
+Чекпойнт	Checkpoint
+Через 120 секунд API не подтвердил загрузку. Проверьте журнал и состояние процесса.	After 120 seconds API did not confirm loading. Check log and process status.
+Черновик	Draft
+Черновик · нажмите «Сохранить и выбрать» для применения.	Draft · click "Save and Select" to apply.
+Черновик · сохраните набор перед применением.	Draft · save the set before applying.
+Черновик восстановлен	Draft restored
+Черновик и очередь сохраняются только вручную	Draft and queue are saved only manually
+Число токенов для прямого запуска KoboldCpp	Number of tokens for direct KoboldCpp launch
+Читаю историю…	Reading history…
+Читаю каталог моделей…	Reading model catalog…
+Чтение документов	Document reading
+Что проверяется	What is checked
+Чтобы использовать этот профиль, нажмите «Сохранить и выбрать».	To use this profile, click "Save and Select".
+Чтобы сменить движок, нажмите «Сохранить и выбрать». Работающие программы останутся открытыми. Черновики хранятся до закрытия панели.	To change engine, press "Save and select". Running programs will remain open. Drafts are saved until panel is closed.
+Чтобы сменить оболочку, нажмите «Сохранить и выбрать». Работающие программы останутся открытыми. Черновики хранятся до закрытия панели.	To change the frontend, click "Save and Select". Running programs will remain open. Drafts are saved until the panel is closed.
+Шаги	Steps
+Ширина, px	Width, px
+Шлюз доступен	Gateway is available
+Шлюз провайдеров. Команды управления затрагивают также Redis.	Provider gateway. Control commands also affect Redis.
+Шлюз работает, HTTP-проверка не прошла	Gateway is running, HTTP check failed
+Шлюз работает, панель не отвечает	Gateway is running, panel is unresponsive
+Экземпляр выгружен ·	Instance unloaded ·
+Экономичный	Economy
+Экономия VRAM	VRAM saving
+Экспорт	Export
+Экспорт MD	Export MD
+Экспорт включает все результаты независимо от фильтра. Имена пользовательских профилей, пути, порты, запросы и ответы сервера остаются в панели.	Export includes all results regardless of filter. User profile names, paths, ports, requests and server responses remain in panel.
+Экспорт, выборочный импорт, исправление повреждённых файлов и сброс	Export, selective import, repair damaged files, and reset
+Экспортировано без путей и ключей.	Exported without paths and keys.
+Эмбеддинги	Embeddings
+Эмбеддинги · для чата недоступна	Embeddings · not available for chat
+Явный выбор отсутствует. Проверьте пресет или раздел «Модели».	Explicit selection missing. Check the preset or "Models" section.
+Ядро ИИ работает	AI core is running
+Ядро ИИ работает частично	AI core is partially working
+Язык / Language	Language
+авто	auto
+автор azimoert	author azimoert
+архив	archive
+без запуска из проекта	without launching from project
+без изменений	no changes
+будут прерваны задания ·	will interrupt jobs ·
+в самом приложении или через трей. Процесс не завершён принудительно.	in the application or via tray. Process not forcibly terminated.
+видео	video
+время ожидания команды истекло	Command timeout expired
+вручную	manually
+все папки	all folders
+выполняется,	running,
+дн.	d.
+до	to
+журнал изменений changelog	release notes changelog
+журнал логи события ошибки	log logs events errors
+заменить	replace
+занят другим приложением. Пульт не будет его останавливать.	occupied by another application. Panel will not stop it.
+занят другим приложением; запуск отменён.	occupied by another application; launch cancelled.
+занят другим процессом.	occupied by another process.
+занят.	occupied.
+запущен	running
+и	and
+и ещё	and more
+и конфигурацию Compose ·	and Compose configuration ·
+из	of
+из 12	of 12
+изображение	image
+имя файла	file name
+к версии из последней копии?	to version from last copy?
+кадров ·	frames ·
+локальная новее	local newer
+малое окно	small window
+нагрузка	Load
+найдено	found
+направлений ·	directions ·
+не запущен	not started
+не запущены ·	not started ·
+не найден	not found
+не найден. Сначала создайте контейнер в проекте Compose.	not found. First create the container in the Compose project.
+не найдено	not found
+не освободился после остановки.	not released after stopping.
+не удается найти	not found
+не хватает ≈	missing ≈
+недостаточно места на диске	insufficient disk space
+неизвестен	unknown
+неизвестно	unknown
+несколько контейнеров. Проверьте проект Compose.	has multiple containers. Check the Compose project.
+нет	none
+нет данных	no data
+нет дополнительных зависимостей	no additional dependencies
+нет известных связей	no known relations
+новее	newer
+ожидает	waiting
+ожидание данных	waiting for data
+остался занят.	· remained occupied.
+остановлен	stopped
+остаток ≈	remainder ≈
+отказано в доступе	access denied
+откачено	pulled
+отличается от порта профиля	differs from the profile port
+ошибка	error
+перед восстановлением	before recovery
+персонализация вид плотность показатели последняя вкладка горячие клавиши	personalization view density indicators last tab hotkeys
+помощь начало работы	help getting started
+последняя	last
+последняя копия	last copy
+при входе в Windows?	on Windows login?
+продолжит работать. Для остановки понадобятся прежние параметры подключения. Сменить профиль?	will continue working. To stop, previous connection parameters are needed. Change profile?
+профилей	profiles
+путь подтверждён	path confirmed
+с	with
+сайты GitHub зависимости	websites GitHub dependencies
+служб	services
+совпадают	match
+создать	create
+состояние неизвестно	status unknown
+сравнение недоступно	comparison unavailable
+ссылается на отсутствующий	references missing
+ток/с	tok/s
+токенов	tokens
+трей автозапуск скрытые избранное справка зависимости	tray autostart hidden favorites help dependencies
+уже занят. Измените порт в профиле.	already occupied. Change port in profile.
+уже запущена.	already running.
+уже работает	already running
+уже работают ·	already running ·
+указание папки	folder specification
+файл подкачки слишком мал	swap file too small
+файлов ·	files ·
+центр событий непрочитанные ошибки результаты	event center unread errors results
+… и ещё	… and more
+← К панели	← Back to panel
+← проверенная .bak	← verified .bak
+← стандартные настройки	← default settings
+★ поднимает модуль в списке. Скрытие убирает карточку из обзора и списка, службы продолжают работать. Для возврата включите «Скрытые». Поле поиска фильтрует этот список. Ctrl+K ищет по панели. Пресеты и перезапуск доступны в обзоре. Крестик закрывает панель, фоновые движки продолжают работу.	★ raises module in the list. Hiding removes the card from overview and list, services continue to work. To return, enable "Hidden". The search field filters this list. Ctrl+K searches the panel. Presets and restart are available in overview. The cross closes the panel, background engines continue to work.
+☰  Разделы	☰ Sections
+0.9.8.38 · Языковые пакеты (ранее 0.9.8.2)	0.9.8.38 · Language packs (original 0.9.8.2)
+Можно добавлять переводы из папки Languages без пересборки. Недостающие фразы берутся из английского словаря.	Add translations in the Languages folder without rebuilding the app. Missing entries use English.
+Папка языков	Language folder
+Открыть Languages с шаблоном перевода	Open Languages with the translation template
+Обновить языки	Reload languages
+Перечитать файлы JSON без перезапуска	Reload JSON files without restarting
+Отличаются от английского	Different from English
+Неизвестные ключи	Unknown keys
+Ошибки пакетов	Language pack errors
+Пакет недоступен. Используется английский.	Language pack unavailable. Using English.
+0.9.9.39 · Релиз-кандидат 1 (ранее 0.9.9.0)	0.9.9.39 · Release candidate 1 (original 0.9.9.0)
+Маркировка RC, проверка содержимого архивов и контрольные суммы SHA-256 для обеих поставок.	RC label, archive checks and SHA-256 checksums for both packages.
+0.6.2.6 · LibreChat (ранее 0.6.2.2)	0.6.2.6 · LibreChat (original 0.6.2.2)
+0.6.4.8 · ComfyUI (ранее 0.6.4.0)	0.6.4.8 · ComfyUI (original 0.6.4.0)
+0.9.9.40 · Релиз-кандидат 2	0.9.9.40 · Release candidate 2
+Английские пояснения к исходникам и журнал проверок в обоих архивах. Четвёртое число версии теперь показывает сквозной номер сборки.	English source comments and a verification history in both archives. The fourth version component now counts builds across releases.
+0.9.9.41 · Релиз-кандидат 3	0.9.9.41 · Release candidate 3
+Исправлен фокус при открытии уведомлений и консоли. Автономные тесты отделены от проверок установленных компонентов.	Fixed keyboard focus when opening notifications and the console. Separated offline tests from checks that require installed components.
+1.0.0.42 · Первый стабильный выпуск	1.0.0.42 · First stable release
+Управляйте локальными движками, оболочками и генерацией из одного окна. В комплект исходников вошли исправленные тесты перевода для компактного меню.	Manage local engines, chat interfaces and generation in one window. The source archive includes corrected translation tests for the compact menu.

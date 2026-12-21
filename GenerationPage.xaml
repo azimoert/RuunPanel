@@ -1,0 +1,182 @@
+<!-- Prepare a generation request for ComfyUI. The editor combines a workflow, model overrides and parameters
+     before handing the job to the local queue. -->
+
+<UserControl x:Class="AIControlPanel.GenerationPage"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Foreground="{StaticResource TextBrush}">
+ <UserControl.Resources>
+  <!-- Keep editable fields legible against the dark panel background. -->
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="{StaticResource CanvasBrush}"/>
+   <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+   <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+   <Setter Property="CaretBrush" Value="White"/>
+   <Setter Property="Padding" Value="9,7"/>
+  </Style>
+  <Style TargetType="TextBlock">
+   <Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="Margin" Value="0,10,0,6"/>
+  </Style>
+ </UserControl.Resources>
+ <DockPanel>
+  <!-- Keep page feedback visible while the user edits the form. -->
+  <ui:PageFeedback xmlns:ui="clr-namespace:AIControlPanel" x:Name="Banner" DockPanel.Dock="Top"/>
+
+ <Grid Margin="24,10,24,20">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="250"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <DockPanel Margin="0,0,20,0">
+   <TextBlock DockPanel.Dock="Top" Text="Генерация" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+   <!-- Distinguish the saved active profile from the current selection. -->
+   <TextBlock DockPanel.Dock="Top" x:Name="ActiveLabel" Foreground="{StaticResource GreenBrush}" Margin="0,0,0,18"/>
+   <Button DockPanel.Dock="Bottom" Margin="0,14,0,0" Content="+ Добавить профиль" Click="Add" ToolTip="Создать профиль из локального workflow ComfyUI"/>
+   <!-- Select a profile to inspect or edit its settings. -->
+   <ListBox x:Name="Profiles" Background="{StaticResource PanelBrush}" BorderThickness="0" Foreground="{StaticResource TextBrush}"
+            DisplayMemberPath="Name" SelectionChanged="Selected" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+    <ListBox.ItemContainerStyle>
+     <Style TargetType="ListBoxItem">
+      <Setter Property="Template">
+       <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+         <Border Background="{TemplateBinding Background}" Margin="5" Padding="12,8" CornerRadius="7">
+          <ContentPresenter/>
+         </Border>
+         <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#243445"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#23464B"/></Trigger>
+         </ControlTemplate.Triggers>
+        </ControlTemplate>
+       </Setter.Value>
+      </Setter>
+     </Style>
+    </ListBox.ItemContainerStyle>
+   </ListBox>
+  </DockPanel>
+  <Border Grid.Column="1" Background="{StaticResource PanelBrush}" CornerRadius="10" Padding="22,10,22,18">
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Bottom">
+     <WrapPanel Margin="0,14,0,0">
+      <Button Content="Проверить" Click="Check" ToolTip="Проверить файлы и запросить доступные узлы у сервера"/>
+      <Button Name="Run" Content="Создать" Click="Generate" ToolTip="Добавить в очередь панели. Задания отправляются по одному при пустой очереди ComfyUI."/>
+      <Button Name="Open" Content="Результат" Click="Reveal" IsEnabled="False" ToolTip="Показать последний результат в Проводнике"/>
+     </WrapPanel>
+     <TextBlock Name="Job" Margin="0,4" MaxHeight="84" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" Foreground="{StaticResource MutedBrush}"/>
+     <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource BorderBrush}" Margin="0,8,0,0"><StackPanel>
+     <WrapPanel Margin="0,8,0,0">
+      <Button Content="Сохранить и выбрать" Style="{StaticResource PrimaryButton}" Click="Save" ToolTip="Запомнить активный профиль без запуска задания"/>
+      <Button Content="Отменить" Click="Undo" ToolTip="Сбросить изменения профиля"/>
+      <Button Content="Удалить профиль" Style="{StaticResource DangerButton}" Click="Remove" ToolTip="Удалить запись без удаления JSON и моделей"/>
+     </WrapPanel>
+     <TextBlock Name="ProfileNotice" MaxHeight="46" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" Margin="0,4" Foreground="{StaticResource MutedBrush}"/>
+     </StackPanel></Border>
+    </StackPanel>
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="0,0,14,0">
+     <DockPanel>
+      <Button DockPanel.Dock="Right" Content="Запустить ComfyUI" Click="Boot" ToolTip="Запустить сервер с параметрами из обзора. Остановка и очистка VRAM доступны в обзоре."/>
+      <TextBlock Text="ComfyUI" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold"/>
+     </DockPanel>
+     <WrapPanel Margin="0,8,0,0">
+      <TextBlock Text="VAE при запуске" Margin="0,0,12,0" VerticalAlignment="Center"/>
+      <!-- Select where the server should decode the latent image. -->
+      <ComboBox Name="VaeMode" Width="140" VerticalAlignment="Center" Padding="6,4" ToolTip="CPU экономит VRAM. GPU использует автоматический выбор ComfyUI и может потребовать больше видеопамяти.">
+       <ComboBoxItem Content="CPU"/><ComboBoxItem Content="GPU · авто"/>
+      </ComboBox>
+      <Button Margin="10,0,0,0" Content="Сохранить VAE" Click="SaveVae" ToolTip="Применяется ко всем профилям при следующем запуске ComfyUI. Работающий сервер не перезапускается."/>
+     </WrapPanel>
+     <TextBlock Name="VaeNotice" Margin="0,6,0,0" Foreground="{StaticResource MutedBrush}"/>
+     <TextBlock Name="State" Foreground="{StaticResource MutedBrush}"/>
+     <TextBlock Text="Название профиля"/>
+     <TextBox Name="Label" TextChanged="Edited" MaxLength="90" ToolTip="Уникальное имя профиля"/>
+     <TextBlock Text="Workflow · JSON в формате API"/>
+     <DockPanel>
+      <Button DockPanel.Dock="Right" Content="Обзор…" Click="Browse" ToolTip="Выбирайте только доверенные workflow"/>
+      <!-- Identify the graph that supplies the generation inputs. -->
+      <TextBox Name="Workflow" TextChanged="Edited" ToolTip="Путь к файлу с узлами class_type и inputs"/>
+     </DockPanel>
+     <!-- Build editable inputs from the selected workflow. -->
+     <Expander Name="ParameterPanel" Header="Параметры генерации" Margin="0,12,0,4" Foreground="{StaticResource TextBrush}" Expanded="ExpandParameters" ToolTip="Параметры выбранного workflow. Сохраняются отдельно для каждого профиля.">
+      <StackPanel Margin="4,0,8,4">
+       <StackPanel Name="ParameterFields"/>
+       <WrapPanel Name="DurationRow" Margin="0,10,0,0">
+        <TextBlock Text="Длительность, с" Margin="0,0,8,0" VerticalAlignment="Center"/>
+        <TextBox Name="Seconds" Width="86" VerticalAlignment="Center" ToolTip="Введите желаемую длительность, затем нажмите «Рассчитать кадры»"/>
+        <Button Margin="8,0,0,0" Content="Рассчитать кадры" Click="CalculateFrames" ToolTip="Подобрать ближайшее число кадров Wan для текущей частоты"/>
+       </WrapPanel>
+       <TextBlock Name="ParameterInfo" Foreground="{StaticResource GreenBrush}"/>
+       <Button HorizontalAlignment="Left" Content="Сбросить параметры" Click="ClearParameters" ToolTip="Вернуть параметры из JSON, оставив модели и LoRA"/>
+      </StackPanel>
+     </Expander>
+     <!-- Choose compatible models and adapters for the active workflow. -->
+     <Expander Name="AssetPanel" Margin="0,12,0,4" Header="Модели и LoRA" Foreground="{StaticResource TextBrush}" Expanded="ExpandAssets" ToolTip="Подбор файлов для этого профиля. Исходный JSON останется без изменений.">
+      <StackPanel Margin="4,4">
+       <DockPanel>
+        <Button DockPanel.Dock="Right" Content="Обновить" Click="RefreshAssets" ToolTip="Перечитать workflow и папки ComfyUI/models"/>
+        <!-- Choose which model slot to change. -->
+        <ComboBox Name="Slots" DisplayMemberPath="Label" SelectionChanged="SlotChanged" ToolTip="Какой вход графа настроить" VerticalAlignment="Center" Padding="6,5"/>
+       </DockPanel>
+       <TextBlock Name="SelectionInfo" Foreground="{StaticResource GreenBrush}"/>
+       <DockPanel>
+        <TextBlock Text="Поиск" Margin="0,0,10,0" VerticalAlignment="Center"/>
+        <TextBox Name="SearchAsset" TextChanged="SearchChanged" ToolTip="Фильтр по имени или подпапке"/>
+       </DockPanel>
+       <TextBlock Name="AssetCount" Foreground="{StaticResource MutedBrush}"/>
+       <ListBox Name="AssetRows" Height="132" DisplayMemberPath="Caption" SelectionChanged="PreviewAsset" Background="{StaticResource CanvasBrush}" Foreground="{StaticResource TextBrush}" BorderBrush="{StaticResource BorderBrush}" ScrollViewer.HorizontalScrollBarVisibility="Auto">
+        <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+         <Setter Property="ToolTip" Value="{Binding Path}"/>
+         <Setter Property="Template">
+          <Setter.Value>
+           <ControlTemplate TargetType="ListBoxItem">
+            <Border Name="Surface" Background="Transparent" Padding="7,5" CornerRadius="4">
+             <ContentPresenter TextElement.Foreground="{StaticResource TextBrush}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#243445"/></Trigger>
+             <Trigger Property="IsSelected" Value="True"><Setter TargetName="Surface" Property="Background" Value="#23464B"/></Trigger>
+            </ControlTemplate.Triggers>
+           </ControlTemplate>
+          </Setter.Value>
+         </Setter>
+        </Style></ListBox.ItemContainerStyle>
+       </ListBox>
+       <DockPanel Name="StrengthRow" Margin="0,8,0,0">
+        <TextBlock DockPanel.Dock="Left" Text="Сила LoRA" Margin="0,0,12,0"/>
+        <TextBlock DockPanel.Dock="Right" Width="56" Margin="8,0,0,0" Text="{Binding ElementName=Strength, Path=Value, StringFormat=F2}"/>
+        <Slider Name="Strength" Minimum="-2" Maximum="2" TickFrequency="0.05" IsSnapToTickEnabled="True" Value="0.8" ToolTip="Применяется кнопкой «Выбрать» только к дополнительной LoRA для MODEL"/>
+       </DockPanel>
+       <TextBlock Name="Compatibility"/>
+       <WrapPanel>
+        <Button Name="UseAsset" Content="Выбрать" Click="ChooseAsset" ToolTip="Применить к черновику профиля"/>
+        <Button Name="ClearSlot" Content="Вернуть исходное" Click="ClearAsset" ToolTip="Сбросить выбранное поле или отключить дополнительную LoRA"/>
+        <Button Content="Сбросить замены" Click="ClearAsset" ToolTip="Вернуть все модели из исходного JSON"/>
+       </WrapPanel>
+      </StackPanel>
+     </Expander>
+     
+     <!-- Show the outcome of checks next to the integration controls. -->
+     <TextBlock Name="Report" Foreground="{StaticResource MutedBrush}"/>
+     <WrapPanel>
+      <Button Content="Сохранить копию" Click="SaveDraft" ToolTip="Сохранить текст, ссылку на исходник и ожидающие задания на этом ПК"/>
+      <Button Name="RestoreDraftButton" Content="Восстановить" Click="RestoreDraft" ToolTip="Вернуть запрос и очередь на паузе без отправки"/>
+      <Button Name="DeleteDraftButton" Content="Удалить копию" Click="DeleteDraft" ToolTip="Удалить только сохранённую копию с диска"/>
+     </WrapPanel>
+     <TextBlock Name="DraftNotice" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+     <TextBlock Text="Запрос для пустого поля CLIPTextEncode"/>
+     <!-- Review the associated generation request. -->
+     <TextBox Name="Prompt" AcceptsReturn="True" TextWrapping="Wrap" Height="68" VerticalScrollBarVisibility="Auto" ToolTip="Текст передаётся локальному серверу и может попасть в метаданные результата"/>
+     <StackPanel Name="ImageFields">
+      <TextBlock Text="Исходное изображение из папки input"/>
+      <DockPanel>
+       <Button DockPanel.Dock="Right" Name="PickImage" Content="Выбрать…" Click="Browse" ToolTip="Выбрать существующий файл внутри ComfyUI/input"/>
+       <TextBox Name="Reference" ToolTip="Относительный путь внутри input"/>
+      </DockPanel>
+     </StackPanel>
+
+
+    </StackPanel>
+   </ScrollViewer>
+   </DockPanel>
+  </Border>
+ </Grid>
+ </DockPanel>
+</UserControl>

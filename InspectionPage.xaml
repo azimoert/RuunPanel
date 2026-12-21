@@ -1,0 +1,110 @@
+<!-- Present diagnostic findings and follow their links to the affected controls. Local details and the
+     shareable report have different privacy requirements. -->
+
+<UserControl x:Class="AIControlPanel.InspectionPage"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Foreground="{StaticResource TextBrush}">
+ <DockPanel>
+  <!-- Keep page feedback visible while the user edits the form. -->
+  <ui:PageFeedback xmlns:ui="clr-namespace:AIControlPanel" x:Name="Banner" DockPanel.Dock="Top"/>
+
+ <Grid Margin="22,16">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/>
+  </Grid.RowDefinitions>
+  <DockPanel>
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+    <Button Name="Run" Content="Проверить" Click="RunClick" Style="{StaticResource PrimaryButton}" ToolTip="Проверить сохранённые профили, локальные API и файлы без запуска служб"/>
+    <Button Name="Export" Content="Экспорт MD" Margin="8,0,0,0" IsEnabled="False" Click="ExportClick" ToolTip="Сохранить полный отчёт без локальных подробностей и ответов API"/>
+   </StackPanel>
+   <TextBlock Text="Диагностика" FontWeight="SemiBold" FontSize="{StaticResource PageSize}"/>
+  </DockPanel>
+  <StackPanel Grid.Row="1" Margin="0,10,0,12">
+   <!-- Summarize the current state before displaying individual entries. -->
+   <TextBlock Name="Summary" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Text="Проверка читает настройки, файлы и состояния Docker. Для выбранных локальных HTTP-модулей и их зависимостей выполняется GET. Генерация и установка не запускаются."/>
+   <ProgressBar Name="Busy" Height="4" Visibility="Collapsed" Margin="0,8,0,0"/>
+  </StackPanel>
+  <Grid Grid.Row="2" Margin="0,0,0,12">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <ComboBox Name="Filter" SelectionChanged="Changed" Padding="8,6" ToolTip="Отбор по результату проверки"/>
+     <DockPanel Grid.Column="1">
+      <TextBlock Text="Поиск" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"/>
+   <!-- Narrow the visible list as the user types. -->
+   <TextBox Name="Query" AutomationProperties.Name="Поиск" Margin="10,0,0,0" Padding="8,6" TextChanged="Changed" ToolTip="Поиск по названию, рекомендации или локальным подробностям"/>
+     </DockPanel>
+  </Grid>
+  <Grid Grid.Row="3">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="6*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
+   <Grid>
+   <!-- Bind the result list to the filtered collection. -->
+   <ListBox Name="Rows" Background="{StaticResource PanelBrush}" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="SelectRow">
+    <ListBox.ItemContainerStyle>
+     <Style TargetType="ListBoxItem">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+      <Setter Property="Template">
+       <Setter.Value><ControlTemplate TargetType="ListBoxItem">
+        <Border x:Name="Surface" Background="Transparent" Padding="12,10" CornerRadius="6"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers>
+         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="{StaticResource PanelRaisedBrush}"/></Trigger>
+         <Trigger Property="IsSelected" Value="True"><Setter TargetName="Surface" Property="Background" Value="#23464B"/></Trigger>
+        </ControlTemplate.Triggers>
+       </ControlTemplate></Setter.Value>
+      </Setter>
+     </Style>
+    </ListBox.ItemContainerStyle>
+    <ListBox.ItemTemplate>
+     <DataTemplate>
+      <DockPanel>
+       <TextBlock DockPanel.Dock="Right" Text="{Binding Status}" Margin="10,0,0,0">
+        <TextBlock.Style><Style TargetType="TextBlock">
+         <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+         <Style.Triggers>
+          <DataTrigger Binding="{Binding Status}" Value="Проверить"><Setter Property="Foreground" Value="{StaticResource AmberBrush}"/></DataTrigger>
+          <DataTrigger Binding="{Binding Status}" Value="Готово"><Setter Property="Foreground" Value="{StaticResource GreenBrush}"/></DataTrigger>
+         </Style.Triggers>
+        </Style></TextBlock.Style>
+       </TextBlock>
+       <TextBlock Text="{Binding Heading}" TextWrapping="Wrap"/>
+      </DockPanel>
+     </DataTemplate>
+    </ListBox.ItemTemplate>
+   </ListBox>
+    <TextBlock Margin="16" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" IsHitTestVisible="False">
+     <TextBlock.Style>
+      <Style TargetType="TextBlock">
+       <Setter Property="Text" Value="Нет совпадений. Измените поиск или фильтр."/>
+       <Style.Triggers>
+        <DataTrigger Binding="{Binding HasItems,ElementName=Rows}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+        <DataTrigger Binding="{Binding Visibility,ElementName=Banner}" Value="Visible"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+        <MultiDataTrigger>
+         <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding Text.Length,ElementName=Query}" Value="0"/>
+          <Condition Binding="{Binding SelectedIndex,ElementName=Filter}" Value="0"/>
+         </MultiDataTrigger.Conditions>
+         <Setter Property="Text" Value="Нажмите «Проверить», чтобы получить отчёт."/>
+        </MultiDataTrigger>
+       </Style.Triggers>
+      </Style>
+     </TextBlock.Style>
+    </TextBlock>
+   </Grid>
+   <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+     <Border Padding="18" Background="{StaticResource PanelBrush}" CornerRadius="10">
+      <StackPanel>
+       <TextBlock x:Name="Title" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold" TextWrapping="Wrap" Text="Что проверяется"/>
+       <TextBlock x:Name="Result" Margin="0,12" TextWrapping="Wrap" Text="Программы, порты, API, контейнеры, CUDA, MCP, модели, граф генерации и связи профилей."/>
+       <TextBlock x:Name="Advice" TextWrapping="Wrap" Foreground="{StaticResource AmberBrush}"/>
+       <TextBlock x:Name="Local" Margin="0,12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+       <Button x:Name="Jump" HorizontalAlignment="Left" Click="JumpClick" Visibility="Collapsed" ToolTip="Открыть связанный раздел без изменения настроек"/>
+      </StackPanel>
+     </Border>
+     <TextBlock Text="Экспорт включает все результаты независимо от фильтра. Имена пользовательских профилей, пути, порты, запросы и ответы сервера остаются в панели." Margin="0,14" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+     <TextBlock Name="Notice" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+    </StackPanel>
+   </ScrollViewer>
+  </Grid>
+ </Grid>
+ </DockPanel>
+</UserControl>

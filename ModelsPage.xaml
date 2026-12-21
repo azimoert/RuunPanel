@@ -1,0 +1,124 @@
+<!-- Browse GGUF files and models exposed by the active server. Distinguish the saved preference from the
+     model currently loaded in memory. -->
+
+<UserControl x:Class="AIControlPanel.ModelsPage"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Foreground="{StaticResource TextBrush}">
+ <UserControl.Resources>
+  <!-- Keep editable fields legible against the dark panel background. -->
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="{StaticResource CanvasBrush}"/>
+   <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+   <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+   <Setter Property="CaretBrush" Value="White"/>
+   <Setter Property="Padding" Value="9,7"/>
+  </Style>
+  <Style TargetType="TextBlock">
+   <Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="Margin" Value="0,10,0,6"/>
+  </Style>
+ </UserControl.Resources>
+ <DockPanel>
+  <!-- Keep page feedback visible while the user edits the form. -->
+  <ui:PageFeedback xmlns:ui="clr-namespace:AIControlPanel" x:Name="Banner" DockPanel.Dock="Top"/>
+
+ <Grid Margin="24,10,24,20">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <DockPanel Margin="0,0,18,0">
+   <TextBlock DockPanel.Dock="Top" Text="Модели" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+   <TextBlock DockPanel.Dock="Top" Text="Поиск моделей" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0"/>
+   <!-- Narrow the visible list as the user types. -->
+   <TextBox DockPanel.Dock="Top" Name="Query" TextChanged="Filter" ToolTip="Поиск по названию, пути, архитектуре, квантизации и задаче" Margin="0,6,0,12"/>
+   <Button DockPanel.Dock="Bottom" Margin="0,12,0,0" Content="Обновить список" Click="RefreshList" ToolTip="Перечитать каталоги и состояние активного движка"/>
+   <Grid>
+   <!-- Bind the result list to the filtered collection. -->
+   <ListBox Name="Rows" Background="{StaticResource PanelBrush}" Foreground="{StaticResource TextBrush}" BorderThickness="0" SelectionChanged="Pick" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+    <ListBox.ItemTemplate><DataTemplate><StackPanel ToolTip="{Binding Key}">
+     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="0,2"/>
+     <TextBlock Text="{Binding Summary}" Foreground="{StaticResource MutedBrush}" Margin="0,3"/>
+    </StackPanel></DataTemplate></ListBox.ItemTemplate>
+    <ListBox.ItemContainerStyle>
+     <Style TargetType="ListBoxItem">
+      <Setter Property="Template">
+       <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+         <Border Background="{TemplateBinding Background}" Margin="5" Padding="12,8" CornerRadius="7">
+          <ContentPresenter/>
+         </Border>
+         <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#243445"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#23464B"/></Trigger>
+         </ControlTemplate.Triggers>
+        </ControlTemplate>
+       </Setter.Value>
+      </Setter>
+     </Style>
+    </ListBox.ItemContainerStyle>
+   </ListBox>
+    <TextBlock Margin="16" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" IsHitTestVisible="False">
+     <TextBlock.Style>
+      <Style TargetType="TextBlock">
+       <Setter Property="Text" Value="Нет совпадений. Измените поиск."/>
+       <Style.Triggers>
+        <DataTrigger Binding="{Binding HasItems,ElementName=Rows}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+        <DataTrigger Binding="{Binding Visibility,ElementName=Banner}" Value="Visible"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+        <DataTrigger Binding="{Binding Text.Length,ElementName=Query}" Value="0"><Setter Property="Text" Value="Нет моделей для показа."/></DataTrigger>
+       </Style.Triggers>
+      </Style>
+     </TextBlock.Style>
+    </TextBlock>
+   </Grid>
+  </DockPanel>
+  <Border Grid.Column="1" Background="{StaticResource PanelBrush}" CornerRadius="10" Padding="22,10,22,18">
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="0,0,12,0">
+     <TextBlock Name="Server" FontSize="16" FontWeight="SemiBold"/>
+     <!-- Show which model will be used by default. -->
+     <TextBlock Name="DefaultInfo" Foreground="{StaticResource GreenBrush}"/>
+     <TextBlock Name="Notice" Foreground="{StaticResource MutedBrush}"/>
+     <TextBlock Name="Feedback" FontWeight="SemiBold"/>
+     <StackPanel Name="Details">
+      <TextBlock Name="Title" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold"/>
+      <TextBlock Name="Description"/>
+      <TextBlock Name="FileKey" Foreground="{StaticResource MutedBrush}"/>
+      <!-- Group inference settings that depend on the target device. -->
+      <StackPanel Name="DevicePanel">
+       <TextBlock Text="Контекст, токенов"/>
+       <WrapPanel>
+        <TextBox Name="Tokens" Width="110" TextChanged="Estimate" ToolTip="Число токенов для прямого запуска KoboldCpp"/>
+        <CheckBox Name="Cpu" Click="DeviceChanged" Foreground="{StaticResource TextBrush}" Margin="16,0" VerticalAlignment="Center" Content="Только CPU" ToolTip="Снимите отметку для переноса слоёв на GPU"/>
+       </WrapPanel>
+       <TextBlock Name="Memory" TextWrapping="Wrap" ToolTip="Ориентир без рабочих буферов и накладных расходов движка"/>
+      </StackPanel>
+      <WrapPanel Margin="0,10">
+       <Button Name="Choose" Content="Для запуска" Click="SaveChoice" ToolTip="Применить при следующем старте профиля движка"/>
+       <Button Name="Start" Content="Загрузить" Click="Change" ToolTip="Загрузить выделенную модель сейчас без смены сохранённого выбора"/>
+       <Button Name="Unload" Content="Выгрузить" Click="Change" ToolTip="Выгрузить экземпляр модели на сервере"/>
+      </WrapPanel>
+      <TextBlock Text="Назначение модели"/>
+      <DockPanel>
+       <Button Name="TagButton" DockPanel.Dock="Right" Content="Сохранить" Click="SaveTask" ToolTip="Сохранить метку задачи для поиска"/>
+       <TextBox Name="TaskLabel" MaxLength="80" ToolTip="Например, код, перевод или документы. Очистите для удаления метки"/>
+      </DockPanel>
+      <Button HorizontalAlignment="Left" Margin="0,10" Content="Найти на Hugging Face ↗" Click="Link" Style="{StaticResource QuietButton}" ToolTip="Открыть в браузере поиск по имени модели"/>
+     </StackPanel>
+     <WrapPanel>
+      <Button Name="Reset" Content="Снять выбор" Click="SaveChoice" ToolTip="Сбросить выбор профиля. Для KoboldCpp вернуть пресет"/>
+      <Button Name="Stop" Content="Остановить KoboldCpp" Click="Change" ToolTip="Выгрузить текущую модель вместе с сервером"/>
+     </WrapPanel>
+     <!-- Manage the folders scanned for local models. -->
+     <StackPanel Name="Directories">
+      <TextBlock Text="Папки GGUF" FontWeight="SemiBold"/>
+      <ComboBox Name="Folders" ToolTip="Каталоги для рекурсивного поиска"/>
+      <WrapPanel Margin="0,10">
+       <Button Name="AddFolder" Content="+ Папка" Click="Folder" ToolTip="Добавить каталог в список сканирования"/>
+       <Button Content="Исключить" Click="Folder" ToolTip="Убрать папку из списка без удаления файлов"/>
+      </WrapPanel>
+     </StackPanel>
+    </StackPanel>
+   </ScrollViewer>
+  </Border>
+ </Grid>
+ </DockPanel>
+</UserControl>

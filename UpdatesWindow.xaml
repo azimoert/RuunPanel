@@ -1,0 +1,107 @@
+<!-- Coordinate version checks and maintenance commands with the worker. Keep the user informed while
+     long-running updates restrict other actions. -->
+
+<UserControl x:Class="AIControlPanel.UpdatesWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Background="{StaticResource CanvasBrush}" Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI" FontSize="14">
+ <Grid>
+ <DockPanel x:Name="NormalUpdates">
+  <!-- Keep page feedback visible while the user edits the form. -->
+  <ui:PageFeedback xmlns:ui="clr-namespace:AIControlPanel" x:Name="Banner" DockPanel.Dock="Top"/>
+
+ <DockPanel Margin="22">
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+   <Button x:Name="Scan" DockPanel.Dock="Right" Content="Проверить версии" ToolTipService.ShowOnDisabled="True" ToolTip="Запросить доступные версии через интернет без установки" Click="ScanClick" Style="{StaticResource PrimaryButton}"/>
+   <TextBlock Text="Обновления" VerticalAlignment="Center" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+  </DockPanel>
+  <StackPanel DockPanel.Dock="Top" x:Name="Tools" Margin="0,0,0,8">
+   <WrapPanel>
+    <Button Name="TransferButton" Content="Перенос и восстановление" Click="TransferClick" ToolTip="Экспорт, выборочный импорт, исправление повреждённых файлов и сброс"/>
+    <Button Content="Копия настроек" Click="BackupClick" ToolTip="Сохранить файлы настроек панели с диска" Style="{StaticResource QuietButton}"/>
+    <Button Content="История копий" Click="HistoryClick" ToolTip="Обновить список копий настроек и версий без сети" Style="{StaticResource QuietButton}"/>
+    <Button Content="Последняя проверка" Click="CacheClick" ToolTip="Прочитать кеш версий без сети и без возможности установки" Style="{StaticResource QuietButton}"/>
+    <Button Content="Очистка кеша" Click="CleanClick" ToolTip="Просмотреть размер кеша версий и старых временных файлов панели" Style="{StaticResource QuietButton}"/>
+   </WrapPanel>
+   <!-- Inspect stored copies before restoring a configuration. -->
+   <DockPanel x:Name="HistoryBar" Visibility="Collapsed" Margin="0,6,0,0">
+    <Button DockPanel.Dock="Right" x:Name="ApplyCopy" Click="ApplyClick" Content="Восстановить" Style="{StaticResource PrimaryButton}" ToolTipService.ShowOnDisabled="True"/>
+    <Button DockPanel.Dock="Right" x:Name="InspectCopy" Click="VerifyClick" Content="Проверить" Style="{StaticResource QuietButton}" ToolTip="Сверить SHA-256 и формат настроек"/>
+    <ComboBox x:Name="Copies" DisplayMemberPath="Label" SelectionChanged="CopyChanged" Padding="6" ToolTip="Настройки и копии компонентов перед обновлением"/>
+   </DockPanel>
+  </StackPanel>
+  <StackPanel DockPanel.Dock="Bottom">
+   <DockPanel Margin="0,12,0,10">
+    <Button DockPanel.Dock="Right" x:Name="Update" IsEnabled="False" Content="Обновить выбранный" ToolTipService.ShowOnDisabled="True" ToolTip="Обновить выбранную программу после подтверждения" Click="UpdateClick" Style="{StaticResource PrimaryButton}"/>
+    <Button DockPanel.Dock="Right" x:Name="Create" Content="Создать контейнер" ToolTipService.ShowOnDisabled="True" ToolTip="Создать отсутствующий контейнер без запуска" Visibility="Collapsed" Click="CreateClick" Style="{StaticResource QuietButton}"/>
+    <Button DockPanel.Dock="Right" x:Name="Rollback" IsEnabled="False" Content="Откатить" ToolTipService.ShowOnDisabled="True" ToolTip="Вернуть предыдущую версию выбранного компонента" Click="RollbackClick" Style="{StaticResource QuietButton}"/>
+    <TextBlock x:Name="Choice" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Text="Выберите строку после проверки."/>
+   </DockPanel>
+   <!-- Keep tool installation separate from routine updates. -->
+   <Expander Header="Установка в новую папку" Foreground="{StaticResource AccentBrush}" Margin="0,4,0,10" x:Name="Installer">
+    <StackPanel Margin="4,8">
+     <TextBlock Text="Отдельная копия без моделей. Пути Ruun не изменятся. Для Docker используются каталоги и тома Compose." Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+     <DockPanel Margin="0,8,0,0">
+      <ComboBox x:Name="Product" Width="170" SelectedIndex="0" Padding="6" Margin="0,0,8,0"><ComboBoxItem Content="KoboldCpp"/><ComboBoxItem Content="ComfyUI · CUDA 13"/></ComboBox>
+      <Button DockPanel.Dock="Right" Content="Установить" ToolTipService.ShowOnDisabled="True" ToolTip="Загрузить программу в новую папку после подтверждения" Click="InstallClick" Style="{StaticResource PrimaryButton}"/>
+      <Button DockPanel.Dock="Right" Content="Выбрать папку" ToolTipService.ShowOnDisabled="True" ToolTip="Выбрать родительский каталог новой установки" Click="BrowseClick" Style="{StaticResource QuietButton}"/>
+      <TextBox x:Name="Destination" IsReadOnly="True" VerticalContentAlignment="Center" Margin="0,0,8,0" Padding="4"/>
+     </DockPanel>
+    </StackPanel>
+   </Expander>
+   <ProgressBar Height="4" x:Name="Progress" Foreground="{StaticResource AccentBrush}" Background="{StaticResource BorderBrush}" BorderThickness="0"/>
+   <TextBlock x:Name="Status" Margin="0,9,0,0" TextWrapping="Wrap"/>
+  </StackPanel>
+  <Grid>
+  <!-- Present component versions and update choices together. -->
+  <DataGrid x:Name="Table" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single" SelectionUnit="FullRow"
+      RowHeight="36" HeadersVisibility="Column" CanUserResizeRows="False" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{StaticResource BorderBrush}"
+      Background="{StaticResource PanelBrush}" RowBackground="{StaticResource PanelBrush}" AlternatingRowBackground="{StaticResource CanvasBrush}" Foreground="{StaticResource TextBrush}"
+      BorderBrush="{StaticResource BorderBrush}" SelectionChanged="SelectionChangedRow">
+   <DataGrid.Resources>
+    <Style TargetType="DataGridColumnHeader">
+     <Setter Property="Background" Value="{StaticResource PanelRaisedBrush}"/>
+     <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+     <Setter Property="Padding" Value="10,9"/>
+    </Style>
+    <Style TargetType="DataGridCell">
+     <Setter Property="BorderThickness" Value="0"/>
+     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell"><Border Background="{TemplateBinding Background}" Padding="8,4"><ContentPresenter VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
+    </Style>
+   </DataGrid.Resources>
+   <DataGrid.Columns>
+    <DataGridTextColumn Header="Модуль" Binding="{Binding Name}" Width="1.25*"/>
+    <DataGridTextColumn Header="Установлен" Binding="{Binding Installed}" Width="1*"/>
+    <DataGridTextColumn Header="Локально" Binding="{Binding Here}" Width="1.45*"/>
+    <DataGridTextColumn Header="Доступно" Binding="{Binding There}" Width="1.45*"/>
+    <DataGridTemplateColumn Header="Результат проверки" Width="2.15*" SortMemberPath="Status">
+     <DataGridTemplateColumn.CellTemplate><DataTemplate>
+      <TextBlock Text="{Binding Status}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Status}">
+       <TextBlock.Style><Style TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource AmberBrush}"/>
+        <Style.Triggers>
+         <DataTrigger Binding="{Binding Ready}" Value="True"><Setter Property="Foreground" Value="{StaticResource AccentBrush}"/></DataTrigger>
+         <DataTrigger Binding="{Binding Status}" Value="Актуально"><Setter Property="Foreground" Value="{StaticResource GreenBrush}"/></DataTrigger>
+        </Style.Triggers>
+       </Style></TextBlock.Style>
+      </TextBlock>
+     </DataTemplate></DataGridTemplateColumn.CellTemplate>
+    </DataGridTemplateColumn>
+   </DataGrid.Columns>
+  </DataGrid>
+  <TextBlock Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
+             Text="Проверьте версии через интернет или откройте «Последняя проверка» без сети.">
+   <TextBlock.Style>
+    <Style TargetType="TextBlock">
+     <Style.Triggers>
+      <DataTrigger Binding="{Binding HasItems,ElementName=Table}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+      <DataTrigger Binding="{Binding IsIndeterminate,ElementName=Progress}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+     </Style.Triggers>
+    </Style>
+   </TextBlock.Style>
+  </TextBlock>
+  </Grid>
+ </DockPanel>
+ </DockPanel>
+ <!-- Host configuration migration within maintenance. -->
+ <ContentControl Name="TransferHost" Visibility="Collapsed"/>
+ </Grid>
+</UserControl>

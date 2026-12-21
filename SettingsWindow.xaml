@@ -1,0 +1,172 @@
+<!-- Edit local paths and the interface language. Language changes take effect immediately while working
+     paths require validation and an explicit save. -->
+
+<UserControl x:Class="AIControlPanel.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Background="{StaticResource CanvasBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="14">
+  <UserControl.Resources>
+    <!-- Keep editable fields legible against the dark panel background. -->
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="#0D1420" />
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+      <Setter Property="CaretBrush" Value="{StaticResource TextBrush}" />
+      <Setter Property="SelectionBrush" Value="#356D9D" />
+    </Style>
+  </UserControl.Resources>
+ <DockPanel>
+  <!-- Keep page feedback visible while the user edits the form. -->
+  <ui:PageFeedback xmlns:ui="clr-namespace:AIControlPanel" x:Name="Banner" DockPanel.Dock="Top"/>
+
+  <StackPanel DockPanel.Dock="Top" Margin="16,8,22,0">
+    <WrapPanel HorizontalAlignment="Right">
+      <TextBlock Text="Язык / Language" VerticalAlignment="Center" Margin="0,0,10,0"/>
+      <!-- Switch the interface language and manage local translations. -->
+      <ComboBox Name="InterfaceLanguage" Width="196" DisplayMemberPath="Label" Padding="8,4" AutomationProperties.Name="Язык / Language" ToolTip="Язык / Language"/>
+      <Button Name="LanguageFolder" Content="Папка языков" ToolTip="Открыть Languages с шаблоном перевода"/>
+      <Button Name="ReloadLanguages" Content="Обновить языки" ToolTip="Перечитать файлы JSON без перезапуска"/>
+    </WrapPanel>
+    <TextBlock Name="LanguageStatus" TextWrapping="Wrap" MaxHeight="54" HorizontalAlignment="Right" Foreground="{StaticResource MutedBrush}" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+  </StackPanel>
+  <Grid>
+  <!-- Edit installation paths independently of guided setup. -->
+  <Grid x:Name="PathEditor" Margin="22,16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <StackPanel Margin="0,0,0,14">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Name="ProfileSetup" Content="Настроить профиль" Click="OpenWizard" ToolTip="Повторить поиск компонентов и выбрать загрузки GitHub"/>
+        <TextBlock Name="EditorHeading" Text="Рабочие пути" FontSize="{StaticResource PageSize}" FontWeight="SemiBold" />
+      </DockPanel>
+      <TextBlock Text="Укажите расположение файлов, которые использует текущий стек Ruun Panel. Изменения сохраняются в локальный settings.json." Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,6,0,0" />
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <Grid Margin="0,5,0,8">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center"><TextBlock Text="KoboldCpp EXE" FontWeight="SemiBold"/><TextBlock Text="Базовый путь профиля KoboldCpp" Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" TextWrapping="Wrap"/></StackPanel>
+          <TextBox x:Name="KoboldExecutablePath" Grid.Column="1" VerticalAlignment="Center" Margin="8,0" Padding="8,6"/>
+          <Button Grid.Column="2" Content="Обзор…" ToolTipService.ShowOnDisabled="True" ToolTip="Выбрать путь на компьютере" Tag="KoboldExecutablePath" Click="BrowseExecutable_Click" Margin="0"/>
+        </Grid>
+        <Grid Margin="0,5,0,8">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center"><TextBlock Text="Путь к GGUF" FontWeight="SemiBold"/><TextBlock Text="Справочно. Модель задаёт пресет." Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" TextWrapping="Wrap"/></StackPanel>
+          <TextBox x:Name="QwenModelPath" Grid.Column="1" VerticalAlignment="Center" Margin="8,0" Padding="8,6"/>
+          <Button Grid.Column="2" Content="Обзор…" ToolTipService.ShowOnDisabled="True" ToolTip="Выбрать путь на компьютере" Tag="QwenModelPath" Click="BrowseModel_Click" Margin="0"/>
+        </Grid>
+        <Grid Margin="0,5,0,8">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center"><TextBlock Text="Папка ComfyUI" FontWeight="SemiBold"/><TextBlock Text="Корень установки, где находится main.py" Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" TextWrapping="Wrap"/></StackPanel>
+          <TextBox x:Name="ComfyRootPath" Grid.Column="1" VerticalAlignment="Center" Margin="8,0" Padding="8,6"/>
+          <Button Grid.Column="2" Content="Обзор…" ToolTipService.ShowOnDisabled="True" ToolTip="Выбрать путь на компьютере" Tag="ComfyRootPath" Click="BrowseFolder_Click" Margin="0"/>
+        </Grid>
+        <Grid Margin="0,5,0,8">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center"><TextBlock Text="Python ComfyUI EXE" FontWeight="SemiBold"/><TextBlock Text="Исполняемый файл активного окружения ComfyUI" Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" TextWrapping="Wrap"/></StackPanel>
+          <TextBox x:Name="ComfyPythonPath" Grid.Column="1" VerticalAlignment="Center" Margin="8,0" Padding="8,6"/>
+          <Button Grid.Column="2" Content="Обзор…" ToolTipService.ShowOnDisabled="True" ToolTip="Выбрать путь на компьютере" Tag="ComfyPythonPath" Click="BrowseExecutable_Click" Margin="0"/>
+        </Grid>
+        <Grid Margin="0,5,0,8">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center"><TextBlock Text="Папка LibreChat" FontWeight="SemiBold"/><TextBlock Text="Содержит docker-compose.yml и override" Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" TextWrapping="Wrap"/></StackPanel>
+          <TextBox x:Name="LibreChatDirectoryPath" Grid.Column="1" VerticalAlignment="Center" Margin="8,0" Padding="8,6"/>
+          <Button Grid.Column="2" Content="Обзор…" ToolTipService.ShowOnDisabled="True" ToolTip="Выбрать путь на компьютере" Tag="LibreChatDirectoryPath" Click="BrowseFolder_Click" Margin="0"/>
+        </Grid>
+        <Grid Margin="0,5,0,8">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center"><TextBlock Text="Папка OmniRoute" FontWeight="SemiBold"/><TextBlock Text="Содержит compose.yaml отдельного проекта" Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" TextWrapping="Wrap"/></StackPanel>
+          <TextBox x:Name="OmniRouteDirectoryPath" Grid.Column="1" VerticalAlignment="Center" Margin="8,0" Padding="8,6"/>
+          <Button Grid.Column="2" Content="Обзор…" ToolTipService.ShowOnDisabled="True" ToolTip="Выбрать путь на компьютере" Tag="OmniRouteDirectoryPath" Click="BrowseFolder_Click" Margin="0"/>
+        </Grid>
+        <Grid Margin="0,5,0,8">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center"><TextBlock Text="Docker EXE" FontWeight="SemiBold"/><TextBlock Text="Оставьте пустым для поиска docker.exe через PATH" Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" TextWrapping="Wrap"/></StackPanel>
+          <TextBox x:Name="DockerExecutablePath" Grid.Column="1" VerticalAlignment="Center" Margin="8,0" Padding="8,6"/>
+          <Button Grid.Column="2" Content="Обзор…" ToolTipService.ShowOnDisabled="True" ToolTip="Выбрать путь на компьютере" Tag="DockerExecutablePath" Click="BrowseExecutable_Click" Margin="0"/>
+        </Grid>
+
+        <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,12,0,4">
+          <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}">Проверяются изменённые пути. Порт LLM и индивидуальные пути задаются во вкладке «Движки». Перед сменой пути остановите программу, чтобы сохранить возможность управления.</TextBlock>
+        </Border>
+        <TextBlock x:Name="ValidationText" Foreground="{StaticResource RedBrush}" TextWrapping="Wrap" Margin="2,8,2,0"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" Margin="0,14,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <TextBlock x:Name="SettingsFileText" Foreground="{StaticResource MutedBrush}" FontSize="{StaticResource CaptionSize}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+      <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <Button Content="Сохранить" ToolTipService.ShowOnDisabled="True" ToolTip="Проверить пути и записать их для следующих запусков"  Click="Save_Click" Style="{StaticResource PrimaryButton}"/>
+        <Button Content="Базовые пути" ToolTipService.ShowOnDisabled="True" ToolTip="Подставить стандартные пути в форму без сохранения" Click="Reset_Click" Style="{StaticResource QuietButton}"/>
+        <Button Content="Отменить" ToolTipService.ShowOnDisabled="True" ToolTip="Отбросить изменения путей и вернуться к обзору" Click="Cancel_Click" Style="{StaticResource QuietButton}"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+  <!-- Host the current setup step inside the settings page. -->
+  <Grid x:Name="Wizard" Visibility="Collapsed" Margin="22,16">
+    <DockPanel>
+      <StackPanel DockPanel.Dock="Top">
+        <TextBlock Text="Настройка профиля" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+        <TextBlock x:Name="WizardStep" Margin="0,6,0,10" Foreground="{StaticResource MutedBrush}"/>
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Bottom">
+        <TextBlock Name="WizardNotice" TextWrapping="Wrap" Margin="0,6"/>
+        <WrapPanel HorizontalAlignment="Right">
+          <Button Name="WizardExit" Click="ExitWizard" Content="Пропустить" ToolTip="Не менять пути. Вернуться можно через настройки"/>
+          <Button Name="WizardBack" Click="BackWizard" Content="Назад" ToolTip="Вернуться к обнаруженным программам"/>
+          <Button Name="LocalReview" Click="ReviewExisting" Content="Без загрузок → Проверить пути" ToolTip="Перейти к выбранным путям, пропустив GitHub"/>
+          <!-- Advance after reviewing the current setup step. -->
+          <Button Name="WizardNext" Click="NextWizard" Style="{StaticResource PrimaryButton}" ToolTip="Продолжить без запуска программ"/>
+        </WrapPanel>
+      </StackPanel>
+      <ScrollViewer Name="WizardScroll" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,14,0">
+          <StackPanel Name="DiscoveryPane">
+            <TextBlock TextWrapping="Wrap" Text="Уже используете локальный ИИ? Укажите путь к установленной программе или отметьте найденную. Скачать можно только недостающие инструменты. Запуск программ не требуется."/>
+            <WrapPanel Margin="0,10,0,6">
+              <Button Content="Искать в папке…" Name="PickRoot" Click="PickSetupRoot" ToolTip="Проверить выбранную папку, типовые каталоги и PATH без обхода дисков"/>
+              <Button Content="Повторить поиск" Name="Rescan" Click="RescanSetup" ToolTip="Обновить результаты, сохранив отмеченные доступные пути"/>
+            </WrapPanel>
+            <StackPanel Name="ExistingProfiles" Visibility="Collapsed" Margin="0,6,0,12">
+              <TextBlock Text="Другие движки и оболочки" FontWeight="SemiBold"/>
+              <DockPanel Margin="0,5">
+                <Button DockPanel.Dock="Right" Content="Указать путь…" Click="BrowseProfile" ToolTip="Выбрать файл для отдельного профиля и проверить его в редакторе"/>
+                <ComboBox Name="ExistingProfile" DisplayMemberPath="Label" ToolTip="Выберите существующий профиль движка или оболочки"/>
+              </DockPanel>
+              <TextBlock Text="Сохраните путь в редакторе профиля. Затем вернитесь в «Настройки», чтобы продолжить." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+            </StackPanel>
+            <TextBlock Name="ScanPath" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+            <StackPanel Name="SetupRows"/>
+          </StackPanel>
+          <StackPanel Name="PackagePane" Visibility="Collapsed">
+            <TextBlock FontSize="{StaticResource SectionSize}" FontWeight="SemiBold" Text="Загрузка с GitHub · по желанию"/>
+            <Button Content="Уже установлено · указать путь…" HorizontalAlignment="Left" Click="BackWizard" ToolTip="Вернуться к выбору локальных программ без скачивания"/>
+            <TextBlock TextWrapping="Wrap" Margin="0,8,0,12" Text="Выберите только нужные инструменты. Проверка версии обращается к GitHub. Загрузка требует подтверждения. Распакуйте архив вручную и вернитесь к поиску через «Назад». Модели и драйверы в комплект не входят."/>
+            <ComboBox Name="PackageList" DisplayMemberPath="Title" SelectionChanged="PackageChanged" ToolTip="Выберите сборку для вашего оборудования"/>
+            <TextBlock Name="PackageInfo" TextWrapping="Wrap" Margin="0,10" Foreground="{StaticResource MutedBrush}"/>
+            <WrapPanel>
+              <Button Name="CheckRelease" Content="Проверить версию" Click="CheckPackage" ToolTip="Получить сведения о последнем стабильном релизе GitHub"/>
+              <Button Name="GetRelease" Content="Скачать…" Click="GetPackage" IsEnabled="False" ToolTip="Подтвердить загрузку и проверить SHA-256"/>
+              <Button Name="AbortRelease" Content="Отменить загрузку" Click="AbortPackage" Visibility="Collapsed" ToolTip="Прервать запрос и удалить незавершённый файл"/>
+            </WrapPanel>
+            <ProgressBar Name="SetupProgress" Height="6" Margin="0,10" Visibility="Collapsed"/>
+            <TextBlock Name="ReleaseStatus" TextWrapping="Wrap" Margin="0,6"/>
+            <WrapPanel>
+              <Button Name="RevealPackage" Visibility="Collapsed" Content="Открыть папку" Click="RevealDownload" ToolTip="Показать папку проверенного файла в Проводнике"/>
+            </WrapPanel>
+            <TextBlock TextWrapping="Wrap" Margin="0,16" Text="Для LibreChat и OmniRoute потребуются настроенные проекты Compose. Ссылки на Docker, Python и другие инструменты есть в README и разделе «Ссылки»."/>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+  </Grid>
+  </Grid>
+ </DockPanel>
+</UserControl>

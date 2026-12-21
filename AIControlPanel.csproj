@@ -1,0 +1,40 @@
+<!-- Build the Windows desktop launcher and identify its release. Embed offline reference material and copy
+     the worker and translation guide alongside the executable. -->
+
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Authors>azimoert</Authors>
+    <Copyright>Copyright (c) 2026 azimoert (https://github.com/azimoert)</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <AssemblyName>AIControlPanel</AssemblyName>
+    <RootNamespace>AIControlPanel</RootNamespace>
+    <!-- Keep the assembly, file and product versions in sync. -->
+    <Version>1.0.0.42</Version>
+    <InformationalVersion>$(Version)</InformationalVersion>
+    <!-- A portable source tree may be nested inside an unrelated Git repository. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyVersion>1.0.0.42</AssemblyVersion>
+    <FileVersion>1.0.0.42</FileVersion>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <ApplicationIcon>Assets\RuunPanel.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Bundle the text needed by offline help and localization. -->
+    <EmbeddedResource Include="English.tsv" LogicalName="Ruun.English"/>
+    <EmbeddedResource Include="VERSIONS.md" LogicalName="Ruun.Versions"/>
+    <EmbeddedResource Include="LICENSE" LogicalName="Ruun.License"/>
+    <Using Remove="System.Windows.Forms" /><Using Remove="System.Drawing" />
+    <!-- Ship editable guides and the external maintenance worker beside the app. -->
+    <None Update="Languages/README.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="maintenance.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Resource Include="Assets\RuunPanel.ico" />
+    <Resource Include="Assets\RuunPanel.png" />
+  </ItemGroup>
+</Project>

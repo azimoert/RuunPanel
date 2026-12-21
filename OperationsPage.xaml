@@ -1,0 +1,101 @@
+<!-- Combine current operations with saved generation history. Only eligible live jobs expose queue actions,
+     while older entries remain available for inspection. -->
+
+<UserControl x:Class="AIControlPanel.OperationsPage"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Foreground="{StaticResource TextBrush}">
+ <DockPanel>
+  <!-- Keep page feedback visible while the user edits the form. -->
+  <ui:PageFeedback xmlns:ui="clr-namespace:AIControlPanel" x:Name="Banner" DockPanel.Dock="Top"/>
+
+ <Grid Margin="22,16">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+  <DockPanel>
+   <Button DockPanel.Dock="Right" Content="Обновить историю" Click="Reload" ToolTip="Перечитать локальную историю и результаты галереи"/>
+   <TextBlock Text="Очередь" FontSize="{StaticResource PageSize}" FontWeight="SemiBold"/>
+  </DockPanel>
+  <!-- Summarize the current state before displaying individual entries. -->
+  <TextBlock Grid.Row="1" x:Name="Summary" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,14" TextWrapping="Wrap"/>
+  <Grid Grid.Row="2">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="5*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="6*"/></Grid.ColumnDefinitions>
+   <DockPanel>
+    <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="150"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <ComboBox x:Name="Filter" SelectionChanged="Changed" Padding="6" ToolTip="Показать операции по состоянию"/>
+     <DockPanel Grid.Column="1">
+      <TextBlock Text="Поиск" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"/>
+     <TextBox AutomationProperties.Name="Поиск" Margin="8,0,0,0" Padding="7" x:Name="Search" TextChanged="Changed" ToolTip="Поиск по профилю, запросу, файлу и ID"/>
+     </DockPanel>
+    </Grid>
+    <Grid>
+   <!-- Bind the result list to the filtered collection. -->
+   <ListBox x:Name="Rows" Background="{StaticResource PanelBrush}" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+             HorizontalContentAlignment="Stretch" SelectionChanged="Selected">
+     <ListBox.ItemContainerStyle>
+      <Style TargetType="ListBoxItem">
+       <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+       <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+         <Border x:Name="Bg" Padding="12,9" Background="Transparent" CornerRadius="6"><ContentPresenter/></Border>
+         <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Background" Value="{StaticResource PanelRaisedBrush}"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="Bg" Property="Background" Value="#23464B"/></Trigger>
+         </ControlTemplate.Triggers>
+        </ControlTemplate>
+       </Setter.Value></Setter>
+      </Style>
+     </ListBox.ItemContainerStyle>
+     <ListBox.ItemTemplate><DataTemplate>
+      <StackPanel>
+       <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+       <TextBlock Text="{Binding Caption}" Margin="0,4,0,0" Opacity="0.85"/>
+      </StackPanel>
+     </DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+    <TextBlock Margin="16" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" IsHitTestVisible="False">
+     <TextBlock.Style>
+      <Style TargetType="TextBlock">
+       <Setter Property="Text" Value="Нет совпадений. Измените поиск или фильтр."/>
+       <Style.Triggers>
+        <DataTrigger Binding="{Binding HasItems,ElementName=Rows}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+        <DataTrigger Binding="{Binding Visibility,ElementName=Banner}" Value="Visible"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+        <MultiDataTrigger>
+         <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding Text.Length,ElementName=Search}" Value="0"/>
+          <Condition Binding="{Binding SelectedIndex,ElementName=Filter}" Value="0"/>
+         </MultiDataTrigger.Conditions>
+         <Setter Property="Text" Value="Здесь появятся задания генерации."/>
+        </MultiDataTrigger>
+       </Style.Triggers>
+      </Style>
+     </TextBlock.Style>
+    </TextBlock>
+   </Grid>
+   </DockPanel>
+   <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+     <Border Background="{StaticResource PanelBrush}" Padding="18" CornerRadius="10">
+      <StackPanel>
+       <TextBlock x:Name="Title" FontSize="{StaticResource SectionSize}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+       <TextBlock x:Name="Status" Margin="0,10" TextWrapping="Wrap"/>
+       <ProgressBar x:Name="Bar" Height="7" Maximum="100" ToolTip="Прогресс текущего узла. Бегущая полоса означает ожидание данных."/>
+       <!-- Present additional information for the selected operation. -->
+       <TextBlock x:Name="Detail" Margin="0,12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+       <WrapPanel>
+        <Button x:Name="Cancel" Content="Отменить" Click="CancelClick" ToolTip="Снять выбранное задание из локальной очереди или запросить адресную отмену в ComfyUI"/>
+        <Button x:Name="Continue" Content="Продолжить очередь" Click="Resume" ToolTip="Подтвердить отправку ожидающих заданий в ComfyUI"/>
+        <Button x:Name="Open" Content="В галерею" Style="{StaticResource PrimaryButton}" Click="OpenClick" ToolTip="Открыть этот файл в галерее для просмотра или повтора"/>
+       </WrapPanel>
+       <!-- Review the associated generation request. -->
+       <TextBox x:Name="Prompt" Background="{StaticResource CanvasBrush}" Foreground="{StaticResource TextBrush}" BorderThickness="0" Padding="10" Margin="0,12,0,0" MaxHeight="150" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" IsReadOnly="True"/>
+      </StackPanel>
+     </Border>
+     <TextBlock x:Name="Notice" Margin="0,12" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+     <TextBlock Text="Задания из «Генерации» и повторы из галереи отправляются по одному. Для переноса ожидающих заданий выберите «Генерация» → «Сохранить копию». Отмена доступна только для своих заданий текущего сеанса." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+    </StackPanel>
+   </ScrollViewer>
+  </Grid>
+ </Grid>
+ </DockPanel>
+</UserControl>

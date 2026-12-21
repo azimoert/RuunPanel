@@ -1,0 +1,40 @@
+<!-- Render resource history and performance measurements. Pinning changes chart order while the samples
+     remain associated with their metric identifiers. -->
+
+<UserControl x:Class="AIControlPanel.MonitorPage"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Foreground="{StaticResource TextBrush}">
+ <DockPanel Margin="22,14" Background="{StaticResource CanvasBrush}">
+  <StackPanel DockPanel.Dock="Top">
+   <DockPanel>
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+     <ComboBox x:Name="Range" SelectedIndex="0" Padding="8,5" Width="140" VerticalAlignment="Center"
+        ToolTip="Период до текущего момента" SelectionChanged="RangeChanged">
+      <ComboBoxItem Content="5 минут"/>
+      <ComboBoxItem Content="15 минут"/>
+      <ComboBoxItem Content="1 час"/>
+     </ComboBox>
+     <Button Content="Очистить" Margin="10,0,0,0" Click="Clear" ToolTip="Удалить показания и замеры только из памяти этого окна"/>
+    </StackPanel>
+    <TextBlock Text="Мониторинг" FontWeight="SemiBold" FontSize="{StaticResource PageSize}"/>
+   </DockPanel>
+   <!-- Summarize the current state before displaying individual entries. -->
+   <TextBlock x:Name="Summary" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,10" TextWrapping="Wrap"/>
+  </StackPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+   <StackPanel>
+    <Expander x:Name="Times" Foreground="{StaticResource TextBrush}" Margin="0,0,8,12" ToolTip="Успешные загрузки из «Моделей» и завершённые задания панели, включая ожидание очереди и опрос API">
+     <Expander.Header><TextBlock x:Name="TimesHeader" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" FontWeight="SemiBold"/></Expander.Header>
+     <StackPanel>
+      <TextBlock Margin="10,6" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Text="Загрузка из «Моделей» измеряется до ответа движка. Время ComfyUI включает очередь и ожидание файла."/>
+      <ListBox x:Name="Durations" MaxHeight="144" Background="{StaticResource PanelBrush}" Foreground="{StaticResource TextBrush}" BorderThickness="0"/>
+     </StackPanel>
+    </Expander>
+    <!-- Host charts for the selected measurement range. -->
+    <UniformGrid x:Name="Charts" Columns="2"/>
+    <TextBlock Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,6,0,14" Text="История хранится в памяти окна до часа. Разрывы означают отсутствие данных. Проценты показаны от 0 до 100, остальные шкалы от нуля до максимума выбранного периода. Наведите курсор на график для точного значения."/>
+   </StackPanel>
+  </ScrollViewer>
+ </DockPanel>
+</UserControl>
