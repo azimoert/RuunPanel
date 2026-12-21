@@ -82,6 +82,9 @@ modules={
  'search':('Meilisearch','chat-meilisearch','getmeili/meilisearch','meilisearch','chat')}
 native=('kobold','comfy')
 base=Path(__file__).resolve().parent
+# Standalone worker defaults follow the EXE, including the nested portable layout.
+if base.name.lower()=='app' and (base.parent/'AIControlPanel.exe').is_file():
+    base=base.parent
 backups=base/'backups'
 integrations=base/'integrations'
 stt=integrations/'local-stt'

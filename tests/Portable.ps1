@@ -5,11 +5,11 @@ param([string]$Build='publish-portable',[string]$Probe='')
 $ErrorActionPreference='Stop'
 if($Probe){
  $parent=[IO.Directory]::GetParent($Probe)
- if(!$parent.Name.StartsWith('RuunPortable-') -or $parent.Parent.FullName -ne [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetTempPath()) -or (Get-Content -LiteralPath "$Probe/ruun.portable" -Raw) -ne 'test'){throw 'Not a temporary probe'}
- $dll=Join-Path $Probe AIControlPanel.dll
+ if(!$parent.Name.StartsWith('RuunPortable-') -or $parent.Parent.FullName -ne [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetTempPath()) -or (Get-Content -LiteralPath "$Probe/app/ruun.portable" -Raw) -ne 'test'){throw 'Not a temporary probe'}
+ $dll=Join-Path $Probe app/AIControlPanel.dll
  $a=[Reflection.Assembly]::LoadFrom($dll)
  $paths=$a.GetType('AIControlPanel.Services.PanelPaths')
- if(!$paths::Portable){throw 'unexpected project mode'}
+ if($paths::Root -ne $Probe -or !$paths::Portable){throw 'unexpected project mode'}
  $paths::Prepare()
  $store=[Activator]::CreateInstance($a.GetType('AIControlPanel.Services.AppSettingsStore'))
  # Resolve profile files relative to the test installation.
@@ -44,13 +44,18 @@ $root=[IO.Directory]::CreateTempSubdirectory('RuunPortable-').FullName
 try{
  $first=Join-Path $root 'Пример 1'
  $next=Join-Path $root 'Новая папка'
- $null=[IO.Directory]::CreateDirectory($first)
- Copy-Item -LiteralPath "$PSScriptRoot/../$Build/AIControlPanel.dll" -Destination $first
- [IO.File]::WriteAllText("$first/ruun.portable",'test')
+ # Model the native host without starting it. Move the entire installation between probes.
+ $null=[IO.Directory]::CreateDirectory("$first/app")
+ $source="$PSScriptRoot/../$Build"
+ if(Test-Path "$source/app/AIControlPanel.dll"){$source="$source/app"}
+ Copy-Item -LiteralPath "$source/AIControlPanel.dll" -Destination "$first/app"
+ [IO.File]::WriteAllText("$first/AIControlPanel.exe",'test')
+ [IO.File]::WriteAllText("$first/app/ruun.portable",'test')
  foreach($dir in $first,$next){
   if($dir -eq $next){[IO.Directory]::Move($first,$next)}
   & pwsh -NoProfile -File $PSCommandPath -Probe $dir
   if($LASTEXITCODE){throw 'probe failed'}
+  if(@(Get-ChildItem -LiteralPath $dir -File -Force).Count -ne 1){throw 'unexpected root file'}
   foreach($name in 'logs','config','reports','history','backups','cache'){
    if(!(Test-Path -LiteralPath (Join-Path $dir $name) -PathType Container)){throw $name}
   }

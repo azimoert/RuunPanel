@@ -13,10 +13,13 @@ $csv=Join-Path $root 'samples.csv'
 "Test directory: $root"
 
 # Use only the published runtime files. Keep the profile and report for inspection.
-foreach($file in 'AIControlPanel.exe','AIControlPanel.dll','AIControlPanel.deps.json','AIControlPanel.runtimeconfig.json','maintenance.py'){
-    Copy-Item -LiteralPath (Join-Path $source $file) -Destination $root
+$runtime=if(Test-Path (Join-Path $source 'app/AIControlPanel.dll')){'app'}else{'.'}
+Copy-Item -LiteralPath (Join-Path $source AIControlPanel.exe) -Destination $root
+$target=[IO.Directory]::CreateDirectory((Join-Path $root $runtime)).FullName
+foreach($file in 'AIControlPanel.dll','AIControlPanel.deps.json','AIControlPanel.runtimeconfig.json','maintenance.py'){
+    Copy-Item -LiteralPath (Join-Path (Join-Path $source $runtime) $file) -Destination $target
 }
-Set-Content -LiteralPath (Join-Path $root 'ruun.portable') -Value 'test'
+Set-Content -LiteralPath (Join-Path $target 'ruun.portable') -Value 'test'
 $null=New-Item -ItemType Directory -Path (Join-Path $root 'config')
 Set-Content -LiteralPath (Join-Path $root 'config/desktop.json') -Value '{"Width":1130,"Height":740,"InterfaceLanguage":"ru"}'
 $exe=Join-Path $root 'AIControlPanel.exe'

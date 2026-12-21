@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/azimoert/RuunPanel/releases/download/v1.0.0.42/RuunPanel-1.0.0.42-win-x64.zip"><img src="docs/buttons/download.svg" alt="Скачать / Download Ruun Panel 1.0.0.42 for Windows x64" width="288"></a>
+  <a href="https://github.com/azimoert/RuunPanel/releases/download/v1.0.1.43/RuunPanel-1.0.1.43-win-x64.zip"><img src="docs/buttons/download.svg" alt="Скачать / Download Ruun Panel 1.0.1.43 for Windows x64" width="288"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/azimoert/RuunPanel/releases/latest">v1.0.0.42</a> &nbsp; · &nbsp;
-  <a href="https://github.com/azimoert/RuunPanel/releases/download/v1.0.0.42/RuunPanel-1.0.0.42.sha256">SHA-256</a> &nbsp; · &nbsp;
+  <a href="https://github.com/azimoert/RuunPanel/releases/latest">v1.0.1.43</a> &nbsp; · &nbsp;
+  <a href="https://github.com/azimoert/RuunPanel/releases/download/v1.0.1.43/RuunPanel-1.0.1.43.sha256">SHA-256</a> &nbsp; · &nbsp;
   <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 Desktop Runtime</a> &nbsp; · &nbsp;
   <a href="LICENSE">MIT</a>
 </p>
@@ -31,7 +31,7 @@ Ruun Panel помогает запустить локальный чат, про
 
 ### Первый запуск
 
-1. Скачайте [архив для Windows x64](https://github.com/azimoert/RuunPanel/releases/download/v1.0.0.42/RuunPanel-1.0.0.42-win-x64.zip). Распакуйте **весь архив** в отдельную папку с правом записи. Оставьте `ruun.portable` рядом с программой.
+1. Скачайте [архив для Windows x64](https://github.com/azimoert/RuunPanel/releases/download/v1.0.1.43/RuunPanel-1.0.1.43-win-x64.zip). Распакуйте **весь архив** в отдельную папку с правом записи. Оставьте папки `app`, `docs` и `Languages` рядом с EXE, а файл `ruun.portable` внутри `app`.
 2. Если среда ещё не установлена, выберите на [странице Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) **.NET Desktop Runtime 10 → Windows → x64**. Для запуска панели SDK не нужен.
 3. Откройте **`AIControlPanel.exe`**. В мастере отметьте найденные компоненты или нажмите **«Указать путь…»**. Можно нажать **«Пропустить»** и вернуться через **Настройки → Настроить профиль**.
 4. Откройте **Диагностику** и проверьте пути. Для чата выберите движок, совместимую модель и оболочку. Для генерации укажите ComfyUI и файл рабочего процесса в формате API.
@@ -70,7 +70,7 @@ Use Ruun Panel to start a local chat, check how much GPU memory is available for
 
 ### Quick start
 
-1. Download the [Windows x64 ZIP](https://github.com/azimoert/RuunPanel/releases/download/v1.0.0.42/RuunPanel-1.0.0.42-win-x64.zip). Extract **the entire archive** to a new writable folder. Keep `ruun.portable` beside the executable.
+1. Download the [Windows x64 ZIP](https://github.com/azimoert/RuunPanel/releases/download/v1.0.1.43/RuunPanel-1.0.1.43-win-x64.zip). Extract **the entire archive** to a new writable folder. Keep `app`, `docs` and `Languages` beside the executable and leave `ruun.portable` inside `app`.
 2. If needed, choose **.NET Desktop Runtime 10 → Windows → x64** on the [Microsoft download page](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). You can run the app without the SDK.
 3. Run **`AIControlPanel.exe`**. The first screen defaults to Russian. Select **EN · English** under **Язык / Language**. You can also press <kbd>Ctrl</kbd> + <kbd>K</kbd>, search for `Language` and press Enter.
 4. Select detected tools or choose **Specify path…**. To explore first, choose **Skip** and return through **Settings → Set up profile**. Open **Diagnostics** to check your paths before starting services.
@@ -124,10 +124,10 @@ Version checks and maintenance use Python 3.12+ from PATH or `tools/python/pytho
 1. Сравните результат Get-FileHash в PowerShell с соответствующей строкой файла .sha256 из доверенного источника. Пример команды для архива Windows
 
 ~~~powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\RuunPanel-1.0.0.42-win-x64.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\RuunPanel-1.0.1.43-win-x64.zip
 ~~~
 
-2. Откройте AIControlPanel.exe в новой папке. Проверьте мастер, пропуск настройки, F1 и версию 1.0.0.42. Для автономной проверки запуск моделей и установка компонентов не нужны.
+2. Откройте AIControlPanel.exe в новой папке. Проверьте мастер, пропуск настройки, F1 и версию 1.0.1.43. Для автономной проверки запуск моделей и установка компонентов не нужны.
 3. Проверьте выбор RU и EN после перезапуска, [добавление языка](Languages/README.md), масштаб интерфейса и длинные подписи. Запишите выпуск Windows, версию среды и масштаб экрана.
 4. На тестовой копии проверьте экспорт настроек и восстановление. Для проверки аварийного входа удерживайте Shift при запуске. Перед переносом основной конфигурации проверьте пути. Для переезда перенесите свои переводы отдельно.
 
@@ -153,7 +153,7 @@ To [add your own language](Languages/README.md), copy Languages/template.json to
 
 ### Быстрый старт
 
-1. Распакуйте весь архив RuunPanel-win-x64 в отдельную локальную папку с правом записи. Сохраняйте файл ruun.portable. Установщик самой панели не нужен.
+1. Распакуйте весь архив RuunPanel-win-x64 в отдельную локальную папку с правом записи. Сохраните рядом с EXE папки app, docs и Languages. Не переносите файл app/ruun.portable в корень. Установщик самой панели не нужен.
 2. Если Windows сообщает об отсутствии среды выполнения, установите [Microsoft .NET 10 Desktop Runtime для Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). На странице выберите **.NET Desktop Runtime**. SDK нужен только разработчикам.
 3. Откройте AIControlPanel.exe. Пройдите настройку профиля или нажмите «Пропустить». Позже мастер можно открыть через «Настройки» → «Настроить профиль». Относительные пути в этом разделе считаются от каталога EXE. В «Диагностике» запустите проверку.
 4. Выберите движок и оболочку. Проверьте отдельный компонент перед запуском всего стека. Ctrl+K открывает поиск, Ctrl+L показывает консоль.
@@ -193,6 +193,9 @@ To [add your own language](Languages/README.md), copy Languages/template.json to
 
 | Путь от AIControlPanel.exe | Содержимое |
 |---|---|
+| app/ | Библиотеки .NET, параметры запуска среды, maintenance.py и маркер ruun.portable |
+| docs/ | Руководство, лицензия и журналы версий |
+| Languages/ | Шаблон, инструкция и пользовательские переводы |
 | config/ | Настройки, профили, параметры запуска и вида, соседние файлы .bak |
 | logs/sessions/ | Журналы сеансов панели и политика хранения |
 | reports/ | Предлагаемая папка для экспорта отчётов диагностики |
@@ -314,7 +317,7 @@ C# files contain the window logic, models and services. XAML defines the visual 
 
 - English.tsv pairs Russian interface strings with English translations. Languages/template.json provides the same keys for custom translations. Keep both formats free of inline comments.
 - VERSIONS.md supplies the in-app timeline. LICENSE contains the MIT terms. Both are embedded at build time.
-- Assets contains the application icon and artwork. The ruun.portable marker identifies a portable installation.
+- Assets contains the application icon and artwork. The app/ruun.portable marker in the Windows ZIP identifies a portable installation.
 
 </details>
 

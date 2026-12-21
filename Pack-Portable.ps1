@@ -12,11 +12,11 @@ if($revision -match ('^'+[regex]::Escape($version)+'-r[0-9]+$')){
  $version=$revision
 }
 # Reject mixed builds even when the file version was not bumped after a documentation edit.
-$dll=Join-Path $bin AIControlPanel.dll
+$dll=Join-Path $bin app/AIControlPanel.dll
 $assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($dll))
 $numeric=([xml](Get-Content -Raw (Join-Path $root AIControlPanel.csproj))).Project.PropertyGroup.Version
 # Reject stale candidate labels and unrelated parent repository hashes in both binaries.
-foreach($file in 'AIControlPanel.exe','AIControlPanel.dll'){
+foreach($file in 'AIControlPanel.exe','app/AIControlPanel.dll'){
  if((Get-Item (Join-Path $bin $file)).VersionInfo.ProductVersion -cne $revision.Replace('$(Version)',$numeric)){throw "Unexpected product version in $file"}
 }
 if($assembly.GetName().Version.ToString() -ne $numeric -or (Get-Item $dll).VersionInfo.FileVersion -ne $numeric){throw 'DLL version mismatch'}
@@ -27,7 +27,7 @@ foreach($pair in @{'Ruun.English'='English.tsv';'Ruun.Versions'='VERSIONS.md';'R
  try{$hash=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream))}finally{$stream.Dispose()}
  if($hash -ne (Get-FileHash -LiteralPath (Join-Path $root $pair.Value)).Hash){throw "Stale resource $($pair.Value)"}
 }
-if((Get-FileHash (Join-Path $root maintenance.py)).Hash -ne (Get-FileHash (Join-Path $bin maintenance.py)).Hash){throw 'Stale maintenance.py'}
+if((Get-FileHash (Join-Path $root maintenance.py)).Hash -ne (Get-FileHash (Join-Path $bin app/maintenance.py)).Hash){throw 'Stale maintenance.py'}
 if((Get-Content (Join-Path $root VERSIONS.md)|Where-Object { $_ -like '## *' }|Select-Object -First 1) -notlike "## $version *"){throw 'Version history mismatch'}
 $dist=[IO.Directory]::CreateDirectory((Join-Path $root dist)).FullName
 # Copy an explicitly selected file under its portable entry name.
@@ -49,16 +49,21 @@ foreach($kind in 'win-x64','source'){
  try {
   $readme=Join-Path $root PORTABLE.md
   if(!(Test-Path -LiteralPath $readme)){$readme=Join-Path $root README.md}
-  Add-ArchiveFile $readme 'README.md'
+  # Source files stay at project level; installed guides live together under docs.
+  $docs=if($kind -eq 'win-x64'){'docs/'}else{''}
+  $runtime=if($kind -eq 'win-x64'){'app/'}else{''}
+  if($docs){
+   Add-ArchiveText 'docs/README.md' ([IO.File]::ReadAllText($readme).Replace('](Languages/','](../Languages/'))
+  }else{Add-ArchiveFile $readme 'README.md'}
   # Only an unpacked source ZIP keeps the public history at its root.
   $history=Join-Path $root 'public/CHANGELOG.md'
   if(!(Test-Path -LiteralPath $history) -and !(Test-Path (Join-Path $root PORTABLE.md))){
    $history=Join-Path $root CHANGELOG.md
   }
   if((Get-Content -LiteralPath $history -First 1) -cne '# Ruun Panel release history'){throw 'Public history required'}
-  Add-ArchiveFile $history 'CHANGELOG.md'
-  foreach($doc in 'LICENSE','VERSIONS.md'){Add-ArchiveFile (Join-Path $root $doc) $doc}
-  Add-ArchiveText 'ruun.portable' 'Ruun Panel portable'
+  Add-ArchiveFile $history ($docs+'CHANGELOG.md')
+  foreach($doc in 'LICENSE','VERSIONS.md'){Add-ArchiveFile (Join-Path $root $doc) ($docs+$doc)}
+  Add-ArchiveText ($runtime+'ruun.portable') 'Ruun Panel portable'
   # Export only the shipped catalog. Personal language files stay outside release archives.
   $strings=[Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
   foreach($line in Get-Content -Encoding utf8 -LiteralPath (Join-Path $root English.tsv)){
@@ -70,7 +75,7 @@ foreach($kind in 'win-x64','source'){
   Add-ArchiveText 'Languages/template.json' ($template|ConvertTo-Json -Depth 4)
   Add-ArchiveFile (Join-Path $root 'Languages/README.md') 'Languages/README.md'
   if($kind -eq 'win-x64'){
-   foreach($file in 'AIControlPanel.exe','AIControlPanel.dll','AIControlPanel.runtimeconfig.json','AIControlPanel.deps.json','maintenance.py'){
+   foreach($file in 'AIControlPanel.exe','app/AIControlPanel.dll','app/AIControlPanel.runtimeconfig.json','app/AIControlPanel.deps.json','app/maintenance.py'){
     Add-ArchiveFile (Join-Path $bin $file) $file
    }
   }else{

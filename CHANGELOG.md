@@ -2,6 +2,9 @@
 
 The fourth number counts builds across releases. Earlier numbers are retrospective. Use the original labels to match binaries and archive names. Dates refer to the development log. Some checks were completed later.
 
+## 1.0.1.43 · Application folder
+2026-12-22 · Only the executable remains at the top level. Runtime files are in app and documentation is in docs. Data and language folders keep their locations.
+
 ## 1.0.0.42 · First stable release
 
 2026-12-21 · Manage local engines, chat interfaces and generation in one window. The source archive includes corrected translation tests for the compact menu.

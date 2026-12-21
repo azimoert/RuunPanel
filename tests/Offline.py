@@ -2,6 +2,8 @@
 Each case gets a fresh portable root. Never copy user configuration, model folders or history.
 """
 import argparse
+from contextlib import contextmanager
+import time
 from pathlib import Path
 import shutil
 import subprocess
@@ -30,8 +32,25 @@ def prepare(folder, build, case):
         populate(app)
 
 
+@contextmanager
+def isolated_case():
+    # Windows may briefly retain a child's working directory after its parent exits.
+    temp = tempfile.TemporaryDirectory(prefix='Ruun offline ')
+    try:
+        yield temp.name
+    finally:
+        for attempt in range(6):
+            try:
+                temp.cleanup()
+                break
+            except PermissionError as exc:
+                if getattr(exc, 'winerror', None) != 32 or attempt == 5:
+                    raise
+                time.sleep(0.1 * (attempt + 1))
+
+
 def run(case, build):
-    with tempfile.TemporaryDirectory(prefix='Ruun offline ') as temp:
+    with isolated_case() as temp:
         folder = Path(temp)
         prepare(folder, build, case)
         script = str(folder / 'tests' / case.name)
@@ -55,6 +74,9 @@ def main():
     parser.add_argument('cases', nargs='*', help='Optional scenario names without extensions')
     args = parser.parse_args()
     build = (ROOT / args.build).resolve()
+    # Read the runtime payload from a release or a flat development build.
+    if (build / 'app' / 'AIControlPanel.dll').is_file():
+        build = build / 'app'
     for name in ['AIControlPanel.dll', 'maintenance.py']:
         if not (build / name).is_file():
             parser.error(f'Missing {build / name}')

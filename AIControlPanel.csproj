@@ -3,6 +3,8 @@
 
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <!-- Exclude local reports and nested release checkouts from SDK globs. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);reports/**;publish*/**;dist/**</DefaultItemExcludes>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
@@ -15,12 +17,12 @@
     <AssemblyName>AIControlPanel</AssemblyName>
     <RootNamespace>AIControlPanel</RootNamespace>
     <!-- Keep the assembly, file and product versions in sync. -->
-    <Version>1.0.0.42</Version>
+    <Version>1.0.1.43</Version>
     <InformationalVersion>$(Version)</InformationalVersion>
     <!-- A portable source tree may be nested inside an unrelated Git repository. -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <AssemblyVersion>1.0.0.42</AssemblyVersion>
-    <FileVersion>1.0.0.42</FileVersion>
+    <AssemblyVersion>1.0.1.43</AssemblyVersion>
+    <FileVersion>1.0.1.43</FileVersion>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <ApplicationIcon>Assets\RuunPanel.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -37,4 +39,14 @@
     <Resource Include="Assets\RuunPanel.ico" />
     <Resource Include="Assets\RuunPanel.png" />
   </ItemGroup>
+  <!-- Keep a native Windows entry point and resolve the managed application relative to it. -->
+  <Target Name="LayoutRuunDesktop" AfterTargets="Publish" Condition="'$(RuntimeIdentifier)' == 'win-x64' and '$(SelfContained)' != 'true' and '$(UseAppHost)' == 'true'">
+    <ItemGroup>
+      <RuunRuntime Include="$(PublishDir)AIControlPanel.dll;$(PublishDir)AIControlPanel.deps.json;$(PublishDir)AIControlPanel.runtimeconfig.json;$(PublishDir)maintenance.py" />
+    </ItemGroup>
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)" AppHostDestinationPath="$(PublishDir)AIControlPanel.exe"
+                   AppBinaryName="app\AIControlPanel.dll" IntermediateAssembly="@(IntermediateAssembly->'%(FullPath)')"
+                   WindowsGraphicalUserInterface="true" />
+    <Move SourceFiles="@(RuunRuntime)" DestinationFolder="$(PublishDir)app" />
+  </Target>
 </Project>

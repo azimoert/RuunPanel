@@ -6,7 +6,11 @@ if(!$Version){$Version=([xml](Get-Content -Raw (Join-Path $PSScriptRoot AIContro
 if($Version -notmatch '^\d+\.\d+\.\d+\.\d+(-r\d+)?$'){throw 'Invalid version'}
 $base="RuunPanel-$Version"
 $common=@('README.md','CHANGELOG.md','LICENSE','VERSIONS.md','ruun.portable','Languages/README.md','Languages/template.json','maintenance.py')
-$binary=$common+@('AIControlPanel.exe','AIControlPanel.dll','AIControlPanel.runtimeconfig.json','AIControlPanel.deps.json')
+# Enforce the one-file root and keep validation of older flat releases available.
+$nested=([version]($Version -split '-')[0]).Revision -ge 43
+$binary=if($nested){
+ @('AIControlPanel.exe','app/AIControlPanel.dll','app/AIControlPanel.runtimeconfig.json','app/AIControlPanel.deps.json','app/maintenance.py','app/ruun.portable','docs/README.md','docs/CHANGELOG.md','docs/LICENSE','docs/VERSIONS.md','Languages/README.md','Languages/template.json')
+}else{$common+@('AIControlPanel.exe','AIControlPanel.dll','AIControlPanel.runtimeconfig.json','AIControlPanel.deps.json')}
 $source=$common+@('AIControlPanel.csproj','Assets/RuunPanel.ico','Assets/RuunPanel.png','app.manifest','.gitignore','English.tsv','Pack-Portable.ps1','Test-Release.ps1','Test-Stability.ps1','App.xaml','MainWindow.xaml.cs','tests/LanguagePacks.ps1','tests/Offline.py','tests/Fixtures.py','tests/Focus.ps1')
 $checks=@()
 $shared=@{}
@@ -32,6 +36,12 @@ foreach($kind in 'win-x64','source'){
     if($entry.Length -ne $memory.Length){throw "Truncated file $n"}
     $bytes=$memory.ToArray()
    }finally{$stream.Dispose();$memory.Dispose()}
+   # Compare matching resources under their logical names after checking exact ZIP paths.
+   $inDocs=$n -ceq 'docs/README.md'
+   if($kind -eq 'win-x64' -and $nested){$n=$n -creplace '^(docs|app)/',''}
+   if($inDocs){
+    $bytes=[Text.Encoding]::UTF8.GetBytes([Text.Encoding]::UTF8.GetString($bytes).Replace('](../Languages/','](Languages/'))
+   }
    if($n -in $common){
     $digest=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes))
     if($shared.ContainsKey($n) -and $shared[$n] -ne $digest){throw "Different copies of $n"}
@@ -59,6 +69,7 @@ foreach($kind in 'win-x64','source'){
    if($n -eq 'README.md'){
     foreach($link in [regex]::Matches($text,'\]\(([^)]+)\)')){
      $url=$link.Groups[1].Value.Split('#')[0]
+     if($inDocs -and $url -and $url -notmatch '^(https://|Languages/)'){$url='docs/'+$url}
      if($url -and $url -notmatch '^https://' -and $url -cnotin $zip.Entries.FullName){throw "Invalid README link $url"}
     }
    }

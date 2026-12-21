@@ -5,7 +5,11 @@ namespace AIControlPanel.Services;
 
 internal static class PanelPaths
 {
-    public static readonly string Root=Path.GetDirectoryName(typeof(PanelPaths).Assembly.Location)!;
+    private static readonly string Runtime=Path.GetDirectoryName(typeof(PanelPaths).Assembly.Location)!;
+    // Keep loose DLL probes and older flat builds rooted in their own directory.
+    public static readonly string Root=Path.GetFileName(Runtime).Equals("app",StringComparison.OrdinalIgnoreCase)
+        && Directory.GetParent(Runtime) is {} parent && File.Exists(Path.Combine(parent.FullName,"AIControlPanel.exe"))
+        ? parent.FullName : Runtime;
     // A diagnostic session has its own data root and never saves over the normal profile.
     public static readonly bool Safe=Environment.GetCommandLineArgs().Skip(1).Contains("--safe",StringComparer.OrdinalIgnoreCase);
     private static readonly DirectoryInfo? Project=Safe?null:FindProject();
@@ -22,7 +26,7 @@ internal static class PanelPaths
     // Find the project directory based on specific file and folder structure.
     private static DirectoryInfo? FindProject()
     {
-        if(File.Exists(Path.Combine(Root,"ruun.portable"))) return null;
+        if(File.Exists(Path.Combine(Runtime,"ruun.portable")) || File.Exists(Path.Combine(Root,"ruun.portable"))) return null;
         for(var d=new DirectoryInfo(Root); d!=null; d=d.Parent)
             if(File.Exists(Path.Combine(d.FullName,"AIControlPanel.csproj")) &&
                 d.Parent?.Name.Equals("CODEX",StringComparison.OrdinalIgnoreCase)==true &&

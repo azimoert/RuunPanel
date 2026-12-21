@@ -2053,3 +2053,5 @@ uv · установка	uv · installation
 Исправлен фокус при открытии уведомлений и консоли. Автономные тесты отделены от проверок установленных компонентов.	Fixed keyboard focus when opening notifications and the console. Separated offline tests from checks that require installed components.
 1.0.0.42 · Первый стабильный выпуск	1.0.0.42 · First stable release
 Управляйте локальными движками, оболочками и генерацией из одного окна. В комплект исходников вошли исправленные тесты перевода для компактного меню.	Manage local engines, chat interfaces and generation in one window. The source archive includes corrected translation tests for the compact menu.
+1.0.1.43 · Папка программы	1.0.1.43 · Application folder
+В корне остался только исполняемый файл. Служебные файлы перенесены в app, документация в docs. Папки данных и переводов сохранены.	Only the executable remains at the top level. Runtime files are in app and documentation is in docs. Data and language folders keep their locations.
