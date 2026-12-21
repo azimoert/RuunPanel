@@ -6,16 +6,19 @@
 </p>
 
 <p align="center">
-  <a href="#русский"><b>Русский</b></a> &nbsp; · &nbsp;
-  <a href="#english"><b>English</b></a> &nbsp; · &nbsp;
-  <a href="https://github.com/azimoert/RuunPanel/releases/latest">Releases</a> &nbsp; · &nbsp;
-  <a href="LICENSE">MIT</a>
+  <a href="#русский"><img src="docs/buttons/ru.svg" alt="Русский" width="128"></a>
+  <a href="#english"><img src="docs/buttons/en.svg" alt="English" width="128"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/azimoert/RuunPanel/releases/download/v1.0.0.42/RuunPanel-1.0.0.42-win-x64.zip"><strong>↓ Скачать / Download &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; 1.0.0.42</strong></a><br>
+  <a href="https://github.com/azimoert/RuunPanel/releases/download/v1.0.0.42/RuunPanel-1.0.0.42-win-x64.zip"><img src="docs/buttons/download.svg" alt="Скачать / Download Ruun Panel 1.0.0.42 for Windows x64" width="288"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/azimoert/RuunPanel/releases/latest">v1.0.0.42</a> &nbsp; · &nbsp;
   <a href="https://github.com/azimoert/RuunPanel/releases/download/v1.0.0.42/RuunPanel-1.0.0.42.sha256">SHA-256</a> &nbsp; · &nbsp;
-  <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 Desktop Runtime</a>
+  <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 Desktop Runtime</a> &nbsp; · &nbsp;
+  <a href="LICENSE">MIT</a>
 </p>
 
 ## Русский

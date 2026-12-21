@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="56" viewBox="0 0 128 56" role="img">
+  <title>English</title>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="1" y="1" width="126" height="54" rx="13" fill="#131B27" stroke="#34665F" stroke-width="2"/>
+    <path d="M18 14h30a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H30l-9 6v-6h-3a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5Z" fill="#1C393F" stroke="#83D5C9" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="33" y="32" fill="#95E6D8" font-size="13" font-weight="700" text-anchor="middle">EN</text>
+    <text x="89" y="33" fill="#EAF0F8" font-size="14" font-weight="600" text-anchor="middle">English</text>
+  </g>
+</svg>

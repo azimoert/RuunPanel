@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="56" viewBox="0 0 288 56" role="img">
+  <title>Скачать / Download · Windows x64</title>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="1" y="1" width="286" height="54" rx="13" fill="#83D5C9" stroke="#429D95" stroke-width="2"/>
+    <path d="M32 15v17m-7-7 7 7 7-7M21 33v5a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-5" fill="none" stroke="#0B232A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M58 13v30" stroke="#408D89"/>
+    <text x="172" y="25" text-anchor="middle" fill="#0B232A" font-size="17" font-weight="700">Скачать / Download</text>
+    <text x="172" y="42" text-anchor="middle" fill="#133F46" font-size="12" font-weight="600" letter-spacing="1.2">WINDOWS x64 · ZIP</text>
+  </g>
+</svg>
